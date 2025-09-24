@@ -503,7 +503,15 @@ export default function NewSale() {
                       <Input type="number" inputMode="decimal" min={0} step={0.01} placeholder="Unit price" value={form.productUnitPrice || 0} onChange={e => setForm(prev => ({ ...prev, productUnitPrice: Number(e.target.value) }))} />
                     </div>
                   </div>
-                  <Button type="button" variant="outline" onClick={addProductItem}>Add Product</Button>
+                  <div className="flex gap-2">
+                    <Button type="button" variant="outline" className="flex-1" onClick={addProductItem}>Add Product</Button>
+                    {permissions.hasPermission('viewAddEditOrders') && (
+                      <Button type="button" className="flex-1" onClick={() => setShowScanner(true)}>
+                        <Camera className="w-4 h-4 mr-2" />
+                        Scan Products
+                      </Button>
+                    )}
+                  </div>
                 </div>
 
                 {/* Service */}
