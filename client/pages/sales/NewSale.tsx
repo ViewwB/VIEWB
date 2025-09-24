@@ -18,7 +18,10 @@ import { professionalInvoiceService } from '@/lib/professional-invoice-service';
 import { authService } from '@/lib/auth-service';
 import { getBusinessData } from '@/lib/business-data';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Camera } from 'lucide-react';
+import BarcodeScanner from '@/components/BarcodeScanner';
+import QuickAddProductModal from '@/components/QuickAddProductModal';
+import { usePermissions } from '@/lib/permissions';
 
 interface LineItem { id: string; type: 'product' | 'service'; name: string; quantity: number; unitPrice: number; isCustom?: boolean; }
 
