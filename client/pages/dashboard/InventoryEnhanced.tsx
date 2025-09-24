@@ -112,6 +112,12 @@ export default function InventoryEnhanced() {
   const [addTab, setAddTab] = useState<'finished'|'raw'>(() => (sessionStorage.getItem('inventory_add_tab') as 'finished'|'raw') || 'finished');
   const [rawMaterials, setRawMaterials] = useState<RawMaterial[]>([]);
 
+  // Scanner and quick add
+  const [scannerOpen, setScannerOpen] = useState(false);
+  const [pendingBarcode, setPendingBarcode] = useState<string | null>(null);
+  const [quickAddOpen, setQuickAddOpen] = useState(false);
+  const [pendingUpdates, setPendingUpdates] = useState<{ id: string; name: string; qty: number }[]>([]);
+
   // Enhanced state
   const [lowStockProducts, setLowStockProducts] = useState<any[]>([]);
   const [expiryAlerts, setExpiryAlerts] = useState<any[]>([]);
