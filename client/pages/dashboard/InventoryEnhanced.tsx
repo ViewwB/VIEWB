@@ -501,6 +501,11 @@ export default function InventoryEnhanced() {
                 Add Product
                 <Badge variant="outline" className="ml-2 text-xs">N</Badge>
               </Button>
+              {permissions.hasPermission('addEditDeleteProducts') && (
+                <Button size="lg" className="w-full sm:w-auto text-base" onClick={() => setScannerOpen(true)}>
+                  Scan Products
+                </Button>
+              )}
             </div>
           </div>
 
