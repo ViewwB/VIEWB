@@ -883,6 +883,58 @@ export default function InventoryEnhanced() {
         </Card>
       )}
 
+      {/* Pending Stock Updates from Scanner */}
+      {pendingUpdates.length > 0 && (
+        <Card className="border-0 shadow-md">
+          <CardHeader>
+            <CardTitle>Pending Stock Updates</CardTitle>
+            <CardDescription>Edit quantities and apply</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {pendingUpdates.map((u, idx) => (
+                <div key={u.id} className="flex items-center gap-3">
+                  <div className="flex-1 truncate">{u.name}</div>
+                  <Input type="number" min={1} value={u.qty} onChange={(e)=>{
+                    const v = Math.max(1, Number(e.target.value||1));
+                    setPendingUpdates(prev => prev.map((it,i)=> i===idx?{...it, qty:v}:it));
+                  }} className="w-24" />
+                  <Button variant="ghost" size="sm" onClick={()=> setPendingUpdates(prev => prev.filter((_,i)=>i!==idx))}>Remove</Button>
+                </div>
+              ))}
+              <div className="flex justify-end gap-2">
+                <Button variant="outline" onClick={()=> setPendingUpdates([])}>Clear</Button>
+                <Button onClick={() => {
+                  const all = dataManager.getAllProducts();
+                  pendingUpdates.forEach(u => {
+                    const p = all.find(pp => pp.id === u.id);
+                    if (p) {
+                      dataManager.updateProduct(p.id, { stock: (p.stock || 0) + u.qty });
+                    }
+                  });
+                  try {
+                    const loaded = dataManager.getAllProducts().map(p => ({
+                      id: p.id,
+                      name: p.name,
+                      sku: p.sku,
+                      category: p.category,
+                      price: p.price,
+                      stock: p.stock,
+                      minStock: p.lowStockThreshold || 10,
+                      status: p.isActive ? (p.stock > 0 ? 'active' as const : 'out_of_stock' as const) : 'inactive' as const,
+                      lastUpdated: new Date().toISOString()
+                    }));
+                    setProducts(loaded);
+                  } catch {}
+                  setPendingUpdates([]);
+                  enhancedToast.success('Inventory Updated', 'Applied scanned stock updates');
+                }}>Apply Updates</Button>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
       {/* Enhanced Product List */}
       <Card>
         <CardHeader className="pb-3">
