@@ -735,6 +735,59 @@ export default function NewSale() {
           </CardContent>
         </Card>
       )}
+
+      {/* Scanner Overlay */}
+      {showScanner && (
+        <BarcodeScanner
+          open={showScanner}
+          onClose={() => {
+            setShowScanner(false);
+            // Merge scanned unique products into line items (each once, qty 1)
+            const unique = Object.values(scannedMapRef.current);
+            if (unique.length) {
+              setItems(prev => {
+                const existingIds = new Set(prev.map(i => i.id));
+                const additions: LineItem[] = [];
+                unique.forEach(p => {
+                  if (!existingIds.has(p.id)) {
+                    additions.push({ id: p.id, type: 'product', name: p.name, quantity: 1, unitPrice: p.unitPrice });
+                  }
+                });
+                return [...prev, ...additions];
+              });
+            }
+            scannedMapRef.current = {};
+          }}
+          onBarcode={async (code: string) => {
+            // Lookup by SKU (barcode)
+            const all = dataManager.getAllProducts();
+            const match = all.find(p => (p.sku || '').trim() === code.trim());
+            if (match) {
+              scannedMapRef.current[match.id] = { id: match.id, name: match.name, unitPrice: (match.price as any) ?? (match as any).costPerUnit ?? 0 };
+              toast({ title: 'Scanned', description: `${match.name} added`, variant: 'default' });
+              return true;
+            }
+            // Not found -> open quick add with prefilled barcode
+            setPendingBarcode(code);
+            setShowQuickAdd(true);
+            toast({ title: 'No product found', description: 'Create product or try again', variant: 'warning' as any });
+            return false;
+          }}
+          title="Scan Products"
+        />
+      )}
+
+      {/* Quick Add Product */}
+      <QuickAddProductModal
+        open={showQuickAdd}
+        onClose={() => setShowQuickAdd(false)}
+        barcode={pendingBarcode}
+        onCreated={(p) => {
+          // Add newly created to scanned set, keep scanner open for continuous scanning
+          scannedMapRef.current[p.id] = { id: p.id, name: p.name, unitPrice: p.price };
+          toast({ title: 'Product Created', description: `${p.name} ready to bill`, variant: 'default' });
+        }}
+      />
     </div>
   );
 }
