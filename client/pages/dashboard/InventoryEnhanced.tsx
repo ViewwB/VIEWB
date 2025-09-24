@@ -1286,6 +1286,40 @@ export default function InventoryEnhanced() {
         </DialogContent>
       </Dialog>
 
+      {/* Scanner Overlay */}
+      {scannerOpen && (
+        <BarcodeScanner
+          open={scannerOpen}
+          onClose={() => setScannerOpen(false)}
+          onBarcode={async (code: string) => {
+            const all = dataManager.getAllProducts();
+            const match = all.find(p => (p.sku || '').trim() === code.trim());
+            if (match) {
+              setPendingUpdates(prev => (prev.find(p => p.id === match.id) ? prev : [...prev, { id: match.id, name: match.name, qty: 1 }]));
+              if (navigator.vibrate) navigator.vibrate(30);
+              enhancedToast.info('Scanned', `${match.name} ready for update`);
+              return true;
+            }
+            setPendingBarcode(code);
+            setQuickAddOpen(true);
+            enhancedToast.warning('No product found', 'Create product or scan again');
+            return false;
+          }}
+          title="Scan Products"
+        />
+      )}
+
+      {/* Quick Add Product for unknown scans */}
+      <QuickAddProductModal
+        open={quickAddOpen}
+        onClose={() => setQuickAddOpen(false)}
+        barcode={pendingBarcode}
+        onCreated={(p) => {
+          setPendingUpdates(prev => (prev.find(x=>x.id===p.id) ? prev : [...prev, { id: p.id, name: p.name, qty: 1 }]));
+          enhancedToast.success('Product Created', `${p.name} added to updates`);
+        }}
+      />
+
     </div>
   );
 }
