@@ -52,6 +52,8 @@ import AddRawMaterialForm from '@/components/forms/AddRawMaterialForm';
 import { rawMaterialRepository } from '@/services/indexeddb/repositories/rawMaterialRepository';
 import type { RawMaterial } from '@/lib/validators/rawMaterial';
 import { Link } from 'react-router-dom';
+import BarcodeScanner from '@/components/BarcodeScanner';
+import QuickAddProductModal from '@/components/QuickAddProductModal';
 
 interface Product {
   id: string;
