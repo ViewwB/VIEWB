@@ -47,12 +47,17 @@ interface FormState {
 
 export default function NewSale() {
   const { toast } = useToast();
-  const [products, setProducts] = useState<{ id: string; name: string; sku?: string; costPerUnit?: number }[]>([]);
+  const permissions = usePermissions();
+  const [products, setProducts] = useState<{ id: string; name: string; sku?: string; costPerUnit?: number; price?: number }[]>([]);
   const [services, setServices] = useState<{ id: string; name: string; serviceCharge: number }[]>([]);
   const [items, setItems] = useState<LineItem[]>([]);
   const [staff, setStaff] = useState<{ id: string; name: string }[]>([]);
   const [generated, setGenerated] = useState<{ invoiceId: string; invoiceNumber: string; phone: string; data: any } | null>(null);
   const [sendVia, setSendVia] = useState<'SMS'|'WhatsApp'|'Email'>("SMS");
+  const [showScanner, setShowScanner] = useState(false);
+  const scannedMapRef = useRef<Record<string, { id: string; name: string; unitPrice: number }>>({});
+  const [showQuickAdd, setShowQuickAdd] = useState(false);
+  const [pendingBarcode, setPendingBarcode] = useState<string | null>(null);
   const [form, setForm] = useState<FormState>({
     productId: '',
     productLabel: '',
