@@ -97,9 +97,6 @@ export default function BackButton({
       >
         <ArrowLeft className="w-4 h-4" />
         <span className="hidden sm:inline">Back</span>
-        <Badge variant="outline" className="text-xs ml-1 hidden md:inline">
-          B
-        </Badge>
       </Button>
 
       {/* Breadcrumb Navigation */}

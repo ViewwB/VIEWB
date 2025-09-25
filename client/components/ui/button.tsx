@@ -5,27 +5,25 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap max-w-full truncate-safe rounded-md text-[15px] sm:text-sm md:text-base font-medium ring-offset-background transition-all duration-200 active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 min-h-11",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap max-w-full truncate-safe rounded-xl text-[15px] sm:text-sm md:text-base font-medium ring-offset-background transition-all duration-200 active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 min-h-11",
   {
     variants: {
       variant: {
+        primary: "bg-primary text-primary-foreground hover:bg-primary/90",
         default: "bg-primary text-primary-foreground hover:bg-primary/90",
-        destructive:
-          "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline:
-          "border border-input bg-background hover:bg-accent hover:text-accent-foreground hover:shadow-sm",
-        secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+        secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+        outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground hover:shadow-sm",
         ghost: "hover:bg-accent hover:text-accent-foreground",
+        destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         link: "text-primary underline-offset-4 hover:underline",
-        gradient: "bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-700 hover:to-indigo-700",
-        soft: "bg-muted text-foreground hover:bg-muted/80",
+        gradient: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+        soft: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
       },
       size: {
-        default: "h-11 px-4 py-2",
-        sm: "h-11 rounded-md px-3",
-        lg: "h-12 rounded-md px-6",
-        xs: "h-11 rounded-md px-3",
+        default: "h-11 px-4",
+        sm: "h-10 px-3",
+        lg: "h-12 px-6",
+        xs: "h-10 px-3",
         icon: "h-11 w-11",
       },
     },

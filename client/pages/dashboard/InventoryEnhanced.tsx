@@ -493,13 +493,11 @@ export default function InventoryEnhanced() {
               >
                 <Filter className="w-5 h-5 mr-2" />
                 Filters
-                <Badge variant="outline" className="ml-2 text-xs">F</Badge>
               </Button>
 
               <Button size="lg" className="w-full sm:w-auto text-base" onClick={() => { setAddTab('finished'); setShowAddDialog(true); }}>
                 <Plus className="w-5 h-5 mr-2" />
                 Add Product
-                <Badge variant="outline" className="ml-2 text-xs">N</Badge>
               </Button>
               {permissions.hasPermission('addEditDeleteProducts') && (
                 <Button size="lg" className="w-full sm:w-auto text-base" onClick={() => setScannerOpen(true)}>

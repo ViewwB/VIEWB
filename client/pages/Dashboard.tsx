@@ -162,7 +162,6 @@ export default function Dashboard() {
               >
                 <Search className="w-4 h-4" />
                 <span className="text-sm">Search...</span>
-                <Badge variant="outline" className="text-xs">���K</Badge>
               </Button>
 
               {/* Mobile search button */}
