@@ -23,7 +23,7 @@ const CardHeader = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("flex flex-col space-y-1.5 p-3 sm:p-4 md:p-5", className)}
+    className={cn("flex flex-col space-y-2 p-4 sm:p-5 md:p-6", className)}
     {...props}
   />
 ));
