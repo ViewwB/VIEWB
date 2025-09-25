@@ -75,8 +75,8 @@
   /* Prevent long content from causing horizontal scroll */
   * {
     word-break: normal;
-    overflow-wrap: break-word;
-    hyphens: auto;
+    overflow-wrap: normal;
+    hyphens: none;
     min-width: 0;
   }
 
@@ -89,7 +89,7 @@
   /* Enhanced Typography */
   h1, h2, h3, h4, h5, h6 {
     @apply font-semibold tracking-tight;
-    line-height: 1.25;
+    line-height: 1.35;
     text-transform: none;
   }
 
@@ -282,7 +282,9 @@
   .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
   /* Enforce readable wrapping globally */
-  .no-break-letters { word-break: normal; overflow-wrap: break-word; }
+  .no-break-letters { word-break: normal; overflow-wrap: normal; hyphens: none; }
+  .break-anywhere { overflow-wrap: anywhere; word-break: break-word; }
+  .nowrap-ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   /* Sidebar item ellipsis */
   [data-sidebar="sidebar"] a span, [data-sidebar="sidebar"] .label, [data-sidebar="sidebar"] .nav-label {
