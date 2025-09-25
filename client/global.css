@@ -116,6 +116,16 @@
   .form-spacing {
     @apply space-y-4 md:space-y-6;
   }
+
+  /* Helpers */
+  .truncate-safe {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+    display: inline-block;
+    vertical-align: bottom;
+  }
 }
 
 @layer components {
