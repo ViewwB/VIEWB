@@ -145,7 +145,7 @@ export default function Dashboard() {
                   <PieChart className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <span className="text-xl font-bold text-gray-900">
+                  <span className="text-xl font-bold text-gray-900 truncate-safe max-w-[60vw] sm:max-w-[50vw]">
                     {business.name}
                   </span>
                 </div>
