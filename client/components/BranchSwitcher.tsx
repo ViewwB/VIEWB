@@ -186,9 +186,7 @@ export default function BranchSwitcher({
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center space-x-2 h-auto px-3 py-2"
       >
-        <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
-          <Building className="w-4 h-4 text-blue-600" />
-        </div>
+        <Building className="w-4 h-4 text-blue-600" />
         <div className="text-left">
           <div className="font-medium text-gray-900 text-sm truncate max-w-32">
             {currentBranch?.name || 'All Branches'}

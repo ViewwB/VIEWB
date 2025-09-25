@@ -75,30 +75,30 @@
   /* Prevent long content from causing horizontal scroll */
   * {
     word-break: normal;
-    overflow-wrap: break-word;
-    hyphens: auto;
+    overflow-wrap: normal;
+    hyphens: none;
     min-width: 0;
   }
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    line-height: 1.55;
-    font-size: clamp(13px, 2.5vw, 15px);
+    line-height: 1.6;
+    font-size: clamp(14px, 2.5vw, 16px);
   }
 
   /* Enhanced Typography */
   h1, h2, h3, h4, h5, h6 {
     @apply font-semibold tracking-tight;
-    line-height: 1.3;
+    line-height: 1.35;
     text-transform: none;
   }
 
-  h1 { font-size: clamp(22px, 5.5vw, 28px); }
-  h2 { font-size: clamp(20px, 5vw, 24px); }
-  h3 { font-size: clamp(18px, 4.5vw, 20px); }
-  h4 { font-size: clamp(16px, 4vw, 18px); }
-  h5 { font-size: clamp(14px, 3.5vw, 16px); }
-  h6 { font-size: clamp(13px, 3vw, 14px); }
+  h1 { font-size: clamp(24px, 6vw, 30px); }
+  h2 { font-size: clamp(22px, 5.5vw, 26px); }
+  h3 { font-size: clamp(19px, 5vw, 22px); }
+  h4 { font-size: clamp(17px, 4.5vw, 19px); }
+  h5 { font-size: clamp(15px, 4vw, 17px); }
+  h6 { font-size: clamp(14px, 3.5vw, 15px); }
 
   p {
     @apply leading-relaxed;
@@ -115,6 +115,16 @@
 
   .form-spacing {
     @apply space-y-4 md:space-y-6;
+  }
+
+  /* Helpers */
+  .truncate-safe {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+    display: inline-block;
+    vertical-align: bottom;
   }
 }
 
@@ -272,7 +282,9 @@
   .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
   /* Enforce readable wrapping globally */
-  .no-break-letters { word-break: normal; overflow-wrap: break-word; }
+  .no-break-letters { word-break: normal; overflow-wrap: normal; hyphens: none; }
+  .break-anywhere { overflow-wrap: anywhere; word-break: break-word; }
+  .nowrap-ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   /* Sidebar item ellipsis */
   [data-sidebar="sidebar"] a span, [data-sidebar="sidebar"] .label, [data-sidebar="sidebar"] .nav-label {

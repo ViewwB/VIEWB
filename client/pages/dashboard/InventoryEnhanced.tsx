@@ -52,6 +52,8 @@ import AddRawMaterialForm from '@/components/forms/AddRawMaterialForm';
 import { rawMaterialRepository } from '@/services/indexeddb/repositories/rawMaterialRepository';
 import type { RawMaterial } from '@/lib/validators/rawMaterial';
 import { Link } from 'react-router-dom';
+import BarcodeScanner from '@/components/BarcodeScanner';
+import QuickAddProductModal from '@/components/QuickAddProductModal';
 
 interface Product {
   id: string;
@@ -109,6 +111,12 @@ export default function InventoryEnhanced() {
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [addTab, setAddTab] = useState<'finished'|'raw'>(() => (sessionStorage.getItem('inventory_add_tab') as 'finished'|'raw') || 'finished');
   const [rawMaterials, setRawMaterials] = useState<RawMaterial[]>([]);
+
+  // Scanner and quick add
+  const [scannerOpen, setScannerOpen] = useState(false);
+  const [pendingBarcode, setPendingBarcode] = useState<string | null>(null);
+  const [quickAddOpen, setQuickAddOpen] = useState(false);
+  const [pendingUpdates, setPendingUpdates] = useState<{ id: string; name: string; qty: number }[]>([]);
 
   // Enhanced state
   const [lowStockProducts, setLowStockProducts] = useState<any[]>([]);
@@ -485,14 +493,17 @@ export default function InventoryEnhanced() {
               >
                 <Filter className="w-5 h-5 mr-2" />
                 Filters
-                <Badge variant="outline" className="ml-2 text-xs">F</Badge>
               </Button>
 
               <Button size="lg" className="w-full sm:w-auto text-base" onClick={() => { setAddTab('finished'); setShowAddDialog(true); }}>
                 <Plus className="w-5 h-5 mr-2" />
                 Add Product
-                <Badge variant="outline" className="ml-2 text-xs">N</Badge>
               </Button>
+              {permissions.hasPermission('addEditDeleteProducts') && (
+                <Button size="lg" className="w-full sm:w-auto text-base" onClick={() => setScannerOpen(true)}>
+                  Scan Products
+                </Button>
+              )}
             </div>
           </div>
 
@@ -870,6 +881,58 @@ export default function InventoryEnhanced() {
         </Card>
       )}
 
+      {/* Pending Stock Updates from Scanner */}
+      {pendingUpdates.length > 0 && (
+        <Card className="border-0 shadow-md">
+          <CardHeader>
+            <CardTitle>Pending Stock Updates</CardTitle>
+            <CardDescription>Edit quantities and apply</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {pendingUpdates.map((u, idx) => (
+                <div key={u.id} className="flex items-center gap-3">
+                  <div className="flex-1 truncate">{u.name}</div>
+                  <Input type="number" min={1} value={u.qty} onChange={(e)=>{
+                    const v = Math.max(1, Number(e.target.value||1));
+                    setPendingUpdates(prev => prev.map((it,i)=> i===idx?{...it, qty:v}:it));
+                  }} className="w-24" />
+                  <Button variant="ghost" size="sm" onClick={()=> setPendingUpdates(prev => prev.filter((_,i)=>i!==idx))}>Remove</Button>
+                </div>
+              ))}
+              <div className="flex justify-end gap-2">
+                <Button variant="outline" onClick={()=> setPendingUpdates([])}>Clear</Button>
+                <Button onClick={() => {
+                  const all = dataManager.getAllProducts();
+                  pendingUpdates.forEach(u => {
+                    const p = all.find(pp => pp.id === u.id);
+                    if (p) {
+                      dataManager.updateProduct(p.id, { stock: (p.stock || 0) + u.qty });
+                    }
+                  });
+                  try {
+                    const loaded = dataManager.getAllProducts().map(p => ({
+                      id: p.id,
+                      name: p.name,
+                      sku: p.sku,
+                      category: p.category,
+                      price: p.price,
+                      stock: p.stock,
+                      minStock: p.lowStockThreshold || 10,
+                      status: p.isActive ? (p.stock > 0 ? 'active' as const : 'out_of_stock' as const) : 'inactive' as const,
+                      lastUpdated: new Date().toISOString()
+                    }));
+                    setProducts(loaded);
+                  } catch {}
+                  setPendingUpdates([]);
+                  enhancedToast.success('Inventory Updated', 'Applied scanned stock updates');
+                }}>Apply Updates</Button>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
       {/* Enhanced Product List */}
       <Card>
         <CardHeader className="pb-3">
@@ -1220,6 +1283,40 @@ export default function InventoryEnhanced() {
           </Tabs>
         </DialogContent>
       </Dialog>
+
+      {/* Scanner Overlay */}
+      {scannerOpen && (
+        <BarcodeScanner
+          open={scannerOpen}
+          onClose={() => setScannerOpen(false)}
+          onBarcode={async (code: string) => {
+            const all = dataManager.getAllProducts();
+            const match = all.find(p => (p.sku || '').trim() === code.trim());
+            if (match) {
+              setPendingUpdates(prev => (prev.find(p => p.id === match.id) ? prev : [...prev, { id: match.id, name: match.name, qty: 1 }]));
+              if (navigator.vibrate) navigator.vibrate(30);
+              enhancedToast.info('Scanned', `${match.name} ready for update`);
+              return true;
+            }
+            setPendingBarcode(code);
+            setQuickAddOpen(true);
+            enhancedToast.warning('No product found', 'Create product or scan again');
+            return false;
+          }}
+          title="Scan Products"
+        />
+      )}
+
+      {/* Quick Add Product for unknown scans */}
+      <QuickAddProductModal
+        open={quickAddOpen}
+        onClose={() => setQuickAddOpen(false)}
+        barcode={pendingBarcode}
+        onCreated={(p) => {
+          setPendingUpdates(prev => (prev.find(x=>x.id===p.id) ? prev : [...prev, { id: p.id, name: p.name, qty: 1 }]));
+          enhancedToast.success('Product Created', `${p.name} added to updates`);
+        }}
+      />
 
     </div>
   );

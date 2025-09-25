@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -18,7 +18,10 @@ import { professionalInvoiceService } from '@/lib/professional-invoice-service';
 import { authService } from '@/lib/auth-service';
 import { getBusinessData } from '@/lib/business-data';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Camera } from 'lucide-react';
+import BarcodeScanner from '@/components/BarcodeScanner';
+import QuickAddProductModal from '@/components/QuickAddProductModal';
+import { usePermissions } from '@/lib/permissions';
 
 interface LineItem { id: string; type: 'product' | 'service'; name: string; quantity: number; unitPrice: number; isCustom?: boolean; }
 
@@ -44,12 +47,17 @@ interface FormState {
 
 export default function NewSale() {
   const { toast } = useToast();
-  const [products, setProducts] = useState<{ id: string; name: string; sku?: string; costPerUnit?: number }[]>([]);
+  const permissions = usePermissions();
+  const [products, setProducts] = useState<{ id: string; name: string; sku?: string; costPerUnit?: number; price?: number }[]>([]);
   const [services, setServices] = useState<{ id: string; name: string; serviceCharge: number }[]>([]);
   const [items, setItems] = useState<LineItem[]>([]);
   const [staff, setStaff] = useState<{ id: string; name: string }[]>([]);
   const [generated, setGenerated] = useState<{ invoiceId: string; invoiceNumber: string; phone: string; data: any } | null>(null);
   const [sendVia, setSendVia] = useState<'SMS'|'WhatsApp'|'Email'>("SMS");
+  const [showScanner, setShowScanner] = useState(false);
+  const scannedMapRef = useRef<Record<string, { id: string; name: string; unitPrice: number }>>({});
+  const [showQuickAdd, setShowQuickAdd] = useState(false);
+  const [pendingBarcode, setPendingBarcode] = useState<string | null>(null);
   const [form, setForm] = useState<FormState>({
     productId: '',
     productLabel: '',
@@ -314,8 +322,14 @@ export default function NewSale() {
                   <Input type="number" inputMode="numeric" min={1} placeholder="Qty" value={form.productQty || 1} onChange={e => setForm(prev => ({ ...prev, productQty: Number(e.target.value) }))} />
                   <Input type="number" inputMode="decimal" min={0} step={0.01} placeholder="Unit price" value={form.productUnitPrice || 0} onChange={e => setForm(prev => ({ ...prev, productUnitPrice: Number(e.target.value) }))} />
                 </div>
-                <div>
+                <div className="flex gap-2 flex-wrap">
                   <Button type="button" variant="outline" className="h-11 w-full sm:w-auto" onClick={addProductItem}>Add Product</Button>
+                  {permissions.hasPermission('viewAddEditOrders') && (
+                    <Button type="button" className="h-11 w-full sm:w-auto" onClick={() => setShowScanner(true)}>
+                      <Camera className="w-4 h-4 mr-2" />
+                      Use Camera / Scan Products
+                    </Button>
+                  )}
                 </div>
               </div>
 
@@ -489,7 +503,15 @@ export default function NewSale() {
                       <Input type="number" inputMode="decimal" min={0} step={0.01} placeholder="Unit price" value={form.productUnitPrice || 0} onChange={e => setForm(prev => ({ ...prev, productUnitPrice: Number(e.target.value) }))} />
                     </div>
                   </div>
-                  <Button type="button" variant="outline" onClick={addProductItem}>Add Product</Button>
+                  <div className="flex gap-2">
+                    <Button type="button" variant="outline" className="flex-1" onClick={addProductItem}>Add Product</Button>
+                    {permissions.hasPermission('viewAddEditOrders') && (
+                      <Button type="button" className="flex-1" onClick={() => setShowScanner(true)}>
+                        <Camera className="w-4 h-4 mr-2" />
+                        Scan Products
+                      </Button>
+                    )}
+                  </div>
                 </div>
 
                 {/* Service */}
@@ -713,6 +735,59 @@ export default function NewSale() {
           </CardContent>
         </Card>
       )}
+
+      {/* Scanner Overlay */}
+      {showScanner && (
+        <BarcodeScanner
+          open={showScanner}
+          onClose={() => {
+            setShowScanner(false);
+            // Merge scanned unique products into line items (each once, qty 1)
+            const unique = Object.values(scannedMapRef.current);
+            if (unique.length) {
+              setItems(prev => {
+                const existingIds = new Set(prev.map(i => i.id));
+                const additions: LineItem[] = [];
+                unique.forEach(p => {
+                  if (!existingIds.has(p.id)) {
+                    additions.push({ id: p.id, type: 'product', name: p.name, quantity: 1, unitPrice: p.unitPrice });
+                  }
+                });
+                return [...prev, ...additions];
+              });
+            }
+            scannedMapRef.current = {};
+          }}
+          onBarcode={async (code: string) => {
+            // Lookup by SKU (barcode)
+            const all = dataManager.getAllProducts();
+            const match = all.find(p => (p.sku || '').trim() === code.trim());
+            if (match) {
+              scannedMapRef.current[match.id] = { id: match.id, name: match.name, unitPrice: (match.price as any) ?? (match as any).costPerUnit ?? 0 };
+              toast({ title: 'Scanned', description: `${match.name} added`, variant: 'default' });
+              return true;
+            }
+            // Not found -> open quick add with prefilled barcode
+            setPendingBarcode(code);
+            setShowQuickAdd(true);
+            toast({ title: 'No product found', description: 'Create product or try again', variant: 'warning' as any });
+            return false;
+          }}
+          title="Scan Products"
+        />
+      )}
+
+      {/* Quick Add Product */}
+      <QuickAddProductModal
+        open={showQuickAdd}
+        onClose={() => setShowQuickAdd(false)}
+        barcode={pendingBarcode}
+        onCreated={(p) => {
+          // Add newly created to scanned set, keep scanner open for continuous scanning
+          scannedMapRef.current[p.id] = { id: p.id, name: p.name, unitPrice: p.price };
+          toast({ title: 'Product Created', description: `${p.name} ready to bill`, variant: 'default' });
+        }}
+      />
     </div>
   );
 }
