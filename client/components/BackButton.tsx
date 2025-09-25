@@ -104,23 +104,23 @@ export default function BackButton({
 
       {/* Breadcrumb Navigation */}
       {showBreadcrumb && breadcrumbs.length > 1 && (
-        <nav className="flex items-center space-x-1 text-sm text-gray-600">
+        <nav className="flex flex-nowrap items-center space-x-1 text-sm text-gray-600 overflow-hidden">
           {breadcrumbs.map((item, index) => (
             <React.Fragment key={index}>
               {index > 0 && (
                 <ChevronRight className="w-4 h-4 text-gray-400" />
               )}
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1 min-w-0">
                 {item.icon}
                 {item.path ? (
                   <button
                     onClick={() => navigate(item.path!)}
-                    className="hover:text-blue-600 transition-colors font-medium"
+                    className="hover:text-blue-600 transition-colors font-medium whitespace-nowrap truncate-safe text-left"
                   >
                     {item.label}
                   </button>
                 ) : (
-                  <span className="text-gray-900 font-medium">{item.label}</span>
+                  <span className="text-gray-900 font-medium whitespace-nowrap truncate-safe">{item.label}</span>
                 )}
               </div>
             </React.Fragment>
