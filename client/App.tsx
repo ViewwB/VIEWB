@@ -100,83 +100,35 @@ const App = () => {
             {/* Placeholder routes for future features */}
             <Route
               path="/demo"
-              element={
-                <PlaceholderPage
-                  title="Product Demo"
-                  description="Watch our comprehensive product demo to see how Insygth can transform your business operations."
-                  feature="The interactive demo"
-                />
-              }
+              element={<Navigate to="/" replace />}
             />
             <Route
               path="/features"
-              element={
-                <PlaceholderPage
-                  title="Features"
-                  description="Explore all the powerful features that make Insygth the complete business management solution."
-                  feature="The features page"
-                />
-              }
+              element={<Navigate to="/" replace />}
             />
             <Route
               path="/pricing"
-              element={
-                <PlaceholderPage
-                  title="Pricing Plans"
-                  description="Choose the perfect plan for your business needs with transparent, affordable pricing."
-                  feature="Pricing information"
-                />
-              }
+              element={<Navigate to="/" replace />}
             />
             <Route
               path="/integrations"
-              element={
-                <PlaceholderPage
-                  title="Integrations"
-                  description="Connect Insygth with your favorite tools and services for seamless workflow."
-                  feature="Integration marketplace"
-                />
-              }
+              element={<Navigate to="/" replace />}
             />
             <Route
               path="/about"
-              element={
-                <PlaceholderPage
-                  title="About Us"
-                  description="Learn more about our mission to empower businesses with intelligent management tools."
-                  feature="Company information"
-                />
-              }
+              element={<Navigate to="/" replace />}
             />
             <Route
               path="/contact"
-              element={
-                <PlaceholderPage
-                  title="Contact Us"
-                  description="Get in touch with our team for support, sales inquiries, or partnership opportunities."
-                  feature="Contact form"
-                />
-              }
+              element={<Navigate to="/" replace />}
             />
             <Route
               path="/support"
-              element={
-                <PlaceholderPage
-                  title="Support Center"
-                  description="Find help, documentation, and resources to get the most out of Insygth."
-                  feature="Support resources"
-                />
-              }
+              element={<Navigate to="/" replace />}
             />
             <Route
               path="/privacy"
-              element={
-                <PlaceholderPage
-                  title="Privacy Policy"
-                  description="Learn how we protect your data and respect your privacy while using Insygth."
-                  feature="Privacy policy"
-                />
-              }
+              element={<Navigate to="/" replace />}
             />
 
             {/* Dashboard sub-routes */}
