@@ -28,7 +28,8 @@ export const ROUTES = {
   staffApprovals: "/dashboard/staff/approvals",
 
   // Tasks & Communication
-  tasksAssignment: "/dashboard/tasks/assignment",
+  tasks: "/dashboard/tasks",
+    tasksAssignment: "/dashboard/tasks/assignment",
   chat: "/dashboard/chat",
   whatsapp: "/dashboard/whatsapp",
   paymentReminders: "/dashboard/payment-reminders",
