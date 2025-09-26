@@ -315,12 +315,7 @@ const InvoicePreview: React.FC = () => {
                 <ArrowLeft className="w-4 h-4 mr-2" />
                 Back to Sales Documents
               </Button>
-              <div className="text-sm text-gray-500">
-                <Link to="/dashboard/add-sale" className="text-blue-600 hover:text-blue-700 transition-colors">
-                  Create a new invoice instead
-                </Link>
-              </div>
-            </div>
+                          </div>
           </div>
         </div>
       </div>
