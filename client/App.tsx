@@ -505,73 +505,31 @@ const App = () => {
             />
             <Route
               path="/dashboard/retailer/inventory"
-              element={
-                <PlaceholderPage
-                  title="Shop Owner Inventory"
-                  description="Advanced inventory management with stock tracking, variants, and alerts."
-                  feature="Retail inventory system"
-                />
-              }
+              element={<Navigate to="/dashboard/inventory" replace />}
             />
             <Route
               path="/dashboard/retailer/offers"
-              element={
-                <PlaceholderPage
-                  title="Offers & Promotions"
-                  description="Create and manage time-limited discounts and combo offers."
-                  feature="Promotion management"
-                />
-              }
+              element={<Navigate to="/dashboard" replace />}
             />
             <Route
               path="/dashboard/retailer/expenses"
-              element={
-                <PlaceholderPage
-                  title="Expense Tracking"
-                  description="Track daily and monthly business expenses with categorization."
-                  feature="Expense management"
-                />
-              }
+              element={<Navigate to="/dashboard" replace />}
             />
             <Route
               path="/dashboard/retailer/sales-analytics"
-              element={
-                <PlaceholderPage
-                  title="Sales Analytics"
-                  description="Detailed sales reports with visual trends and insights."
-                  feature="Sales analytics"
-                />
-              }
+              element={<Navigate to="/dashboard/analytics" replace />}
             />
             <Route
               path="/dashboard/retailer/gst-reports"
-              element={
-                <PlaceholderPage
-                  title="GST Reports"
-                  description="Generate and download GST filing data and compliance reports."
-                  feature="GST reporting"
-                />
-              }
+              element={<Navigate to="/dashboard" replace />}
             />
             <Route
               path="/dashboard/retailer/catalog-sharing"
-              element={
-                <PlaceholderPage
-                  title="Catalog Sharing"
-                  description="Share product catalogs via PDF/WhatsApp"
-                  feature="Catalog sharing"
-                />
-              }
+              element={<Navigate to="/dashboard/sales-documents" replace />}
             />
             <Route
               path="/dashboard/retailer/inventory-sync"
-              element={
-                <PlaceholderPage
-                  title="Multi-Branch Inventory Sync"
-                  description="Synchronize inventory across multiple retail locations"
-                  feature="Inventory synchronization"
-                />
-              }
+              element={<Navigate to="/dashboard" replace />}
             />
 
             {/* Manufacturer specific routes */}
@@ -603,73 +561,31 @@ const App = () => {
             />
             <Route
               path="/dashboard/manufacturer/production-planning"
-              element={
-                <PlaceholderPage
-                  title="Production Planning"
-                  description="Plan and schedule production runs with resource allocation."
-                  feature="Production planning"
-                />
-              }
+              element={<Navigate to="/dashboard/manufacturer/production" replace />}
             />
             <Route
               path="/dashboard/manufacturer/waste-tracking"
-              element={
-                <PlaceholderPage
-                  title="Waste Tracking"
-                  description="Monitor and analyze production waste and loss."
-                  feature="Waste management"
-                />
-              }
+              element={<Navigate to="/dashboard/manufacturer/production-logs" replace />}
             />
             <Route
               path="/dashboard/manufacturer/cost-per-unit"
-              element={
-                <PlaceholderPage
-                  title="Cost per Unit Calculator"
-                  description="Calculate precise manufacturing costs per unit."
-                  feature="Cost calculation"
-                />
-              }
+              element={<Navigate to="/dashboard/manufacturer/production" replace />}
             />
             <Route
               path="/dashboard/manufacturer/dispatch"
-              element={
-                <PlaceholderPage
-                  title="Dispatch Management"
-                  description="Manage finished goods dispatch and delivery."
-                  feature="Dispatch management"
-                />
-              }
+              element={<Navigate to="/dashboard" replace />}
             />
             <Route
               path="/dashboard/manufacturer/purchase-orders"
-              element={
-                <PlaceholderPage
-                  title="Purchase Order Management"
-                  description="Manage supplier purchase orders and procurement."
-                  feature="Purchase order system"
-                />
-              }
+              element={<Navigate to="/dashboard" replace />}
             />
             <Route
               path="/dashboard/manufacturer/staff-productivity"
-              element={
-                <PlaceholderPage
-                  title="Staff Productivity Tracker"
-                  description="Track and analyze staff productivity metrics."
-                  feature="Productivity tracking"
-                />
-              }
+              element={<Navigate to="/dashboard/staff/performance" replace />}
             />
             <Route
               path="/dashboard/manufacturer/vendor-management"
-              element={
-                <PlaceholderPage
-                  title="Vendor Management"
-                  description="Manage supplier relationships and performance."
-                  feature="Vendor management"
-                />
-              }
+              element={<Navigate to="/dashboard" replace />}
             />
             <Route
               path="/dashboard/manufacturer/sales-commission"
@@ -683,13 +599,7 @@ const App = () => {
             />
             <Route
               path="/dashboard/manufacturer/multi-branch-sync"
-              element={
-                <PlaceholderPage
-                  title="Multi-Branch Sync"
-                  description="Synchronize data across manufacturing locations."
-                  feature="Multi-branch sync"
-                />
-              }
+              element={<Navigate to="/dashboard" replace />}
             />
 
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
