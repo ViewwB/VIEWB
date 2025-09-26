@@ -6,7 +6,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner"
 import { ToastContainer } from "@/components/Toast"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { BrowserRouter, Routes, Route } from "react-router-dom"
-import React, { useEffect, lazy } from "react"
+import React, { useEffect, lazy, Suspense } from "react"
 import Index from "./pages/Index"
 import Signup from "./pages/Signup"
 import Signin from "./pages/Signin"
@@ -39,7 +39,6 @@ import ProductionPage from "./pages/business/manufacturer/Production"
 import ProductionLogs from "./pages/business/manufacturer/ProductionLogs"
 import AttendanceManagement from "./pages/staff/AttendanceManagement"
 import PerformanceTracking from "./pages/staff/PerformanceTracking"
-import StaffCommissionManagement from "./pages/staff/CommissionManagement"
 import StaffLeaderboard from "./pages/staff/StaffLeaderboard"
 import StaffAttendance from "./pages/staff/StaffAttendance"
 import SupportTickets from "./pages/staff/SupportTickets"
@@ -83,6 +82,7 @@ const App = () => {
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <Suspense fallback={<div className="p-4">Loading...</div>}>
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/signup" element={<Signup />} />
@@ -754,6 +754,7 @@ const App = () => {
 
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
           <FloatingBackButton />
         </BrowserRouter>
         <ToastContainer />
