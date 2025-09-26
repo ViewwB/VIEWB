@@ -54,7 +54,6 @@ import ProductManagement from "./pages/dashboard/ProductManagement"
 import OrderManagement from "./pages/dashboard/OrderManagement"
 import StaffManagementSystem from "./pages/dashboard/StaffManagementSystem"
 import StaffApprovals from "./pages/dashboard/StaffApprovals"
-import PlaceholderPage from "./pages/PlaceholderPage"
 import NotFound from "./pages/NotFound"
 // New feature components
 import CRM from "./pages/dashboard/CRM"
