@@ -320,8 +320,8 @@ export default function SettingsPage() {
               
               <div className="space-y-3">
                 <div className="flex items-center space-x-2">
-                  <Switch id="twoFactor" />
-                  <Label htmlFor="twoFactor">Enable Two-Factor Authentication (Coming Soon)</Label>
+                  <Switch id="twoFactor" disabled />
+                  <Label htmlFor="twoFactor">Two-Factor Authentication</Label>
                 </div>
                 <div className="flex items-center space-x-2">
                   <Switch id="loginAlerts" defaultChecked />
