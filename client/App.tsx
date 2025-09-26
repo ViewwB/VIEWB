@@ -168,24 +168,10 @@ const App = () => {
               }
             />
             <Route
-              path="/dashboard/users"
-              element={
-                <PlaceholderPage
-                  title="User Management"
-                  description="Manage team members, roles, and permissions for your business."
-                  feature="User management"
-                />
-              }
+              path="/dashboard/users" element={<Navigate to={ROUTES.staff} replace />}
             />
             <Route
-              path="/dashboard/financials"
-              element={
-                <PlaceholderPage
-                  title="Financial Reports"
-                  description="View P&L statements, EBITDA analysis, and comprehensive financial reporting."
-                  feature="Financial reports"
-                />
-              }
+              path="/dashboard/financials" element={<Navigate to={ROUTES.analytics} replace />}
             />
             <Route
               path="/dashboard/tasks"
@@ -196,24 +182,10 @@ const App = () => {
               }
             />
             <Route
-              path="/dashboard/hr"
-              element={
-                <PlaceholderPage
-                  title="HR & Attendance"
-                  description="Manage staff attendance, leave requests, and HR operations."
-                  feature="HR management"
-                />
-              }
+              path="/dashboard/hr" element={<Navigate to={ROUTES.staffAttendance} replace />}
             />
             <Route
-              path="/dashboard/assets"
-              element={
-                <PlaceholderPage
-                  title="Asset Management"
-                  description="Track business assets, liabilities, and resource allocation."
-                  feature="Asset tracking"
-                />
-              }
+              path="/dashboard/assets" element={<Navigate to={ROUTES.dashboard} replace />}
             />
             <Route
               path="/dashboard/ai"
@@ -224,24 +196,10 @@ const App = () => {
               }
             />
             <Route
-              path="/dashboard/qr-scanner"
-              element={
-                <PlaceholderPage
-                  title="QR Code Scanner"
-                  description="Scan QR codes for quick product lookup and data entry."
-                  feature="QR scanner"
-                />
-              }
+              path="/dashboard/qr-scanner" element={<Navigate to={ROUTES.dashboard} replace />}
             />
             <Route
-              path="/dashboard/asset-tracker"
-              element={
-                <PlaceholderPage
-                  title="Asset Tracker"
-                  description="Real-time tracking of vehicles, equipment, and business assets."
-                  feature="Asset tracker"
-                />
-              }
+              path="/dashboard/asset-tracker" element={<Navigate to={ROUTES.dashboard} replace />}
             />
             <Route
               path="/dashboard/performance"
@@ -252,14 +210,7 @@ const App = () => {
               }
             />
             <Route
-              path="/dashboard/todo"
-              element={
-                <PlaceholderPage
-                  title="Task & To-Do Manager"
-                  description="Personal and team task management with priorities and deadlines."
-                  feature="Todo management"
-                />
-              }
+              path="/dashboard/todo" element={<Navigate to={ROUTES.tasks} replace />}
             />
             <Route
               path="/dashboard/chat"
@@ -278,14 +229,7 @@ const App = () => {
               }
             />
             <Route
-              path="/dashboard/activity-logs"
-              element={
-                <PlaceholderPage
-                  title="Activity Logs"
-                  description="Monitor user actions and system activity for security and auditing."
-                  feature="Activity monitoring"
-                />
-              }
+              path="/dashboard/activity-logs" element={<Navigate to={ROUTES.dashboard} replace />}
             />
             <Route
               path="/dashboard/branches"
@@ -297,24 +241,10 @@ const App = () => {
             />
             <Route path="/dashboard/settings" element={<Settings />} />
             <Route
-              path="/dashboard/export"
-              element={
-                <PlaceholderPage
-                  title="Data Export"
-                  description="Export business data to CSV, Excel, and other formats."
-                  feature="Data export"
-                />
-              }
+              path="/dashboard/export" element={<Navigate to={ROUTES.dashboard} replace />}
             />
             <Route
-              path="/dashboard/import"
-              element={
-                <PlaceholderPage
-                  title="Data Import"
-                  description="Import data from CSV, Excel, and external sources."
-                  feature="Data import"
-                />
-              }
+              path="/dashboard/import" element={<Navigate to={ROUTES.dashboard} replace />}
             />
 
             {/* Staff Management Routes */}
