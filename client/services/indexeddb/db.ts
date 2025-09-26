@@ -23,7 +23,7 @@ let dbPromise: Promise<IDBPDatabase<DBSchema>> | null = null
 
 export function getDB() {
   if (!dbPromise) {
-    dbPromise = openDB<DBSchema>("insygth_db", 7, {
+    dbPromise = openDB<DBSchema>("insygth_db", 8, {
       upgrade(db, oldVersion) {
         if (!db.objectStoreNames.contains("raw_materials")) db.createObjectStore("raw_materials", { keyPath: "id" })
         if (!db.objectStoreNames.contains("products")) db.createObjectStore("products", { keyPath: "id" })
@@ -72,6 +72,13 @@ export function getDB() {
 
         if (!db.objectStoreNames.contains("services")) {
           db.createObjectStore("services", { keyPath: "id" })
+        }
+        if (!db.objectStoreNames.contains("sender_config_events")) {
+          const ev = db.createObjectStore("sender_config_events", { keyPath: "id" });
+          ev.createIndex("businessId", "businessId", { unique: false });
+          ev.createIndex("channel", "channel", { unique: false });
+          ev.createIndex("action", "action", { unique: false });
+          ev.createIndex("timestamp", "timestamp", { unique: false });
         }
       },
     })
