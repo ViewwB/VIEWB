@@ -23,6 +23,7 @@ import BranchManagement from "./pages/dashboard/BranchManagement"
 import StaffRequests from "./pages/StaffRequests"
 import ImportBatchDetail from "./pages/dashboard/ImportBatchDetail"
 import FloatingBackButton from "./components/FloatingBackButton"
+import { ROUTES } from '@/lib/routes';
 
 // Code-split heavy routes
 const AnalyticsSystem = lazy(() => import("./pages/dashboard/AnalyticsSystem"))
