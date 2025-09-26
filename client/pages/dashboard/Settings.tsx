@@ -342,6 +342,11 @@ export default function SettingsPage() {
           </div>
         </div>
 
+        {/* Business Sender IDs (One-time Setup) */}
+        {(permissions.isOwner || permissions.hasPermission('manage_settings')) && (
+          <BusinessSenderSection />
+        )}
+
         {/* Sidebar Settings */}
         <div className="space-y-6">
           {/* Quick Actions */}
