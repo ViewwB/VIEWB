@@ -12,7 +12,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { staffService, StaffMember } from '@/lib/staff-service';
 import { authService } from '@/lib/auth-service';
-import { UserRole } from '@/shared/types';
+import { UserRole } from '@shared/types';
 
 interface AddStaffFormData {
   name: string;

@@ -1,4 +1,4 @@
-import type { UserRole, BusinessType } from "@/shared/types"
+import type { UserRole, BusinessType } from "@shared/types"
 import { notificationService } from "@/lib/notification-service"
 
 interface AuthUser {

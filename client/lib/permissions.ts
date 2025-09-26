@@ -1,4 +1,4 @@
-import type { UserRole, BusinessType } from "@/shared/types"
+import type { UserRole, BusinessType } from "@shared/types"
 import { authService } from "@/lib/auth-service"
 
 // Initialize permissions system for a user and business

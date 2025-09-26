@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { authService } from '@/lib/auth-service';
-import { UserRole } from '@/shared/types';
+import { UserRole } from '@shared/types';
 import { Card, CardContent } from '@/components/ui/card';
 import { Shield, AlertTriangle } from 'lucide-react';
 

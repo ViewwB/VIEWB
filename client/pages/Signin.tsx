@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { PieChart, Eye, EyeOff, ArrowLeft, Loader2, User, Users, Shield, CheckCircle, XCircle } from "lucide-react"
 import { authService, type StaffSigninData } from "@/lib/auth-service"
-import type { UserRole } from "@/shared/types"
+import type { UserRole } from "@shared/types"
 
 const Signin: React.FC = () => {
   const navigate = useNavigate()
