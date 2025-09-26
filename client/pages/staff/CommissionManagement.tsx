@@ -40,9 +40,13 @@ export default function CommissionManagement() {
   const [selectedStaff, setSelectedStaff] = useState<string>('all');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedSearchQuery, setDebouncedSearchQuery] = useState('');
   const [isAddCommissionOpen, setIsAddCommissionOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
+  const [page, setPage] = useState(1);
+  const pageSize = 20;
+  const isMounted = React.useRef(true);
 
   const [commissionForm, setCommissionForm] = useState<CommissionFormData>({
     staffId: '',
@@ -60,31 +64,41 @@ export default function CommissionManagement() {
   const isSalesStaff = user?.role === 'sales_staff' || user?.role === 'sales_executive';
 
   useEffect(() => {
-    loadCommissions();
-    loadStaff();
-    
-    // Set default period to current month
+    isMounted.current = true;
+    // Set default period to current month first
     const now = new Date();
     const currentPeriod = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
     setSelectedPeriod(currentPeriod);
+    loadStaff();
+    return () => { isMounted.current = false }
   }, []);
 
   useEffect(() => {
     loadCommissions();
+    setPage(1);
   }, [selectedPeriod, selectedStaff]);
 
   const loadCommissions = () => {
     const targetStaffId = isSalesStaff && !canManageCommissions ? user?.id : (selectedStaff === 'all' ? undefined : selectedStaff);
-    const commissionList = staffService.getCommissionRecords(targetStaffId, selectedPeriod);
-    setCommissions(commissionList);
+    const commissionList = staffService.getCommissionRecords(targetStaffId, selectedPeriod) || [];
+    if (isMounted.current) {
+      setCommissions(commissionList);
+    }
   };
 
   const loadStaff = () => {
-    const staffList = staffService.getStaffList().filter(member => 
+    const staffList = (staffService.getStaffList() || []).filter(member =>
       member.role === 'sales_staff' || member.role === 'sales_executive'
     );
-    setStaff(staffList);
+    if (isMounted.current) {
+      setStaff(staffList);
+    }
   };
+
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedSearchQuery(searchQuery), 200);
+    return () => clearTimeout(t);
+  }, [searchQuery]);
 
   const handleAddCommission = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -122,18 +136,20 @@ export default function CommissionManagement() {
       };
 
       const result = await staffService.addSalesCommission(commissionData);
-      
+
       if (result.success) {
         loadCommissions();
+        if (!isMounted.current) return;
         setIsAddCommissionOpen(false);
         resetCommissionForm();
       } else {
+        if (!isMounted.current) return;
         setError(result.message);
       }
     } catch (error) {
-      setError('Failed to add commission record');
+      if (isMounted.current) setError('Failed to add commission record');
     } finally {
-      setIsLoading(false);
+      if (isMounted.current) setIsLoading(false);
     }
   };
 
@@ -158,7 +174,7 @@ export default function CommissionManagement() {
     setError('');
   };
 
-  const getCommissionSummary = (): CommissionSummary[] => {
+  const commissionSummary = React.useMemo<CommissionSummary[]>(() => {
     const summaryMap = new Map<string, CommissionSummary>();
 
     commissions.forEach(commission => {
@@ -186,7 +202,7 @@ export default function CommissionManagement() {
     });
 
     return Array.from(summaryMap.values()).sort((a, b) => b.totalCommission - a.totalCommission);
-  };
+  }, [commissions]);
 
   const getStatusBadge = (status: string) => {
     const variants = {
@@ -247,18 +263,20 @@ export default function CommissionManagement() {
     window.URL.revokeObjectURL(url);
   };
 
-  const filteredCommissions = commissions.filter(commission => {
-    const matchesStatus = statusFilter === 'all' || commission.status === statusFilter;
-    const matchesSearch = commission.staffName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         commission.productService.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         commission.saleId.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesStatus && matchesSearch;
-  });
+  const filteredCommissions = React.useMemo(() => {
+    const q = debouncedSearchQuery.toLowerCase();
+    return (commissions || []).filter(commission => {
+      const matchesStatus = statusFilter === 'all' || commission.status === statusFilter;
+      const matchesSearch = commission.staffName.toLowerCase().includes(q) ||
+                           commission.productService.toLowerCase().includes(q) ||
+                           commission.saleId.toLowerCase().includes(q);
+      return matchesStatus && matchesSearch;
+    });
+  }, [commissions, statusFilter, debouncedSearchQuery]);
 
-  const commissionSummary = getCommissionSummary();
-  const totalSales = commissionSummary.reduce((sum, item) => sum + item.totalSales, 0);
-  const totalCommissions = commissionSummary.reduce((sum, item) => sum + item.totalCommission, 0);
-  const pendingCommissions = commissionSummary.reduce((sum, item) => sum + item.pendingCommission, 0);
+  const totalSales = React.useMemo(() => commissionSummary.reduce((sum, item) => sum + item.totalSales, 0), [commissionSummary]);
+  const totalCommissions = React.useMemo(() => commissionSummary.reduce((sum, item) => sum + item.totalCommission, 0), [commissionSummary]);
+  const pendingCommissions = React.useMemo(() => commissionSummary.reduce((sum, item) => sum + item.pendingCommission, 0), [commissionSummary]);
 
   if (!user) {
     return (
@@ -627,7 +645,7 @@ export default function CommissionManagement() {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {filteredCommissions.map((commission) => (
+                {filteredCommissions.slice((page-1)*pageSize, page*pageSize).map((commission) => (
                   <div key={commission.id} className="flex items-center justify-between p-4 border rounded-lg">
                     <div className="space-y-1">
                       <div className="flex items-center space-x-2">
@@ -685,6 +703,17 @@ export default function CommissionManagement() {
               </div>
             </CardContent>
           </Card>
+
+          {/* Pagination */}
+          {filteredCommissions.length > pageSize && (
+            <div className="flex items-center justify-between pt-2">
+              <div className="text-sm text-gray-600">Page {page} of {Math.ceil(filteredCommissions.length / pageSize)}</div>
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm" onClick={() => setPage(p => Math.max(1, p-1))} disabled={page === 1}>Prev</Button>
+                <Button variant="outline" size="sm" onClick={() => setPage(p => Math.min(Math.ceil(filteredCommissions.length / pageSize), p+1))} disabled={page >= Math.ceil(filteredCommissions.length / pageSize)}>Next</Button>
+              </div>
+            </div>
+          )}
         </TabsContent>
       </Tabs>
     </div>

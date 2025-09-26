@@ -6,6 +6,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner"
 import { ToastContainer } from "@/components/Toast"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { BrowserRouter, Routes, Route } from "react-router-dom"
+import React, { useEffect, lazy } from "react"
 import Index from "./pages/Index"
 import Signup from "./pages/Signup"
 import Signin from "./pages/Signin"
@@ -16,11 +17,17 @@ import Settings from "./pages/dashboard/Settings"
 import ProtectedRoute from "./components/ProtectedRoute"
 import { ThemeProvider } from "next-themes"
 import ErrorBoundary from "./components/ErrorBoundary"
+import RouteBoundary from "./components/RouteBoundary"
 import Account from "./pages/dashboard/Account"
 import BranchManagement from "./pages/dashboard/BranchManagement"
 import StaffRequests from "./pages/StaffRequests"
 import ImportBatchDetail from "./pages/dashboard/ImportBatchDetail"
 import FloatingBackButton from "./components/FloatingBackButton"
+
+// Code-split heavy routes
+const AnalyticsSystem = lazy(() => import("./pages/dashboard/AnalyticsSystem"))
+const StaffCommissionManagement = lazy(() => import("./pages/staff/CommissionManagement"))
+const Inventory = lazy(() => import("./pages/dashboard/InventoryEnhanced"))
 // Business-specific components
 import CustomerDatabase from "./pages/business/retailer/CustomerDatabase"
 import Services from "./pages/business/retailer/Services"
@@ -41,7 +48,6 @@ import TaskAssignment from "./pages/TaskAssignment"
 import WhatsAppDashboard from "./pages/dashboard/WhatsAppDashboard"
 import PaymentReminders from "./pages/dashboard/PaymentReminders"
 import InventoryBatches from "./pages/dashboard/InventoryBatches"
-import Inventory from "./pages/dashboard/InventoryEnhanced"
 import NewSale from "./pages/sales/NewSale"
 import SalesDocuments from "./pages/dashboard/SalesDocuments"
 import InvoicePreview from "./pages/dashboard/InvoicePreview"
@@ -49,7 +55,6 @@ import ProductManagement from "./pages/dashboard/ProductManagement"
 import OrderManagement from "./pages/dashboard/OrderManagement"
 import StaffManagementSystem from "./pages/dashboard/StaffManagementSystem"
 import StaffApprovals from "./pages/dashboard/StaffApprovals"
-import AnalyticsSystem from "./pages/dashboard/AnalyticsSystem"
 import PlaceholderPage from "./pages/PlaceholderPage"
 import NotFound from "./pages/NotFound"
 // New feature components
@@ -61,7 +66,17 @@ import UpgradeToPremium from "./pages/UpgradeToPremium"
 
 const queryClient = new QueryClient()
 
-const App = () => (
+const App = () => {
+  useEffect(() => {
+    const handleRejection = (event: PromiseRejectionEvent) => {
+      // Prevent unhandled rejections from crashing UI
+      console.error("Unhandled promise rejection:", event.reason)
+    }
+    window.addEventListener("unhandledrejection", handleRejection)
+    return () => window.removeEventListener("unhandledrejection", handleRejection)
+  }, [])
+
+  return (
   <QueryClientProvider client={queryClient}>
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
       <ErrorBoundary>
@@ -76,7 +91,9 @@ const App = () => (
               path="/dashboard"
               element={
                 <ProtectedRoute>
-                  <Dashboard />
+                  <RouteBoundary>
+                    <Dashboard />
+                  </RouteBoundary>
                 </ProtectedRoute>
               }
             />
@@ -169,7 +186,9 @@ const App = () => (
               path="/dashboard/analytics"
               element={
                 <ProtectedRoute requiredPermission="view_basic_analytics">
-                  <AnalyticsSystem />
+                  <RouteBoundary>
+                    <AnalyticsSystem />
+                  </RouteBoundary>
                 </ProtectedRoute>
               }
             />
@@ -384,7 +403,9 @@ const App = () => (
               path="/dashboard/staff/commission"
               element={
                 <ProtectedRoute requiredPermission="financialReports">
-                  <StaffCommissionManagement />
+                  <RouteBoundary>
+                    <StaffCommissionManagement />
+                  </RouteBoundary>
                 </ProtectedRoute>
               }
             />
@@ -440,7 +461,9 @@ const App = () => (
               path="/dashboard/inventory"
               element={
                 <ProtectedRoute requiredPermission="addEditDeleteProducts">
-                  <Inventory />
+                  <RouteBoundary>
+                    <Inventory />
+                  </RouteBoundary>
                 </ProtectedRoute>
               }
             />
@@ -701,7 +724,9 @@ const App = () => (
               path="/dashboard/manufacturer/sales-commission"
               element={
                 <ProtectedRoute requiredPermission="financialReports">
-                  <StaffCommissionManagement />
+                  <RouteBoundary>
+                    <StaffCommissionManagement />
+                  </RouteBoundary>
                 </ProtectedRoute>
               }
             />
@@ -735,7 +760,8 @@ const App = () => (
       </ErrorBoundary>
     </ThemeProvider>
   </QueryClientProvider>
-)
+  )
+}
 
 {
   const container = document.getElementById("root")!

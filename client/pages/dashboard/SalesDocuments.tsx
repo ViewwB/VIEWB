@@ -216,14 +216,8 @@ const SalesDocuments: React.FC = () => {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
           <div className="space-y-2">
             <h1 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">Sales Documents</h1>
-            <p className="text-gray-600 text-lg">Manage invoices, drafts, and sales documents</p>
+            <p className="text-gray-600 text-lg">Manage invoices</p>
           </div>
-          <Link to="/dashboard/add-sale">
-            <Button size="lg" className="w-full sm:w-auto shadow-md hover:shadow-lg transition-all duration-200">
-              <Plus className="w-4 h-4 mr-2" />
-              Add New Sale
-            </Button>
-          </Link>
         </div>
 
         {/* Stats Overview */}
@@ -286,9 +280,8 @@ const SalesDocuments: React.FC = () => {
         </div>
 
         <Tabs defaultValue="invoices" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-2 gap-2">
+          <TabsList className="grid w-full grid-cols-1 gap-2">
             <TabsTrigger value="invoices">Invoices ({invoices.length})</TabsTrigger>
-            <TabsTrigger value="drafts">Drafts ({drafts.length})</TabsTrigger>
           </TabsList>
 
           {/* Invoices Tab */}
@@ -353,14 +346,7 @@ const SalesDocuments: React.FC = () => {
                     : "Start generating professional invoices for your sales. Create your first invoice to get started."
                   }
                 </p>
-                {(!searchQuery && statusFilter === 'all') && (
-                  <Link to="/dashboard/add-sale">
-                    <Button size="lg" className="shadow-md hover:shadow-lg transition-all duration-200">
-                      <Plus className="w-5 h-5 mr-2" />
-                      Create Your First Invoice
-                    </Button>
-                  </Link>
-                )}
+                {/* CTA removed per docs cleanup policy */}
               </div>
             ) : (
               <div className="space-y-4">
@@ -449,93 +435,7 @@ const SalesDocuments: React.FC = () => {
             )}
           </TabsContent>
 
-          {/* Drafts Tab */}
-          <TabsContent value="drafts" className="space-y-6">
-            {drafts.length === 0 ? (
-              <div className="text-center py-16">
-                <div className="bg-gray-50 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-6">
-                  <FileText className="w-12 h-12 text-gray-400" />
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">No drafts saved</h3>
-                <p className="text-gray-600 mb-8 max-w-md mx-auto">
-                  Draft sales will appear here when you save incomplete invoices. Start creating a new sale to save drafts.
-                </p>
-                <Link to="/dashboard/add-sale">
-                  <Button size="lg" className="shadow-md hover:shadow-lg transition-all duration-200">
-                    <Plus className="w-5 h-5 mr-2" />
-                    Create New Sale
-                  </Button>
-                </Link>
-              </div>
-            ) : (
-              <div className="space-y-4">
-                {drafts.map((draft, index) => (
-                  <Card key={index} className="hover:shadow-md transition-shadow">
-                    <CardContent className="p-6">
-                      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-                        <div className="flex-1">
-                          <div className="flex items-center gap-3 mb-2">
-                            <FileText className="w-5 h-5 text-gray-400" />
-                            <h3 className="text-lg font-semibold text-gray-900">
-                              Draft Sale
-                            </h3>
-                            <Badge variant="outline">Draft</Badge>
-                          </div>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm text-gray-600">
-                            <div>
-                              <span className="font-medium">Customer:</span>
-                              <p className="text-gray-900">{draft.customerName || 'Not specified'}</p>
-                            </div>
-                            <div>
-                              <span className="font-medium">Amount:</span>
-                              <p className="text-gray-900 font-semibold">₹{draft.total.toFixed(2)}</p>
-                            </div>
-                            <div>
-                              <span className="font-medium">Created:</span>
-                              <p className="text-gray-900">{new Date(draft.createdAt || Date.now()).toLocaleDateString()}</p>
-                            </div>
-                          </div>
-                          {draft.description && (
-                            <p className="text-sm text-gray-600 mt-2 line-clamp-2">{draft.description}</p>
-                          )}
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Button variant="outline" size="sm">
-                            <Eye className="w-4 h-4 mr-2" />
-                            Edit
-                          </Button>
-                          <AlertDialog>
-                            <AlertDialogTrigger asChild>
-                              <Button variant="outline" size="sm" className="text-red-600 hover:text-red-700">
-                                <Trash2 className="w-4 h-4" />
-                              </Button>
-                            </AlertDialogTrigger>
-                            <AlertDialogContent>
-                              <AlertDialogHeader>
-                                <AlertDialogTitle>Delete Draft</AlertDialogTitle>
-                                <AlertDialogDescription>
-                                  Are you sure you want to delete this draft? This action cannot be undone.
-                                </AlertDialogDescription>
-                              </AlertDialogHeader>
-                              <AlertDialogFooter>
-                                <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                <AlertDialogAction
-                                  onClick={() => handleDeleteDraft(index)}
-                                  className="bg-red-600 hover:bg-red-700"
-                                >
-                                  Delete
-                                </AlertDialogAction>
-                              </AlertDialogFooter>
-                            </AlertDialogContent>
-                          </AlertDialog>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            )}
-          </TabsContent>
+          {/* Drafts Tab removed */}
         </Tabs>
       </div>
     </div>

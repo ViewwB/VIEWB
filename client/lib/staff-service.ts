@@ -1,4 +1,4 @@
-import { UserRole, BusinessType, StaffMember, AttendanceRecord, LeaveRequest, StaffPerformance, TaskAssignment, SalesCommission, StaffSchedule, BranchAccess } from '@/shared/types';
+import { UserRole, BusinessType, StaffMember, AttendanceRecord, LeaveRequest, StaffPerformance, TaskAssignment, SalesCommission, StaffSchedule, BranchAccess } from '@shared/types';
 import { notificationService } from '@/lib/notification-service';
 import { authService } from '@/lib/auth-service';
 

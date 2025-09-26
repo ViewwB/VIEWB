@@ -1,4 +1,4 @@
-import { UserRole, BusinessType } from '@/shared/types';
+import { UserRole, BusinessType } from '@shared/types';
 
 interface BusinessData {
   revenue: number;

@@ -1,4 +1,4 @@
-import { TaskAssignment } from '@/shared/types';
+import { TaskAssignment } from '@shared/types';
 import { authService } from '@/lib/auth-service';
 import { staffService } from '@/lib/staff-service';
 import { notificationService } from '@/lib/notification-service';
