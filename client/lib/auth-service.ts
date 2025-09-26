@@ -323,11 +323,6 @@ class AuthService {
       localStorage.setItem(this.USER_KEY, JSON.stringify(user))
       localStorage.setItem(this.BUSINESS_DATA_KEY, JSON.stringify(business))
 
-      // Show success notification
-      notificationService.success(
-        "Business Created Successfully!",
-        "You're all set! Welcome to your new business dashboard.",
-      )
 
       return {
         success: true,
@@ -529,11 +524,7 @@ class AuthService {
       // Log successful staff sign-in for audit
       console.log(`Staff sign-in successful: ${user.name} (${user.role}) joined ${business.name}`)
 
-      // Show success notification
-      notificationService.success(
-        `Welcome, ${this.getRoleName(sanitizedData.role)}!`,
-        `You're now connected to ${business.name}. Access is limited to your role permissions.`,
-      )
+      // Welcome toast removed for post-signup cleanup policy
 
       return {
         success: true,
@@ -1009,10 +1000,6 @@ class AuthService {
       this.userDatabase.set(userId, user)
       this.businessDatabase.set(business.id, business)
 
-      notificationService.success(
-        "Business Profile Created",
-        `Your Business Code is ${business.businessCode}. Share it with staff to join.`,
-      )
       return { success: true, user, tokens, message: "Owner set passwords successfully" }
     } catch {
       return { success: false, message: "Failed to finalize business security" }
