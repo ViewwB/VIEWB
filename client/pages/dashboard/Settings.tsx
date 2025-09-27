@@ -327,6 +327,10 @@ function BusinessProfileForm({ onDirtyChange, setSaveHandler }: { onDirtyChange?
 
   const [code, setCode] = useState('');
   const [name, setName] = useState('');
+  const [ownerName, setOwnerName] = useState('');
+  const [bizType, setBizType] = useState('retailer');
+  const [gst, setGst] = useState('');
+  const [dirty, setDirty] = useState(false);
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [street, setStreet] = useState('');
