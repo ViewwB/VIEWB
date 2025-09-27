@@ -1,18 +1,42 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Badge } from '@/components/ui/badge';
+import { Switch } from '@/components/ui/switch';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import {
+  Settings as SettingsIcon,
+  Building2,
+  Save,
+  CheckCircle,
+  MessageCircle,
+  Smartphone,
+} from 'lucide-react';
+import { usePermissions } from '@/lib/permissions';
+import BackButton from '@/components/BackButton';
+import UpgradeButton from '@/components/UpgradeButton';
 
+import { authService } from '@/lib/auth-service';
+import { businessRepository, type StoredBusiness } from '@/services/indexeddb/repositories/businessRepository';
+import { sha256Hex, maskKey } from '@/lib/crypto';
+import { senderConfigRepository } from '@/services/indexeddb/repositories/senderConfigRepository';
+import { whatsappClient, smsClient } from '@/lib/channel-clients';
+import { useRef, useMemo } from 'react';
+
+// Helper validators
 function isE164(phone: string) {
   return /^\+?[1-9]\d{7,14}$/.test((phone || '').replace(/\s+/g, ''));
 }
 function isValidApiKey(key: string) {
   return /^[A-Za-z0-9._-]{20,}$/.test(key || '');
 }
-
 function formatTimestamp(ts?: string | null) {
   if (!ts) return 'Never';
   try { return new Date(ts).toLocaleString(); } catch { return String(ts); }
 }
-
 function daysAgo(ts?: string | null) {
   if (!ts) return Infinity;
   const diff = Date.now() - new Date(ts).getTime();
@@ -249,6 +273,105 @@ function BusinessSenderSection() {
           </div>
         </CardContent>
       </Card>
+    </div>
+  );
+}
+
+export default function SettingsPage() {
+  const permissions = usePermissions();
+  const [isSaving, setIsSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+
+  if (!permissions.hasPermission('manage_settings')) {
+    return (
+      <div className="p-6">
+        <Card>
+          <CardContent className="p-6 text-center">
+            <h3 className="text-lg font-medium text-gray-900 mb-2">Access Restricted</h3>
+            <p className="text-gray-500">You don't have permission to access business settings.</p>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  const handleSave = async () => {
+    setIsSaving(true);
+    setTimeout(() => {
+      setIsSaving(false);
+      setSaved(true);
+      setTimeout(() => setSaved(false), 3000);
+    }, 1500);
+  };
+
+  return (
+    <div className="p-4 sm:p-6 space-y-4 sm:space-y-6 pb-24">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
+        <div>
+          <BackButton className="mb-4" />
+          <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
+            <div className="w-10 h-10 bg-gradient-to-br from-gray-500 to-gray-600 rounded-lg flex items-center justify-center">
+              <SettingsIcon className="w-6 h-6 text-white" />
+            </div>
+            Business Settings
+          </h1>
+          <p className="text-gray-600 mt-1">Configure your business preferences and system settings</p>
+        </div>
+
+        <div className="flex items-center gap-3">
+          {saved && (
+            <Badge variant="default" className="bg-green-100 text-green-800">
+              <CheckCircle className="w-4 h-4 mr-1" />
+              Settings Saved
+            </Badge>
+          )}
+          <span className="hidden md:inline-flex">{permissions.isOwner && <UpgradeButton />}</span>
+          <Button onClick={handleSave} disabled={isSaving} className="bg-blue-600 hover:bg-blue-700">
+            {isSaving ? (
+              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+            ) : (
+              <Save className="w-4 h-4 mr-2" />
+            )}
+            Save Changes
+          </Button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Main Settings */}
+        <div className="lg:col-span-2 space-y-6">
+          {/* Business Information */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Building2 className="w-5 h-5" />
+                Business Information
+              </CardTitle>
+              <CardDescription>Update your business details and contact information</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <p className="text-sm text-gray-500">Business-level settings are managed here.</p>
+            </CardContent>
+          </Card>
+
+          {/* Business Sender Section */}
+          <BusinessSenderSection />
+
+        </div>
+
+        {/* Sidebar Settings */}
+        <div className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>Account</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-gray-600">Manage account and billing settings</p>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
     </div>
   );
 }
