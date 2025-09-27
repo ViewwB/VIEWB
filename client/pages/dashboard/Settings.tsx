@@ -417,25 +417,28 @@ function BusinessProfileForm({ onDirtyChange, setSaveHandler }: { onDirtyChange?
     setSaving(true);
     try {
       const address = [street, city, stateProv, pincode, country].filter(Boolean).join(', ');
-      setProfileData({ name, email, phone, address, timezone, currency, logoUrl });
-      // Update repo for name/logo to keep consistency
-      if (businessId) {
-        const rec = await businessRepository.findById(businessId) as StoredBusiness | undefined;
-        if (rec) {
-          const updated: StoredBusiness = { ...rec, name, ...(logoUrl ? { logo_url: logoUrl as any } : {}) };
-          await businessRepository.update(updated);
-        }
+      const recNow = businessId ? await businessRepository.findById(businessId) as StoredBusiness | undefined : undefined;
+      const allotted = (recNow?.businessCode) || (authBiz as any)?.businessCode || '';
+      if (code && allotted && code !== allotted) { toast({ title: 'Business Code mismatch. Please contact support.', variant: 'destructive' as any }); throw new Error('code_mismatch'); }
+      setProfileData({ name, email, phone, address, timezone, currency, logoUrl, owner: ownerName, type: bizType, ...(gst ? { gstNumber: gst } : {}) } as any);
+      // Update repo for identity
+      if (businessId && recNow) {
+        const updated: StoredBusiness = { ...recNow, name, ownerName: ownerName || recNow.ownerName, type: bizType, ...(logoUrl ? { logo_url: logoUrl as any } : {}) };
+        await businessRepository.update(updated);
       }
-      // Sync authService BUSINESS_DATA_KEY name if present
+      // Sync authService BUSINESS_DATA_KEY name/type if present
       try {
         const key = (authService as any).BUSINESS_DATA_KEY || 'business_profile';
         const raw = localStorage.getItem(key);
         if (raw) {
           const obj = JSON.parse(raw);
           obj.name = name;
+          obj.type = bizType;
           localStorage.setItem(key, JSON.stringify(obj));
         }
       } catch {}
+      setDirty(false);
+      onDirtyChange?.(false);
       toast({ title: 'Profile saved' });
     } catch {
       toast({ title: "Couldn't save. Check inputs and retry.", variant: 'destructive' as any });
