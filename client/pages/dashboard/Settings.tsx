@@ -348,6 +348,9 @@ function BusinessProfileForm({ onDirtyChange, setSaveHandler }: { onDirtyChange?
       try {
         const pd = getProfileData();
         setName(authBiz?.name || pd.name || '');
+        setOwnerName((pd as any).owner || '');
+        setBizType(((authBiz as any)?.type) || (pd as any).type || 'retailer');
+        setGst((pd as any).gstNumber || '');
         setEmail(pd.email || '');
         setPhone(pd.phone || '');
         setTimezone(pd.timezone || 'Asia/Kolkata');
@@ -357,7 +360,6 @@ function BusinessProfileForm({ onDirtyChange, setSaveHandler }: { onDirtyChange?
         setLogoPreview(pd.logoUrl || '');
         const addr = (pd.address || '').trim();
         if (addr) {
-          // Best-effort split if previously stored as a single string: Street, City, State, Pincode, Country
           const parts = addr.split(',').map(s=>s.trim());
           setStreet(parts[0] || '');
           setCity(parts[1] || '');
@@ -366,6 +368,8 @@ function BusinessProfileForm({ onDirtyChange, setSaveHandler }: { onDirtyChange?
           setPincode(parts[3] || '');
           setCountry(parts[4] || '');
         }
+        setDirty(false);
+        onDirtyChange?.(false);
       } finally {
         setLoading(false);
       }
