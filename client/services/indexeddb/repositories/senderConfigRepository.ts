@@ -4,7 +4,7 @@ export interface SenderEvent {
   id: string;
   businessId: string;
   channel: 'whatsapp' | 'sms';
-  action: 'save' | 'verify' | 'enable' | 'disable' | 'send_test' | 'fallback' | 'send_live';
+  action: 'save' | 'verify' | 'enable' | 'disable' | 'send_test' | 'fallback' | 'send_live' | 'rotate';
   actorId: string;
   timestamp: string;
   metadata?: Record<string, any>;
