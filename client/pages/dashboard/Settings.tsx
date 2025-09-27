@@ -317,7 +317,7 @@ function BusinessSenderSection() {
   );
 }
 
-function BusinessProfileForm() {
+function BusinessProfileForm({ onDirtyChange, setSaveHandler }: { onDirtyChange?: (dirty: boolean) => void; setSaveHandler?: (fn: () => Promise<void>) => void; }) {
   const { toast } = useToast();
   const permissions = usePermissions();
   const authBiz = authService.getBusinessData();
