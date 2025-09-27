@@ -270,22 +270,33 @@ export default function NewSale() {
     }
   };
 
-  const sendInvoice = (channel: 'SMS'|'WhatsApp'|'Email') => {
+  const sendInvoice = async (channel: 'SMS'|'WhatsApp'|'Email') => {
     if (!generated) return;
     const phone = (generated.phone || '').replace(/\s+/g, '');
-    const origin = window.location.origin;
-    const link = `${origin}/dashboard/document-vault`;
-    const msg = encodeURIComponent(`Invoice ${generated.invoiceNumber}\nAmount: ₹${total.toFixed(2)}\nStatus: ${form.paymentStatus}\nLink: ${link}`);
 
     if (channel === 'WhatsApp') {
       if (!/^\+?[1-9]\d{7,14}$/.test(phone)) return;
-      window.open(`https://wa.me/${phone.replace(/^\+/, '')}?text=${msg}`, '_blank');
+      try {
+        const { sendInvoiceViaWhatsApp } = await import('@/services/whatsapp');
+        const res = await sendInvoiceViaWhatsApp(generated.invoiceId, phone);
+        toast({ title: 'WhatsApp', description: res.message });
+      } catch (e) {
+        toast({ title: 'Failed to send via WhatsApp', variant: 'destructive' as any });
+      }
     } else if (channel === 'SMS') {
       if (!/^\+?[1-9]\d{7,14}$/.test(phone)) return;
-      window.open(`sms:${phone}?&body=${msg}`, '_self');
+      try {
+        const { sendInvoiceViaSMS } = await import('@/services/sms');
+        const res = await sendInvoiceViaSMS(generated.invoiceId, phone);
+        toast({ title: 'SMS', description: res.message });
+      } catch (e) {
+        toast({ title: 'Failed to send via SMS', variant: 'destructive' as any });
+      }
     } else {
+      const origin = window.location.origin;
+      const link = `${origin}/dashboard/document-vault`;
       const subject = encodeURIComponent(`Invoice ${generated.invoiceNumber}`);
-      const body = msg;
+      const body = encodeURIComponent(`Invoice ${generated.invoiceNumber}\nAmount: ₹${total.toFixed(2)}\nStatus: ${form.paymentStatus}\nLink: ${link}`);
       window.open(`mailto:?subject=${subject}&body=${body}`, '_self');
     }
   };
