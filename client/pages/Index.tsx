@@ -334,20 +334,20 @@ export default function Index() {
             <div>
               <h3 className="font-semibold mb-4">Product</h3>
               <ul className="space-y-2 text-gray-400">
-                <li><Link to="/features" className="hover:text-white transition-colors">Features</Link></li>
-                <li><Link to="/pricing" className="hover:text-white transition-colors">Pricing</Link></li>
-                <li><Link to="/demo" className="hover:text-white transition-colors">Demo</Link></li>
-                <li><Link to="/integrations" className="hover:text-white transition-colors">Integrations</Link></li>
+                <li><span aria-disabled className="text-gray-500 cursor-not-allowed">Features</span></li>
+                <li><span aria-disabled className="text-gray-500 cursor-not-allowed">Pricing</span></li>
+                <li><span aria-disabled className="text-gray-500 cursor-not-allowed">Demo</span></li>
+                <li><span aria-disabled className="text-gray-500 cursor-not-allowed">Integrations</span></li>
               </ul>
             </div>
             
             <div>
               <h3 className="font-semibold mb-4">Company</h3>
               <ul className="space-y-2 text-gray-400">
-                <li><Link to="/about" className="hover:text-white transition-colors">About</Link></li>
-                <li><Link to="/contact" className="hover:text-white transition-colors">Contact</Link></li>
-                <li><Link to="/support" className="hover:text-white transition-colors">Support</Link></li>
-                <li><Link to="/privacy" className="hover:text-white transition-colors">Privacy</Link></li>
+                <li><span aria-disabled className="text-gray-500 cursor-not-allowed">About</span></li>
+                <li><span aria-disabled className="text-gray-500 cursor-not-allowed">Contact</span></li>
+                <li><span aria-disabled className="text-gray-500 cursor-not-allowed">Support</span></li>
+                <li><span aria-disabled className="text-gray-500 cursor-not-allowed">Privacy</span></li>
               </ul>
             </div>
           </div>

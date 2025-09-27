@@ -5,8 +5,8 @@ import { createRoot } from "react-dom/client"
 import { Toaster as Sonner } from "@/components/ui/sonner"
 import { ToastContainer } from "@/components/Toast"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
-import { BrowserRouter, Routes, Route } from "react-router-dom"
-import React, { useEffect, lazy } from "react"
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom"
+import React, { useEffect, lazy, Suspense } from "react"
 import Index from "./pages/Index"
 import Signup from "./pages/Signup"
 import Signin from "./pages/Signin"
@@ -23,6 +23,7 @@ import BranchManagement from "./pages/dashboard/BranchManagement"
 import StaffRequests from "./pages/StaffRequests"
 import ImportBatchDetail from "./pages/dashboard/ImportBatchDetail"
 import FloatingBackButton from "./components/FloatingBackButton"
+import { ROUTES } from '@/lib/routes';
 
 // Code-split heavy routes
 const AnalyticsSystem = lazy(() => import("./pages/dashboard/AnalyticsSystem"))
@@ -39,7 +40,6 @@ import ProductionPage from "./pages/business/manufacturer/Production"
 import ProductionLogs from "./pages/business/manufacturer/ProductionLogs"
 import AttendanceManagement from "./pages/staff/AttendanceManagement"
 import PerformanceTracking from "./pages/staff/PerformanceTracking"
-import StaffCommissionManagement from "./pages/staff/CommissionManagement"
 import StaffLeaderboard from "./pages/staff/StaffLeaderboard"
 import StaffAttendance from "./pages/staff/StaffAttendance"
 import SupportTickets from "./pages/staff/SupportTickets"
@@ -55,7 +55,6 @@ import ProductManagement from "./pages/dashboard/ProductManagement"
 import OrderManagement from "./pages/dashboard/OrderManagement"
 import StaffManagementSystem from "./pages/dashboard/StaffManagementSystem"
 import StaffApprovals from "./pages/dashboard/StaffApprovals"
-import PlaceholderPage from "./pages/PlaceholderPage"
 import NotFound from "./pages/NotFound"
 // New feature components
 import CRM from "./pages/dashboard/CRM"
@@ -83,6 +82,7 @@ const App = () => {
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <Suspense fallback={<div className="p-4">Loading...</div>}>
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/signup" element={<Signup />} />
@@ -101,83 +101,35 @@ const App = () => {
             {/* Placeholder routes for future features */}
             <Route
               path="/demo"
-              element={
-                <PlaceholderPage
-                  title="Product Demo"
-                  description="Watch our comprehensive product demo to see how Insygth can transform your business operations."
-                  feature="The interactive demo"
-                />
-              }
+              element={<Navigate to="/" replace />}
             />
             <Route
               path="/features"
-              element={
-                <PlaceholderPage
-                  title="Features"
-                  description="Explore all the powerful features that make Insygth the complete business management solution."
-                  feature="The features page"
-                />
-              }
+              element={<Navigate to="/" replace />}
             />
             <Route
               path="/pricing"
-              element={
-                <PlaceholderPage
-                  title="Pricing Plans"
-                  description="Choose the perfect plan for your business needs with transparent, affordable pricing."
-                  feature="Pricing information"
-                />
-              }
+              element={<Navigate to="/" replace />}
             />
             <Route
               path="/integrations"
-              element={
-                <PlaceholderPage
-                  title="Integrations"
-                  description="Connect Insygth with your favorite tools and services for seamless workflow."
-                  feature="Integration marketplace"
-                />
-              }
+              element={<Navigate to="/" replace />}
             />
             <Route
               path="/about"
-              element={
-                <PlaceholderPage
-                  title="About Us"
-                  description="Learn more about our mission to empower businesses with intelligent management tools."
-                  feature="Company information"
-                />
-              }
+              element={<Navigate to="/" replace />}
             />
             <Route
               path="/contact"
-              element={
-                <PlaceholderPage
-                  title="Contact Us"
-                  description="Get in touch with our team for support, sales inquiries, or partnership opportunities."
-                  feature="Contact form"
-                />
-              }
+              element={<Navigate to="/" replace />}
             />
             <Route
               path="/support"
-              element={
-                <PlaceholderPage
-                  title="Support Center"
-                  description="Find help, documentation, and resources to get the most out of Insygth."
-                  feature="Support resources"
-                />
-              }
+              element={<Navigate to="/" replace />}
             />
             <Route
               path="/privacy"
-              element={
-                <PlaceholderPage
-                  title="Privacy Policy"
-                  description="Learn how we protect your data and respect your privacy while using Insygth."
-                  feature="Privacy policy"
-                />
-              }
+              element={<Navigate to="/" replace />}
             />
 
             {/* Dashboard sub-routes */}
@@ -217,24 +169,10 @@ const App = () => {
               }
             />
             <Route
-              path="/dashboard/users"
-              element={
-                <PlaceholderPage
-                  title="User Management"
-                  description="Manage team members, roles, and permissions for your business."
-                  feature="User management"
-                />
-              }
+              path="/dashboard/users" element={<Navigate to={ROUTES.staff} replace />}
             />
             <Route
-              path="/dashboard/financials"
-              element={
-                <PlaceholderPage
-                  title="Financial Reports"
-                  description="View P&L statements, EBITDA analysis, and comprehensive financial reporting."
-                  feature="Financial reports"
-                />
-              }
+              path="/dashboard/financials" element={<Navigate to={ROUTES.analytics} replace />}
             />
             <Route
               path="/dashboard/tasks"
@@ -245,24 +183,10 @@ const App = () => {
               }
             />
             <Route
-              path="/dashboard/hr"
-              element={
-                <PlaceholderPage
-                  title="HR & Attendance"
-                  description="Manage staff attendance, leave requests, and HR operations."
-                  feature="HR management"
-                />
-              }
+              path="/dashboard/hr" element={<Navigate to={ROUTES.staffAttendance} replace />}
             />
             <Route
-              path="/dashboard/assets"
-              element={
-                <PlaceholderPage
-                  title="Asset Management"
-                  description="Track business assets, liabilities, and resource allocation."
-                  feature="Asset tracking"
-                />
-              }
+              path="/dashboard/assets" element={<Navigate to={ROUTES.dashboard} replace />}
             />
             <Route
               path="/dashboard/ai"
@@ -273,24 +197,10 @@ const App = () => {
               }
             />
             <Route
-              path="/dashboard/qr-scanner"
-              element={
-                <PlaceholderPage
-                  title="QR Code Scanner"
-                  description="Scan QR codes for quick product lookup and data entry."
-                  feature="QR scanner"
-                />
-              }
+              path="/dashboard/qr-scanner" element={<Navigate to={ROUTES.dashboard} replace />}
             />
             <Route
-              path="/dashboard/asset-tracker"
-              element={
-                <PlaceholderPage
-                  title="Asset Tracker"
-                  description="Real-time tracking of vehicles, equipment, and business assets."
-                  feature="Asset tracker"
-                />
-              }
+              path="/dashboard/asset-tracker" element={<Navigate to={ROUTES.dashboard} replace />}
             />
             <Route
               path="/dashboard/performance"
@@ -301,14 +211,7 @@ const App = () => {
               }
             />
             <Route
-              path="/dashboard/todo"
-              element={
-                <PlaceholderPage
-                  title="Task & To-Do Manager"
-                  description="Personal and team task management with priorities and deadlines."
-                  feature="Todo management"
-                />
-              }
+              path="/dashboard/todo" element={<Navigate to={ROUTES.tasks} replace />}
             />
             <Route
               path="/dashboard/chat"
@@ -327,14 +230,7 @@ const App = () => {
               }
             />
             <Route
-              path="/dashboard/activity-logs"
-              element={
-                <PlaceholderPage
-                  title="Activity Logs"
-                  description="Monitor user actions and system activity for security and auditing."
-                  feature="Activity monitoring"
-                />
-              }
+              path="/dashboard/activity-logs" element={<Navigate to={ROUTES.dashboard} replace />}
             />
             <Route
               path="/dashboard/branches"
@@ -346,24 +242,10 @@ const App = () => {
             />
             <Route path="/dashboard/settings" element={<Settings />} />
             <Route
-              path="/dashboard/export"
-              element={
-                <PlaceholderPage
-                  title="Data Export"
-                  description="Export business data to CSV, Excel, and other formats."
-                  feature="Data export"
-                />
-              }
+              path="/dashboard/export" element={<Navigate to={ROUTES.dashboard} replace />}
             />
             <Route
-              path="/dashboard/import"
-              element={
-                <PlaceholderPage
-                  title="Data Import"
-                  description="Import data from CSV, Excel, and external sources."
-                  feature="Data import"
-                />
-              }
+              path="/dashboard/import" element={<Navigate to={ROUTES.dashboard} replace />}
             />
 
             {/* Staff Management Routes */}
@@ -554,73 +436,31 @@ const App = () => {
             />
             <Route
               path="/dashboard/retailer/inventory"
-              element={
-                <PlaceholderPage
-                  title="Shop Owner Inventory"
-                  description="Advanced inventory management with stock tracking, variants, and alerts."
-                  feature="Retail inventory system"
-                />
-              }
+              element={<Navigate to="/dashboard/inventory" replace />}
             />
             <Route
               path="/dashboard/retailer/offers"
-              element={
-                <PlaceholderPage
-                  title="Offers & Promotions"
-                  description="Create and manage time-limited discounts and combo offers."
-                  feature="Promotion management"
-                />
-              }
+              element={<Navigate to="/dashboard" replace />}
             />
             <Route
               path="/dashboard/retailer/expenses"
-              element={
-                <PlaceholderPage
-                  title="Expense Tracking"
-                  description="Track daily and monthly business expenses with categorization."
-                  feature="Expense management"
-                />
-              }
+              element={<Navigate to="/dashboard" replace />}
             />
             <Route
               path="/dashboard/retailer/sales-analytics"
-              element={
-                <PlaceholderPage
-                  title="Sales Analytics"
-                  description="Detailed sales reports with visual trends and insights."
-                  feature="Sales analytics"
-                />
-              }
+              element={<Navigate to="/dashboard/analytics" replace />}
             />
             <Route
               path="/dashboard/retailer/gst-reports"
-              element={
-                <PlaceholderPage
-                  title="GST Reports"
-                  description="Generate and download GST filing data and compliance reports."
-                  feature="GST reporting"
-                />
-              }
+              element={<Navigate to="/dashboard" replace />}
             />
             <Route
               path="/dashboard/retailer/catalog-sharing"
-              element={
-                <PlaceholderPage
-                  title="Catalog Sharing"
-                  description="Share product catalogs via PDF/WhatsApp"
-                  feature="Catalog sharing"
-                />
-              }
+              element={<Navigate to="/dashboard/sales-documents" replace />}
             />
             <Route
               path="/dashboard/retailer/inventory-sync"
-              element={
-                <PlaceholderPage
-                  title="Multi-Branch Inventory Sync"
-                  description="Synchronize inventory across multiple retail locations"
-                  feature="Inventory synchronization"
-                />
-              }
+              element={<Navigate to="/dashboard" replace />}
             />
 
             {/* Manufacturer specific routes */}
@@ -652,73 +492,31 @@ const App = () => {
             />
             <Route
               path="/dashboard/manufacturer/production-planning"
-              element={
-                <PlaceholderPage
-                  title="Production Planning"
-                  description="Plan and schedule production runs with resource allocation."
-                  feature="Production planning"
-                />
-              }
+              element={<Navigate to="/dashboard/manufacturer/production" replace />}
             />
             <Route
               path="/dashboard/manufacturer/waste-tracking"
-              element={
-                <PlaceholderPage
-                  title="Waste Tracking"
-                  description="Monitor and analyze production waste and loss."
-                  feature="Waste management"
-                />
-              }
+              element={<Navigate to="/dashboard/manufacturer/production-logs" replace />}
             />
             <Route
               path="/dashboard/manufacturer/cost-per-unit"
-              element={
-                <PlaceholderPage
-                  title="Cost per Unit Calculator"
-                  description="Calculate precise manufacturing costs per unit."
-                  feature="Cost calculation"
-                />
-              }
+              element={<Navigate to="/dashboard/manufacturer/production" replace />}
             />
             <Route
               path="/dashboard/manufacturer/dispatch"
-              element={
-                <PlaceholderPage
-                  title="Dispatch Management"
-                  description="Manage finished goods dispatch and delivery."
-                  feature="Dispatch management"
-                />
-              }
+              element={<Navigate to="/dashboard" replace />}
             />
             <Route
               path="/dashboard/manufacturer/purchase-orders"
-              element={
-                <PlaceholderPage
-                  title="Purchase Order Management"
-                  description="Manage supplier purchase orders and procurement."
-                  feature="Purchase order system"
-                />
-              }
+              element={<Navigate to="/dashboard" replace />}
             />
             <Route
               path="/dashboard/manufacturer/staff-productivity"
-              element={
-                <PlaceholderPage
-                  title="Staff Productivity Tracker"
-                  description="Track and analyze staff productivity metrics."
-                  feature="Productivity tracking"
-                />
-              }
+              element={<Navigate to="/dashboard/staff/performance" replace />}
             />
             <Route
               path="/dashboard/manufacturer/vendor-management"
-              element={
-                <PlaceholderPage
-                  title="Vendor Management"
-                  description="Manage supplier relationships and performance."
-                  feature="Vendor management"
-                />
-              }
+              element={<Navigate to="/dashboard" replace />}
             />
             <Route
               path="/dashboard/manufacturer/sales-commission"
@@ -732,13 +530,7 @@ const App = () => {
             />
             <Route
               path="/dashboard/manufacturer/multi-branch-sync"
-              element={
-                <PlaceholderPage
-                  title="Multi-Branch Sync"
-                  description="Synchronize data across manufacturing locations."
-                  feature="Multi-branch sync"
-                />
-              }
+              element={<Navigate to="/dashboard" replace />}
             />
 
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
@@ -754,6 +546,7 @@ const App = () => {
 
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
           <FloatingBackButton />
         </BrowserRouter>
         <ToastContainer />

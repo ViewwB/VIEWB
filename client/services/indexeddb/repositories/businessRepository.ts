@@ -12,6 +12,16 @@ export interface StoredBusiness {
   businessCode: string; // 8-char uppercase alphanumeric
   plan: 'FREE' | 'PREMIUM';
   createdAt: string;
+  logo_url?: string | null;
+  // Sender config
+  whatsapp_phone_e164?: string | null;
+  whatsapp_api_key_hash?: string | null;
+  whatsapp_enabled?: boolean;
+  whatsapp_last_verified_at?: string | null;
+  sms_phone_e164?: string | null;
+  sms_api_key_hash?: string | null;
+  sms_enabled?: boolean;
+  sms_last_verified_at?: string | null;
 }
 
 function generateId() {

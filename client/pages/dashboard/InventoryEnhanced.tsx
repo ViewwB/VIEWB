@@ -38,6 +38,8 @@ import {
   Tag
 } from 'lucide-react';
 import { usePermissions } from '@/lib/permissions';
+import { useNavigate } from 'react-router-dom';
+import { ROUTES } from '@/lib/routes';
 import { dataManager } from '@/lib/data-manager';
 import { inventoryService } from '@/lib/inventory-service';
 import { formatCurrency } from '@/lib/business-data';
@@ -220,10 +222,12 @@ export default function InventoryEnhanced() {
     rawMaterialRepository.getAll().then(setRawMaterials).catch(() => setRawMaterials([]));
   }, []); // Run only once on mount
 
+  const navigate = useNavigate();
+
   useEffect(() => {
     // Setup event listeners for custom events
     const handleAddNewProduct = () => {
-      enhancedToast.info('Add Product', 'Feature coming soon!');
+      navigate(ROUTES.products);
     };
 
     const handleSelectAll = () => {

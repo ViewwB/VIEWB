@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { ROUTES } from '@/lib/routes';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -248,7 +249,7 @@ export default function Dashboard() {
 
                   {permissions.hasPermission('manage_team') && (
                     <Link
-                      to="/dashboard/staff"
+                      to={ROUTES.staff}
                       className="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors group"
                     >
                       <Users className="w-5 h-5" />
@@ -259,7 +260,7 @@ export default function Dashboard() {
 
                   {(permissions.hasPermission('financialReports') || permissions.userRole === 'sales_staff') && (
                     <Link
-                      to="/dashboard/staff/commission"
+                      to={ROUTES.staffCommission}
                       className="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors group"
                     >
                       <Package className="w-5 h-5" />
@@ -269,7 +270,7 @@ export default function Dashboard() {
                   )}
 
                   <Link
-                    to="/dashboard/staff/attendance"
+                    to={ROUTES.staffAttendance}
                     className="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors group"
                   >
                     <Clock className="w-5 h-5" />
@@ -279,8 +280,10 @@ export default function Dashboard() {
 
                   {permissions.hasPermission('performanceDashboard') && (
                     <Link
-                    to={isPremium ? "/dashboard/staff/leaderboard" : "/upgrade-to-premium"}
-                    className="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors group"
+                    to={isPremium ? ROUTES.staffLeaderboard : "#"}
+                    onClick={(e) => { if (!isPremium) e.preventDefault(); }}
+                    aria-disabled={!isPremium}
+                    className={`flex items-center space-x-3 px-3 py-2 rounded-lg transition-colors group ${!isPremium ? 'text-gray-400 cursor-not-allowed' : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'}`}
                   >
                     <Trophy className="w-5 h-5" />
                     <span className="text-sm font-medium flex items-center gap-2">
@@ -292,8 +295,10 @@ export default function Dashboard() {
                   )}
 
                   <Link
-                    to={isPremium ? "/dashboard/tasks/assignment" : "/upgrade-to-premium"}
-                    className="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors group"
+                    to={isPremium ? ROUTES.tasksAssignment : "#"}
+                    onClick={(e) => { if (!isPremium) e.preventDefault(); }}
+                    aria-disabled={!isPremium}
+                    className={`flex items-center space-x-3 px-3 py-2 rounded-lg transition-colors group ${!isPremium ? 'text-gray-400 cursor-not-allowed' : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'}`}
                   >
                     <UserCheck className="w-5 h-5" />
                     <span className="text-sm font-medium flex items-center gap-2">
@@ -304,8 +309,10 @@ export default function Dashboard() {
                   </Link>
 
                   <Link
-                    to={isPremium ? "/dashboard/staff/support" : "/upgrade-to-premium"}
-                    className="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors group"
+                    to={isPremium ? ROUTES.staffSupport : "#"}
+                    onClick={(e) => { if (!isPremium) e.preventDefault(); }}
+                    aria-disabled={!isPremium}
+                    className={`flex items-center space-x-3 px-3 py-2 rounded-lg transition-colors group ${!isPremium ? 'text-gray-400 cursor-not-allowed' : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'}`}
                   >
                     <HelpCircle className="w-5 h-5" />
                     <span className="text-sm font-medium flex items-center gap-2">
@@ -316,7 +323,7 @@ export default function Dashboard() {
                   </Link>
 
                   <Link
-                    to="/dashboard/chat"
+                    to={ROUTES.chat}
                     className="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors group"
                   >
                     <MessageCircle className="w-5 h-5" />
@@ -326,7 +333,7 @@ export default function Dashboard() {
 
                   {permissions.hasPermission('performanceDashboard') && (
                     <Link
-                      to="/dashboard/staff/performance"
+                      to={ROUTES.staffPerformance}
                       className="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors group"
                     >
                       <TrendingUp className="w-5 h-5" />
@@ -358,7 +365,7 @@ export default function Dashboard() {
                     );
                   })}
                   <Link
-                    to="/dashboard/account"
+                    to={ROUTES.account}
                     className="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors group"
                   >
                     <PieChart className="w-5 h-5" />
@@ -398,7 +405,7 @@ export default function Dashboard() {
                 <div className="mt-4 sm:mt-0 flex items-center space-x-2">
                   {/* Owner Analytics Button */}
                   {permissions.isOwner && (
-                    <Link to="/dashboard/owner-analytics">
+                    <Link to={ROUTES.ownerAnalytics}>
                       <Button
                         variant="default"
                         size="sm"
@@ -562,7 +569,7 @@ export default function Dashboard() {
                             <CardTitle className="text-lg">Plan Production</CardTitle>
                             <CardDescription>Create production orders, assign staff, and estimate costs</CardDescription>
                           </div>
-                          <Link to="/dashboard/manufacturer/production">
+                          <Link to={ROUTES.manufacturerProduction}>
                             <Button size="sm" className="w-full sm:w-auto">Open Production</Button>
                           </Link>
                         </div>
@@ -577,7 +584,7 @@ export default function Dashboard() {
                             <CardTitle className="text-lg">Manage Recipes</CardTitle>
                             <CardDescription>Define material breakdowns and live unit costs</CardDescription>
                           </div>
-                          <Link to="/dashboard/manufacturer/recipe">
+                          <Link to={ROUTES.manufacturerRecipe}>
                             <Button size="sm" className="w-full sm:w-auto">Open Recipes</Button>
                           </Link>
                         </div>
@@ -594,7 +601,7 @@ export default function Dashboard() {
                 <h2 className="text-xl font-semibold text-gray-900 mb-4">Staff Management</h2>
                 <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
                   {permissions.hasPermission('manage_team') && (
-                    <Link to="/dashboard/staff">
+                    <Link to={ROUTES.staff}>
                       <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md aspect-square flex">
                         <CardHeader>
                           <div className="flex items-center space-x-3">
@@ -615,7 +622,7 @@ export default function Dashboard() {
                     </Link>
                   )}
 
-                  <Link to="/dashboard/staff/attendance">
+                  <Link to={ROUTES.staffAttendance}>
                     <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md aspect-square flex">
                       <CardHeader>
                         <div className="flex items-center space-x-3">
@@ -636,7 +643,7 @@ export default function Dashboard() {
                   </Link>
 
                   {permissions.hasPermission('performanceDashboard') && (
-                    <Link to="/dashboard/staff/leaderboard">
+                    <Link to={ROUTES.staffLeaderboard}>
                       <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md aspect-square flex">
                         <CardHeader>
                           <div className="flex items-center space-x-3">
@@ -657,7 +664,7 @@ export default function Dashboard() {
                     </Link>
                   )}
 
-                  <Link to="/dashboard/chat">
+                  <Link to={ROUTES.chat}>
                     <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md aspect-square flex">
                       <CardHeader>
                         <div className="flex items-center space-x-3">
