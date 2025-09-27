@@ -39,6 +39,8 @@ import { businessRepository, type StoredBusiness } from '@/services/indexeddb/re
 import { sha256Hex } from '@/lib/crypto';
 import { senderConfigRepository } from '@/services/indexeddb/repositories/senderConfigRepository';
 import { whatsappClient, smsClient } from '@/lib/channel-clients';
+import { dataManager } from '@/lib/data-manager';
+import { activityLogRepository } from '@/services/indexeddb/repositories/activityLogRepository';
 
 const BUSINESS_TYPES = [
   { label: 'Retailer', value: 'retailer' },
@@ -658,6 +660,53 @@ function BusinessProfileForm({
 }
 
 function SecuritySettingsCard() {
+  const { toast } = useToast();
+  const permissions = usePermissions();
+  const canEdit = permissions.isOwner || permissions.hasPermission('manage_settings');
+  const biz = authService.getBusinessData();
+  const businessId = biz?.id || '';
+  const [pw, setPw] = useState('');
+  const [pw2, setPw2] = useState('');
+  const [saving, setSaving] = useState(false);
+
+  const isStrong = (s: string) => /[A-Z]/.test(s) && /[a-z]/.test(s) && /\d/.test(s) && s.length >= 8;
+  const canSubmit = canEdit && isStrong(pw) && pw === pw2 && !saving;
+
+  const onChangeStaffPassword = async () => {
+    if (!businessId) {
+      toast({ title: 'Business not found', variant: 'destructive' });
+      return;
+    }
+    if (!isStrong(pw)) {
+      toast({ title: 'Weak password', description: 'Use 8+ chars with upper, lower, and a number.', variant: 'destructive' });
+      return;
+    }
+    if (pw !== pw2) {
+      toast({ title: 'Passwords do not match', variant: 'destructive' });
+      return;
+    }
+    setSaving(true);
+    try {
+      const rec = await businessRepository.findById(businessId);
+      if (!rec) throw new Error('biz');
+      const updated: StoredBusiness = { ...(rec as StoredBusiness), staffPasswordHash: await sha256Hex(pw) };
+      await businessRepository.update(updated);
+      await activityLogRepository.log({
+        businessId,
+        userId: authService.getCurrentUser()?.id || 'system',
+        action: 'change_staff_password',
+        details: { method: 'settings_page' },
+      });
+      setPw('');
+      setPw2('');
+      toast({ title: 'Staff password updated', description: 'All new staff sign-ins will use the new password.' });
+    } catch {
+      toast({ title: 'Update failed', description: 'Please try again.', variant: 'destructive' });
+    } finally {
+      setSaving(false);
+    }
+  };
+
   return (
     <Card>
       <CardHeader>
@@ -691,11 +740,31 @@ function SecuritySettingsCard() {
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
               <Label htmlFor="staff-password">New Staff Password</Label>
-              <Input id="staff-password" type="password" placeholder="Enter new staff password" disabled />
+              <Input
+                id="staff-password"
+                type="password"
+                placeholder="Enter new staff password"
+                value={pw}
+                onChange={(e) => setPw(e.target.value)}
+                disabled={!canEdit}
+              />
+              {!!pw && !isStrong(pw) && (
+                <p className="mt-1 text-xs text-red-600">Use 8+ chars with upper, lower, and a number.</p>
+              )}
             </div>
             <div>
               <Label htmlFor="staff-password-confirm">Confirm Password</Label>
-              <Input id="staff-password-confirm" type="password" placeholder="Re-enter new staff password" disabled />
+              <Input
+                id="staff-password-confirm"
+                type="password"
+                placeholder="Re-enter new staff password"
+                value={pw2}
+                onChange={(e) => setPw2(e.target.value)}
+                disabled={!canEdit}
+              />
+              {!!pw2 && pw2 !== pw && (
+                <p className="mt-1 text-xs text-red-600">Passwords do not match.</p>
+              )}
             </div>
           </div>
           <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
@@ -703,8 +772,8 @@ function SecuritySettingsCard() {
               <Users className="h-4 w-4 text-gray-400" />
               Password must be 8+ characters and include upper, lower, and numeric characters.
             </div>
-            <Button type="button" className="gap-2" disabled>
-              <ShieldCheck className="h-4 w-4" /> Change staff password
+            <Button type="button" className="gap-2" onClick={onChangeStaffPassword} disabled={!canSubmit}>
+              <ShieldCheck className="h-4 w-4" /> {saving ? 'Updating…' : 'Change staff password'}
             </Button>
           </div>
         </div>
@@ -715,8 +784,66 @@ function SecuritySettingsCard() {
 
 function DataManagementCard() {
   const { toast } = useToast();
-  const handleAction = (action: 'export' | 'import' | 'backup') => {
-    toast({ title: `${action[0].toUpperCase()}${action.slice(1)} scheduled`, description: 'Action will run in the background.' });
+  const fileRef = useRef<HTMLInputElement | null>(null);
+
+  const doExport = () => {
+    try {
+      const data = dataManager.exportData();
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `business-data-${new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast({ title: 'Export complete', description: 'Your data has been downloaded.' });
+    } catch {
+      toast({ title: 'Export failed', variant: 'destructive' });
+    }
+  };
+
+  const onImportFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const json = JSON.parse(text);
+      dataManager.importData(json);
+      toast({ title: 'Import complete', description: 'Records imported successfully.' });
+    } catch {
+      toast({ title: 'Import failed', description: 'Invalid file format.', variant: 'destructive' });
+    } finally {
+      if (fileRef.current) fileRef.current.value = '';
+    }
+  };
+
+  const doBackup = () => {
+    try {
+      const snap = dataManager.exportData();
+      localStorage.setItem('business_backup_snapshot', JSON.stringify(snap));
+      localStorage.setItem('business_last_backup', new Date().toISOString());
+      toast({ title: 'Backup saved', description: 'Snapshot stored locally. You can restore anytime.' });
+    } catch {
+      toast({ title: 'Backup failed', variant: 'destructive' });
+    }
+  };
+
+  const doRestore = () => {
+    try {
+      const raw = localStorage.getItem('business_backup_snapshot');
+      if (!raw) {
+        toast({ title: 'No backup found', variant: 'destructive' });
+        return;
+      }
+      if (!confirm('Restore the latest backup? This will overwrite current data.')) return;
+      const data = JSON.parse(raw);
+      dataManager.importData(data);
+      toast({ title: 'Restore complete', description: 'Data restored from backup.' });
+    } catch {
+      toast({ title: 'Restore failed', variant: 'destructive' });
+    }
   };
 
   return (
@@ -728,24 +855,33 @@ function DataManagementCard() {
         <CardDescription>Export, import, or restore your business data.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <Button type="button" variant="outline" className="w-full justify-between" onClick={() => handleAction('export')}>
+        <input ref={fileRef} type="file" accept="application/json" className="hidden" onChange={onImportFile} />
+        <Button type="button" variant="outline" className="w-full justify-between" onClick={doExport}>
           <span className="flex items-center gap-2">
             <Download className="h-4 w-4" /> Export data
           </span>
-          <span className="text-xs text-gray-500">Download CSV & backups</span>
+          <span className="text-xs text-gray-500">Download JSON backup</span>
         </Button>
-        <Button type="button" variant="outline" className="w-full justify-between" onClick={() => handleAction('import')}>
+        <Button type="button" variant="outline" className="w-full justify-between" onClick={() => fileRef.current?.click()}>
           <span className="flex items-center gap-2">
             <UploadCloud className="h-4 w-4" /> Import records
           </span>
           <span className="text-xs text-gray-500">Upload products, customers, more</span>
         </Button>
-        <Button type="button" variant="outline" className="w-full justify-between" onClick={() => handleAction('backup')}>
-          <span className="flex items-center gap-2">
-            <RefreshCcw className="h-4 w-4" /> Backup & restore
-          </span>
-          <span className="text-xs text-gray-500">Restore previous snapshots</span>
-        </Button>
+        <div className="grid grid-cols-2 gap-2">
+          <Button type="button" variant="outline" className="w-full justify-between" onClick={doBackup}>
+            <span className="flex items-center gap-2">
+              <RefreshCcw className="h-4 w-4" /> Backup
+            </span>
+            <span className="text-xs text-gray-500">Save local snapshot</span>
+          </Button>
+          <Button type="button" variant="outline" className="w-full justify-between" onClick={doRestore}>
+            <span className="flex items-center gap-2">
+              <RefreshCcw className="h-4 w-4" /> Restore
+            </span>
+            <span className="text-xs text-gray-500">Restore last backup</span>
+          </Button>
+        </div>
       </CardContent>
     </Card>
   );

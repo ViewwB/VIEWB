@@ -18,13 +18,14 @@ export type DBSchema = {
   shifts: { key: string; value: any }
   services: { key: string; value: any }
   sender_config_events: { key: string; value: any }
+  activity_logs: { key: string; value: any }
 }
 
 let dbPromise: Promise<IDBPDatabase<DBSchema>> | null = null
 
 export function getDB() {
   if (!dbPromise) {
-    dbPromise = openDB<DBSchema>("insygth_db", 8, {
+    dbPromise = openDB<DBSchema>("insygth_db", 9, {
       upgrade(db, oldVersion) {
         if (!db.objectStoreNames.contains("raw_materials")) db.createObjectStore("raw_materials", { keyPath: "id" })
         if (!db.objectStoreNames.contains("products")) db.createObjectStore("products", { keyPath: "id" })
@@ -80,6 +81,14 @@ export function getDB() {
           ev.createIndex("channel", "channel", { unique: false });
           ev.createIndex("action", "action", { unique: false });
           ev.createIndex("timestamp", "timestamp", { unique: false });
+        }
+
+        if (!db.objectStoreNames.contains("activity_logs")) {
+          const al = db.createObjectStore("activity_logs", { keyPath: "id" });
+          al.createIndex("businessId", "businessId", { unique: false });
+          al.createIndex("userId", "userId", { unique: false });
+          al.createIndex("action", "action", { unique: false });
+          al.createIndex("timestamp", "timestamp", { unique: false });
         }
       },
     })
