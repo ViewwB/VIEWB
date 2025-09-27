@@ -82,6 +82,14 @@ export function getDB() {
           ev.createIndex("action", "action", { unique: false });
           ev.createIndex("timestamp", "timestamp", { unique: false });
         }
+
+        if (!db.objectStoreNames.contains("activity_logs")) {
+          const al = db.createObjectStore("activity_logs", { keyPath: "id" });
+          al.createIndex("businessId", "businessId", { unique: false });
+          al.createIndex("userId", "userId", { unique: false });
+          al.createIndex("action", "action", { unique: false });
+          al.createIndex("timestamp", "timestamp", { unique: false });
+        }
       },
     })
   }
