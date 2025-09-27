@@ -19,6 +19,7 @@ import {
 import { usePermissions } from '@/lib/permissions';
 import BackButton from '@/components/BackButton';
 import UpgradeButton from '@/components/UpgradeButton';
+import { getBusinessData as getProfileData, updateBusinessData as setProfileData } from '@/lib/business-data';
 
 import { authService } from '@/lib/auth-service';
 import { businessRepository, type StoredBusiness } from '@/services/indexeddb/repositories/businessRepository';
@@ -316,6 +317,231 @@ function BusinessSenderSection() {
   );
 }
 
+function BusinessProfileForm() {
+  const { toast } = useToast();
+  const permissions = usePermissions();
+  const authBiz = authService.getBusinessData();
+  const businessId = authBiz?.id || '';
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+
+  const [code, setCode] = useState('');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [street, setStreet] = useState('');
+  const [city, setCity] = useState('');
+  const [stateProv, setStateProv] = useState('');
+  const [pincode, setPincode] = useState('');
+  const [country, setCountry] = useState('');
+  const [timezone, setTimezone] = useState('Asia/Kolkata');
+  const [currency, setCurrency] = useState('INR');
+  const [logoUrl, setLogoUrl] = useState<string | undefined>('');
+  const [logoPreview, setLogoPreview] = useState<string | undefined>('');
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const pd = getProfileData();
+        setName(authBiz?.name || pd.name || '');
+        setEmail(pd.email || '');
+        setPhone(pd.phone || '');
+        setTimezone(pd.timezone || 'Asia/Kolkata');
+        setCurrency(pd.currency || 'INR');
+        setCode(authBiz?.businessCode || '');
+        setLogoUrl(pd.logoUrl || '');
+        setLogoPreview(pd.logoUrl || '');
+        const addr = (pd.address || '').trim();
+        if (addr) {
+          // Best-effort split if previously stored as a single string: Street, City, State, Pincode, Country
+          const parts = addr.split(',').map(s=>s.trim());
+          setStreet(parts[0] || '');
+          setCity(parts[1] || '');
+          const sp = (parts[2] || '').split(' ').filter(Boolean);
+          setStateProv(sp[0] || parts[2] || '');
+          setPincode(parts[3] || '');
+          setCountry(parts[4] || '');
+        }
+      } finally {
+        setLoading(false);
+      }
+    })();
+  }, [businessId]);
+
+  const onLogoFile = async (file: File) => {
+    if (!file) return;
+    const validTypes = ['image/png','image/jpeg','image/svg+xml'];
+    if (!validTypes.includes(file.type)) { toast({ title: 'Invalid file type', description: 'Use PNG, JPG, or SVG', variant: 'destructive' as any }); return; }
+    if (file.size > 2 * 1024 * 1024) { toast({ title: 'File too large', description: 'Max 2 MB', variant: 'destructive' as any }); return; }
+    try {
+      const dataUrl = await fileToSquareDataUrl(file, 256);
+      setLogoPreview(dataUrl);
+      setLogoUrl(dataUrl);
+    } catch {
+      toast({ title: 'Upload failed', description: 'Could not process image', variant: 'destructive' as any });
+    }
+  };
+
+  const fileToSquareDataUrl = (file: File, size: number): Promise<string> => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        if (!ctx) { reject(new Error('ctx')); return; }
+        const minSide = Math.min(img.width, img.height);
+        const sx = (img.width - minSide) / 2;
+        const sy = (img.height - minSide) / 2;
+        canvas.width = size; canvas.height = size;
+        ctx.fillStyle = '#fff'; ctx.fillRect(0,0,size,size);
+        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+        resolve(canvas.toDataURL('image/png'));
+      };
+      img.onerror = () => reject(new Error('img'));
+      img.src = String(reader.result);
+    };
+    reader.onerror = () => reject(new Error('read'));
+    reader.readAsDataURL(file);
+  });
+
+  const handleSaveProfile = async () => {
+    setSaving(true);
+    try {
+      const address = [street, city, stateProv, pincode, country].filter(Boolean).join(', ');
+      setProfileData({ name, email, phone, address, timezone, currency, logoUrl });
+      // Update repo for name/logo to keep consistency
+      if (businessId) {
+        const rec = await businessRepository.findById(businessId) as StoredBusiness | undefined;
+        if (rec) {
+          const updated: StoredBusiness = { ...rec, name, ...(logoUrl ? { logo_url: logoUrl as any } : {}) };
+          await businessRepository.update(updated);
+        }
+      }
+      // Sync authService BUSINESS_DATA_KEY name if present
+      try {
+        const key = (authService as any).BUSINESS_DATA_KEY || 'business_profile';
+        const raw = localStorage.getItem(key);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          obj.name = name;
+          localStorage.setItem(key, JSON.stringify(obj));
+        }
+      } catch {}
+      toast({ title: 'Profile saved' });
+    } catch {
+      toast({ title: "Couldn't save. Check inputs and retry.", variant: 'destructive' as any });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (!permissions.hasPermission('manage_settings')) return null;
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <Building2 className="w-5 h-5" />
+          Business Information
+        </CardTitle>
+        <CardDescription>Update your business details, logo, and contact information</CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+          {/* Logo */}
+          <div className="flex items-center gap-4">
+            <div className="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden bg-gray-100 flex items-center justify-center ring-1 ring-gray-200">
+              {logoPreview ? (
+                <img src={logoPreview} alt="Logo" className="w-full h-full object-cover" />
+              ) : (
+                <span className="text-gray-400 text-sm">No Logo</span>
+              )}
+            </div>
+            <div className="space-x-2">
+              <label className="inline-block">
+                <input type="file" accept="image/png,image/jpeg,image/svg+xml" className="hidden" onChange={e=>{ const f=e.target.files?.[0]; if (f) onLogoFile(f); }} />
+                <Button type="button" variant="outline">Upload Logo</Button>
+              </label>
+              {logoPreview && (
+                <>
+                  <label className="inline-block">
+                    <input type="file" accept="image/png,image/jpeg,image/svg+xml" className="hidden" onChange={e=>{ const f=e.target.files?.[0]; if (f) onLogoFile(f); }} />
+                    <Button type="button" variant="secondary">Replace</Button>
+                  </label>
+                  <Button type="button" variant="ghost" onClick={()=>{ setLogoPreview(''); setLogoUrl(''); }}>Remove</Button>
+                </>
+              )}
+              <div className="text-xs text-gray-500 mt-1">PNG/JPG/SVG • Max 2 MB • 1:1 recommended</div>
+            </div>
+          </div>
+
+          {/* Fields */}
+          <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <Label htmlFor="code">Business Code</Label>
+              <Input id="code" value={code} readOnly />
+            </div>
+            <div>
+              <Label htmlFor="name">Business Name</Label>
+              <Input id="name" value={name} onChange={e=>setName(e.target.value)} />
+            </div>
+            <div>
+              <Label htmlFor="email">Business Email</Label>
+              <Input id="email" type="email" value={email} onChange={e=>setEmail(e.target.value)} />
+            </div>
+            <div>
+              <Label htmlFor="phone">Business Phone</Label>
+              <Input id="phone" inputMode="tel" value={phone} onChange={e=>setPhone(e.target.value)} />
+            </div>
+            <div className="sm:col-span-2">
+              <Label htmlFor="street">Street</Label>
+              <Input id="street" value={street} onChange={e=>setStreet(e.target.value)} />
+            </div>
+            <div>
+              <Label htmlFor="city">City</Label>
+              <Input id="city" value={city} onChange={e=>setCity(e.target.value)} />
+            </div>
+            <div>
+              <Label htmlFor="state">State</Label>
+              <Input id="state" value={stateProv} onChange={e=>setStateProv(e.target.value)} />
+            </div>
+            <div>
+              <Label htmlFor="pincode">Pincode</Label>
+              <Input id="pincode" value={pincode} onChange={e=>setPincode(e.target.value)} />
+            </div>
+            <div>
+              <Label htmlFor="country">Country</Label>
+              <Input id="country" value={country} onChange={e=>setCountry(e.target.value)} />
+            </div>
+            <div>
+              <Label>Timezone</Label>
+              <select className="w-full h-10 rounded-md border border-input bg-background px-3 text-sm" value={timezone} onChange={e=>setTimezone(e.target.value)}>
+                <option value="Asia/Kolkata">Asia/Kolkata</option>
+                <option value="UTC">UTC</option>
+                <option value="America/New_York">America/New_York</option>
+                <option value="Europe/London">Europe/London</option>
+              </select>
+            </div>
+            <div>
+              <Label>Base Currency</Label>
+              <select className="w-full h-10 rounded-md border border-input bg-background px-3 text-sm" value={currency} onChange={e=>setCurrency(e.target.value)}>
+                <option value="INR">INR</option>
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div className="flex justify-end">
+          <Button onClick={handleSaveProfile} disabled={saving || loading}>{saving? 'Saving...':'Save Profile'}</Button>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
 export default function SettingsPage() {
   const permissions = usePermissions();
   const [isSaving, setIsSaving] = useState(false);
@@ -381,18 +607,10 @@ export default function SettingsPage() {
         {/* Main Settings */}
         <div className="lg:col-span-2 space-y-6">
           {/* Business Information */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Building2 className="w-5 h-5" />
-                Business Information
-              </CardTitle>
-              <CardDescription>Update your business details and contact information</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-sm text-gray-500">Business-level settings are managed here.</p>
-            </CardContent>
-          </Card>
+          <BusinessProfileForm />
+
+          {/* Divider */}
+          <div className="border-t border-gray-200" />
 
           {/* Business Sender Section */}
           <BusinessSenderSection />
