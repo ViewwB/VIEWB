@@ -18,6 +18,7 @@ export type DBSchema = {
   shifts: { key: string; value: any }
   services: { key: string; value: any }
   sender_config_events: { key: string; value: any }
+  activity_logs: { key: string; value: any }
 }
 
 let dbPromise: Promise<IDBPDatabase<DBSchema>> | null = null
