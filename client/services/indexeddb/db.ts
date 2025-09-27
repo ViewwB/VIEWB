@@ -25,7 +25,7 @@ let dbPromise: Promise<IDBPDatabase<DBSchema>> | null = null
 
 export function getDB() {
   if (!dbPromise) {
-    dbPromise = openDB<DBSchema>("insygth_db", 8, {
+    dbPromise = openDB<DBSchema>("insygth_db", 9, {
       upgrade(db, oldVersion) {
         if (!db.objectStoreNames.contains("raw_materials")) db.createObjectStore("raw_materials", { keyPath: "id" })
         if (!db.objectStoreNames.contains("products")) db.createObjectStore("products", { keyPath: "id" })
