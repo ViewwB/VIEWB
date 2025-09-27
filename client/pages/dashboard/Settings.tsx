@@ -135,6 +135,31 @@ function BusinessSenderSection() {
     }
   };
 
+  const rotateKey = async (channel: 'whatsapp'|'sms') => {
+    if (!record || !businessId) return;
+    setSaving(true);
+    try {
+      const rec = { ...(record as any) } as StoredBusiness;
+      if (channel === 'whatsapp') {
+        rec.whatsapp_api_key_hash = await sha256Hex(waKey);
+        rec.whatsapp_enabled = false;
+        rec.whatsapp_last_verified_at = null;
+      } else {
+        rec.sms_api_key_hash = await sha256Hex(smsKey);
+        rec.sms_enabled = false;
+        rec.sms_last_verified_at = null;
+      }
+      await businessRepository.update(rec);
+      setRecord(rec);
+      await senderConfigRepository.logEvent({ businessId, channel, action: 'rotate', actorId: authService.getCurrentUser()?.id || 'system', metadata: {} });
+      toast({ title: 'Key rotated', description: 'Re-verify before enabling.' });
+    } catch (e) {
+      toast({ title: 'Rotation failed', description: 'Check inputs and retry.', variant: 'destructive' as any });
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const sendTest = async (channel: 'whatsapp'|'sms') => {
     if (!rlPassed()) return;
     setTesting(channel);
