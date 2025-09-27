@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import { useToast } from '@/hooks/use-toast';
 import {
   Settings as SettingsIcon,
   Building2,
@@ -44,6 +45,7 @@ function daysAgo(ts?: string | null) {
 }
 
 function BusinessSenderSection() {
+  const { toast } = useToast();
   const permissions = usePermissions();
   const biz = authService.getBusinessData();
   const businessId = biz?.id || '';
@@ -98,7 +100,10 @@ function BusinessSenderSection() {
   const rlPassed = () => {
     const now = Date.now();
     testCountsRef.current = testCountsRef.current.filter(x=> (now - x.ts) < 60*1000);
-    if (testCountsRef.current.length >= 3) return false;
+    if (testCountsRef.current.length >= 3) {
+      toast({ title: 'Rate limit', description: 'Try again in a minute.' });
+      return false;
+    }
     testCountsRef.current.push({ t: now, ts: now });
     return true;
   };
@@ -122,6 +127,9 @@ function BusinessSenderSection() {
       await businessRepository.update(rec);
       setRecord(rec);
       await senderConfigRepository.logEvent({ businessId, channel, action: 'save', actorId: authService.getCurrentUser()?.id || 'system', metadata: {} });
+      toast({ title: 'Saved', description: 'Configuration saved. Please send a test to verify.' });
+    } catch (e) {
+      toast({ title: "Couldn't save. Check inputs and retry.", variant: 'destructive' as any });
     } finally {
       setSaving(false);
     }
@@ -139,7 +147,11 @@ function BusinessSenderSection() {
         await smsClient.send(smsPhone, undefined, to, `Test message from ${biz?.name || 'Your Business'}`);
         const rec = { ...(record as any) } as StoredBusiness; rec.sms_last_verified_at = new Date().toISOString(); await businessRepository.update(rec); setRecord(rec);
       }
+      await senderConfigRepository.logEvent({ businessId, channel, action: 'send_test', actorId: authService.getCurrentUser()?.id || 'system', metadata: {} });
       await senderConfigRepository.logEvent({ businessId, channel, action: 'verify', actorId: authService.getCurrentUser()?.id || 'system', metadata: {} });
+      toast({ title: 'Test sent', description: 'Verified. You can enable this sender now.' });
+    } catch (e) {
+      toast({ title: 'Test failed', description: `We’ll keep the sender disabled.`, variant: 'destructive' as any });
     } finally {
       setTesting(null);
     }
@@ -149,11 +161,11 @@ function BusinessSenderSection() {
     if (!record) return;
     const rec = { ...(record as any) } as StoredBusiness;
     if (channel==='whatsapp') {
-      if (next && !waVerifiedRecently) { alert('Verify this sender in the last 30 days before enabling.'); return; }
+      if (next && !waVerifiedRecently) { toast({ title: 'Blocked', description: 'Verify this sender in the last 30 days before enabling.' }); return; }
       rec.whatsapp_enabled = next;
       await senderConfigRepository.logEvent({ businessId, channel, action: next?'enable':'disable', actorId: authService.getCurrentUser()?.id || 'system', metadata: {} });
     } else {
-      if (next && !smsVerifiedRecently) { alert('Verify this sender in the last 30 days before enabling.'); return; }
+      if (next && !smsVerifiedRecently) { toast({ title: 'Blocked', description: 'Verify this sender in the last 30 days before enabling.' }); return; }
       rec.sms_enabled = next;
       await senderConfigRepository.logEvent({ businessId, channel, action: next?'enable':'disable', actorId: authService.getCurrentUser()?.id || 'system', metadata: {} });
     }
@@ -207,6 +219,7 @@ function BusinessSenderSection() {
             <div className="flex items-center gap-2">
               <Button onClick={()=>saveChannel('whatsapp')} disabled={waSaveDisabled || saving}>Save</Button>
               <Button variant="outline" onClick={()=>sendTest('whatsapp')} disabled={saving || testing==='whatsapp' || !waConnected}>Send Test Message</Button>
+              <Button variant="secondary" onClick={()=>rotateKey('whatsapp')} disabled={!isValidApiKey(waKey) || !isE164(waPhone) || saving}>Rotate Key</Button>
               <div className="ml-auto flex items-center gap-2">
                 <Switch checked={waEnabled} onCheckedChange={(v)=>toggleChannel('whatsapp', v)} />
                 <span className="text-sm">Enable WhatsApp Sender</span>
@@ -247,6 +260,7 @@ function BusinessSenderSection() {
             <div className="flex items-center gap-2">
               <Button onClick={()=>saveChannel('sms')} disabled={smsSaveDisabled || saving}>Save</Button>
               <Button variant="outline" onClick={()=>sendTest('sms')} disabled={saving || testing==='sms' || !smsConnected}>Send Test SMS</Button>
+              <Button variant="secondary" onClick={()=>rotateKey('sms')} disabled={!isValidApiKey(smsKey) || !isE164(smsPhone) || saving}>Rotate Key</Button>
               <div className="ml-auto flex items-center gap-2">
                 <Switch checked={smsEnabled} onCheckedChange={(v)=>toggleChannel('sms', v)} />
                 <span className="text-sm">Enable SMS Sender</span>
