@@ -34,9 +34,9 @@ export default function FinishedProductInventory() {
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="mx-auto max-w-7xl p-4 sm:p-6 space-y-6">
       <BackButton />
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <h1 className="text-2xl font-bold">Finished Product Inventory</h1>
         <Button className="hidden sm:inline-flex" onClick={() => { setTab('finished'); setOpen(true); }}>Add Inventory Item</Button>
       </div>
@@ -47,13 +47,13 @@ export default function FinishedProductInventory() {
           <CardDescription>Add, view, and edit finished products</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="mb-3">
+          <div className="mb-3 min-w-0">
             <Input placeholder="Search products" value={search} onChange={e => setSearch(e.target.value)} />
           </div>
-          <div className="space-y-3">
+          <div className="space-y-3 min-w-0">
             {filtered.map(p => (
-              <div key={p.id} className="p-3 border rounded-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <div className="flex-1">
+              <div key={p.id} className="p-3 border rounded-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+                <div className="flex-1 min-w-0">
                   {editing[p.id] ? (
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       <Input value={editing[p.id].name} onChange={e => setEditing(prev => ({ ...prev, [p.id]: { ...prev[p.id], name: e.target.value } }))} />
@@ -61,13 +61,13 @@ export default function FinishedProductInventory() {
                       <Input type="number" step="0.0001" value={editing[p.id].costPerUnit || 0} onChange={e => setEditing(prev => ({ ...prev, [p.id]: { ...prev[p.id], costPerUnit: Number(e.target.value) || 0 } }))} placeholder="Cost per unit" />
                     </div>
                   ) : (
-                    <div>
-                      <p className="font-medium">{p.name}</p>
-                      <p className="text-sm text-gray-600">SKU: {p.sku || '-'} • Cost/Unit: {formatCurrency(p.costPerUnit || 0)}</p>
+                    <div className="min-w-0">
+                      <p className="font-medium truncate-safe">{p.name}</p>
+                      <p className="text-sm text-gray-600 break-anywhere">SKU: {p.sku || '-'} • Cost/Unit: {formatCurrency(p.costPerUnit || 0)}</p>
                     </div>
                   )}
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2 sm:shrink-0">
                   {editing[p.id] ? (
                     <>
                       <Button size="sm" onClick={() => saveEdit(p.id)}>Save</Button>
@@ -86,7 +86,7 @@ export default function FinishedProductInventory() {
         </CardContent>
       </Card>
 
-      <div className="sticky-action-bar sm:hidden">
+      <div className="sticky-action-bar sm:hidden z-40">
         <Button className="w-full" onClick={() => { setTab('finished'); setOpen(true); }}>Add Inventory Item</Button>
       </div>
 
