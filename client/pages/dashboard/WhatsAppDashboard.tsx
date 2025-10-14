@@ -30,7 +30,7 @@ export default function WhatsAppDashboard() {
   const [activities, setActivities] = useState<any[]>([]);
   const [showConfig, setShowConfig] = useState(false);
   const [testPhone, setTestPhone] = useState('');
-  const [testMessage, setTestMessage] = useState('Hello! This is a test message from Insygth.');
+  const [testMessage, setTestMessage] = useState('Hello! This is a test message from ViewB.');
   const [isSendingTest, setIsSendingTest] = useState(false);
 
   useEffect(() => {
@@ -64,7 +64,7 @@ export default function WhatsAppDashboard() {
           variant: "default"
         });
         setTestPhone('');
-        setTestMessage('Hello! This is a test message from Insygth.');
+        setTestMessage('Hello! This is a test message from ViewB.');
       } else {
         toast({
           title: "Send Failed",

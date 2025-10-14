@@ -119,12 +119,12 @@ export default function BranchSwitcher({
       }`}
       onClick={() => handleBranchSelect(branch.id)}
     >
-      <div className="flex items-center space-x-3 flex-1 min-w-0">
+      <div className="flex items-center gap-3 flex-1 min-w-0">
         <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
           <Building className="w-4 h-4 text-blue-600" />
         </div>
         <div className="flex-1 min-w-0">
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center gap-2">
             <span className="font-medium text-gray-900 truncate">
               {branch.name}
             </span>
@@ -168,7 +168,7 @@ export default function BranchSwitcher({
         variant="outline"
         size="sm"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center space-x-2 max-w-48"
+        className="flex items-center gap-2 max-w-48 min-w-0"
       >
         <Building className="w-4 h-4" />
         <span className="truncate">{currentDisplayName}</span>
@@ -184,7 +184,7 @@ export default function BranchSwitcher({
         ref={buttonRef}
         variant="ghost"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center space-x-2 h-auto px-3 py-2"
+        className="flex items-center gap-2 h-auto px-3 py-2 min-w-0"
       >
         <Building className="w-4 h-4 text-blue-600" />
         <div className="text-left">
@@ -248,7 +248,7 @@ export default function BranchSwitcher({
         <div
           ref={dropdownRef}
           className={`absolute z-50 mt-2 bg-white border border-gray-200 rounded-lg shadow-lg ${
-            variant === 'sidebar' ? 'w-full' : 'w-80'
+            variant === 'sidebar' ? 'w-full' : 'w-[min(90vw,20rem)]'
           }`}
           style={{
             top: '100%',

@@ -263,7 +263,7 @@ export default function Signup() {
               <PieChart className="w-7 h-7 text-white" />
             </div>
             <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-              Insygth
+              ViewB
             </span>
           </div>
 

@@ -44,8 +44,8 @@ export default function RecipePage() {
   };
 
   return (
-    <div className="p-6 space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="mx-auto max-w-7xl p-4 sm:p-6 space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <h1 className="text-3xl font-bold text-gray-900">Recipes</h1>
         <BackButton />
       </div>
@@ -62,7 +62,7 @@ export default function RecipePage() {
             </div>
 
             <div className="space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <Label>Raw Materials</Label>
                 <Button type="button" size="sm" onClick={addRow}>Add Material</Button>
               </div>
@@ -99,7 +99,7 @@ export default function RecipePage() {
           {(recipes || []).length === 0 ? (
             <div className="text-sm text-gray-500">No recipes yet.</div>
           ) : (
-            <div className="overflow-x-auto scrollbar-thin border rounded">
+            <div className="overflow-x-auto scrollbar-thin border rounded min-w-0">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-gray-50">

@@ -62,8 +62,8 @@ export default function ProductionPage() {
   };
 
   return (
-    <div className="p-6 space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="mx-auto max-w-7xl p-4 sm:p-6 space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <h1 className="text-3xl font-bold text-gray-900">Production Planning</h1>
         <BackButton />
       </div>
@@ -99,10 +99,10 @@ export default function ProductionPage() {
               <Input type="date" value={endDate} onChange={e=>setEndDate(e.target.value)} />
             </div>
 
-            <div className="md:col-span-2">
+            <div className="md:col-span-2 min-w-0">
               <Label>Assigned Staff (optional)</Label>
-              <div className="flex gap-2">
-                <Input value={assigneeInput} onChange={e=>setAssigneeInput(e.target.value)} placeholder="Type a name and press Add" />
+              <div className="flex flex-wrap gap-2">
+                <Input className="min-w-0" value={assigneeInput} onChange={e=>setAssigneeInput(e.target.value)} placeholder="Type a name and press Add" />
                 <Button type="button" variant="outline" onClick={addAssignee}>Add</Button>
               </div>
               {assignees.length > 0 && (
@@ -116,13 +116,13 @@ export default function ProductionPage() {
               )}
             </div>
 
-            <div className="md:col-span-2 flex items-center gap-2 mt-2">
+            <div className="md:col-span-2 flex items-center gap-2 mt-2 flex-wrap">
               <input id="misc" type="checkbox" checked={misc} onChange={e=>setMisc(e.target.checked)} />
               <Label htmlFor="misc">Add 7.5% miscellaneous cost</Label>
             </div>
 
             {selectedRecipe && (
-              <div className="md:col-span-2 mt-4 border rounded p-3">
+              <div className="md:col-span-2 mt-4 border rounded p-3 overflow-x-auto">
                 <div className="font-medium mb-2">Recipe Breakdown</div>
                 <div className="text-sm text-gray-600 mb-2">Product: {(products||[]).find(p=>p.id===selectedRecipe.productId)?.name || selectedRecipe.productId}</div>
                 <div className="overflow-x-auto scrollbar-thin">
@@ -156,7 +156,7 @@ export default function ProductionPage() {
               </div>
             )}
 
-            <div className="md:col-span-2 flex items-center justify-between pt-2">
+            <div className="md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
               <div className="text-sm">Total Production Cost: <span className="font-semibold">{new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(computed.total)}</span></div>
               <Button type="submit" disabled={!selectedRecipe || !startDate || addPlan.isPending}>{addPlan.isPending ? 'Saving...' : 'Create Production Order'}</Button>
             </div>

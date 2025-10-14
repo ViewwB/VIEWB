@@ -210,7 +210,7 @@ export default function StaffLeaderboard() {
 
   if (!user || !canViewAll) {
     return (
-      <div className="container mx-auto p-6">
+      <div className="container mx-auto px-4 sm:px-6 py-6">
         <Alert>
           <AlertDescription>You don't have permission to view the staff leaderboard.</AlertDescription>
         </Alert>
@@ -219,7 +219,7 @@ export default function StaffLeaderboard() {
   }
 
   return (
-    <div className="container mx-auto p-6">
+    <div className="container mx-auto px-4 sm:px-6 py-6">
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Staff Leaderboard</h1>
@@ -228,7 +228,7 @@ export default function StaffLeaderboard() {
       </div>
 
       {/* Filters */}
-      <div className="flex items-center space-x-4 mb-6">
+      <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-6">
         <Select value={selectedPeriod} onValueChange={setSelectedPeriod}>
           <SelectTrigger className="w-40">
             <SelectValue placeholder="Period" />
@@ -331,7 +331,7 @@ export default function StaffLeaderboard() {
                   </div>
                 </div>
 
-                <div className="flex items-center space-x-8">
+                <div className="flex flex-wrap items-center gap-4 sm:gap-8">
                   <div className="text-center">
                     <div className={`text-lg font-bold ${getScoreColor(entry.totalScore)}`}>
                       {entry.totalScore}
