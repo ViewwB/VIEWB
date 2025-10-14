@@ -155,9 +155,10 @@ export function AttendanceCalendar({ staffId, showAllStaff = false }: Attendance
               {/* Calendar days */}
               {getDaysInMonth(currentDate).map((day, index) => {
                 if (day === null) {
-                  return <div key={index} className="p-2" />
+                  return <div key={`blank-${index}`} className="p-2" />
                 }
 
+                const cellKey = `day-${currentDate.getFullYear()}-${currentDate.getMonth()}-${day}`
                 const dayRecords = getAttendanceForDate(day)
                 const statusColor = getStatusColor(dayRecords)
                 const isToday =
@@ -166,7 +167,7 @@ export function AttendanceCalendar({ staffId, showAllStaff = false }: Attendance
 
                 return (
                   <div
-                    key={day}
+                    key={cellKey}
                     className={`
                       p-2 text-center text-sm border rounded-md cursor-pointer hover:bg-gray-50
                       ${statusColor}
