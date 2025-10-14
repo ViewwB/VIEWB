@@ -245,15 +245,15 @@ export default function AttendanceManagement() {
   }
 
   return (
-    <div className="container mx-auto p-6">
-      <div className="flex items-center justify-between mb-6">
+    <div className="container mx-auto px-4 sm:px-6 py-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
-          <BackButton className="mb-4" />
+          <BackButton className="mb-2" />
           <h1 className="text-2xl font-bold text-gray-900">Attendance & Leave</h1>
           <p className="text-gray-600">Track attendance and manage leave requests</p>
         </div>
         
-        <div className="flex items-center space-x-2">
+        <div className="flex items-center gap-2">
           <div className="text-sm text-gray-500">
             Current Time: {getCurrentTime()}
           </div>
@@ -282,7 +282,7 @@ export default function AttendanceManagement() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div className="space-y-2">
                   {todayRecord ? (
                     <div className="space-y-1">
@@ -334,7 +334,7 @@ export default function AttendanceManagement() {
 
           {/* Filters */}
           {canManageAll && (
-            <div className="flex items-center space-x-4">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               <div className="flex-1 max-w-xs">
                 <Input
                   placeholder="Staff ID filter..."
@@ -495,7 +495,7 @@ export default function AttendanceManagement() {
                 {leaveRequests.map((request) => (
                   <div key={request.id} className="flex items-center justify-between p-4 border rounded-lg">
                     <div className="space-y-2">
-                      <div className="flex items-center space-x-2">
+                      <div className="flex items-center gap-2">
                         <span className="font-medium">{request.staffName}</span>
                         <Badge className={getLeaveStatusBadge(request.status)}>
                           {request.status}
