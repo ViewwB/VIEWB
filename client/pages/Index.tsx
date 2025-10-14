@@ -94,7 +94,7 @@ export default function Index() {
                 <PieChart className="w-5 h-5 text-white" />
               </div>
               <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                Insygth
+                ViewB
               </span>
             </div>
             
@@ -287,7 +287,7 @@ export default function Index() {
             Ready to Transform Your Business?
           </h2>
           <p className="text-xl text-blue-100 mb-8 leading-relaxed">
-            Join thousands of businesses already using Insygth to streamline their operations, 
+            Join thousands of businesses already using ViewB to streamline their operations, 
             increase efficiency, and drive growth with AI-powered insights.
           </p>
           
@@ -323,7 +323,7 @@ export default function Index() {
                 <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center">
                   <PieChart className="w-5 h-5 text-white" />
                 </div>
-                <span className="text-xl font-bold">Insygth</span>
+                <span className="text-xl font-bold">ViewB</span>
               </div>
               <p className="text-gray-400 mb-4 max-w-md">
                 The complete business management solution for modern enterprises. 
@@ -353,7 +353,7 @@ export default function Index() {
           </div>
           
           <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-            <p>&copy; 2024 Insygth. All rights reserved. Built for modern businesses.</p>
+            <p>&copy; 2024 ViewB. All rights reserved. Built for modern businesses.</p>
           </div>
         </div>
       </footer>
