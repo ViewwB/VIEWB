@@ -27,7 +27,7 @@ export default function FloatingBackButton() {
   if (!shouldShow) return null;
 
   return (
-    <div className="fixed left-4 z-50 md:hidden" style={{ top: 'calc(env(safe-area-inset-top) + 1rem)' }}>
+    <div className="fixed left-4 z-50 md:hidden" style={{ top: 'calc(env(safe-area-inset-top) + 4rem)' }}>
       <div className="rounded-full bg-white/90 backdrop-blur border shadow-lg">
         <BackButton showBreadcrumb={false} className="px-3 py-1" />
       </div>
