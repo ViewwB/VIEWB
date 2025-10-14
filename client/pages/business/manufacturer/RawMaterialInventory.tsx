@@ -34,9 +34,9 @@ export default function RawMaterialInventory() {
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="mx-auto max-w-7xl p-4 sm:p-6 space-y-6">
       <BackButton />
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <h1 className="text-2xl font-bold">Raw Material Inventory</h1>
         <Button className="hidden sm:inline-flex" onClick={() => { setTab('raw'); setOpen(true); }}>Add Inventory Item</Button>
       </div>
@@ -47,13 +47,13 @@ export default function RawMaterialInventory() {
           <CardDescription>Add, view, and edit raw materials</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="mb-3">
+          <div className="mb-3 min-w-0">
             <Input placeholder="Search raw materials" value={search} onChange={e => setSearch(e.target.value)} />
           </div>
-          <div className="space-y-3">
+          <div className="space-y-3 min-w-0">
             {filtered.map(rm => (
-              <div key={rm.id} className="p-3 border rounded-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <div className="flex-1">
+              <div key={rm.id} className="p-3 border rounded-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+                <div className="flex-1 min-w-0">
                   {editing[rm.id] ? (
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       <Input value={editing[rm.id].name} onChange={e => setEditing(prev => ({ ...prev, [rm.id]: { ...prev[rm.id], name: e.target.value } }))} />
@@ -61,13 +61,13 @@ export default function RawMaterialInventory() {
                       <Input type="number" step="0.01" value={editing[rm.id].unitPrice || 0} onChange={e => setEditing(prev => ({ ...prev, [rm.id]: { ...prev[rm.id], unitPrice: Number(e.target.value) || 0 } }))} placeholder="Unit price" />
                     </div>
                   ) : (
-                    <div>
-                      <p className="font-medium">{rm.name}</p>
-                      <p className="text-sm text-gray-600">Category: {rm.category || '-'} • Qty: {rm.quantity} {rm.unit} • Unit Cost: {formatCurrency(rm.unitPrice || 0)}</p>
+                    <div className="min-w-0">
+                      <p className="font-medium truncate-safe">{rm.name}</p>
+                      <p className="text-sm text-gray-600 break-anywhere">Category: {rm.category || '-'} • Qty: {rm.quantity} {rm.unit} • Unit Cost: {formatCurrency(rm.unitPrice || 0)}</p>
                     </div>
                   )}
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2 sm:shrink-0">
                   {editing[rm.id] ? (
                     <>
                       <Button size="sm" onClick={() => saveEdit(rm.id)}>Save</Button>
@@ -86,7 +86,7 @@ export default function RawMaterialInventory() {
         </CardContent>
       </Card>
 
-      <div className="sticky-action-bar sm:hidden">
+      <div className="sticky-action-bar sm:hidden z-40">
         <Button className="w-full" onClick={() => { setTab('raw'); setOpen(true); }}>Add Inventory Item</Button>
       </div>
 
