@@ -95,82 +95,86 @@ export default function Products() {
 
   return (
     <div className="container-responsive pb-sticky">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div className="flex-col-safe">
-          <BackButton className="mb-4" />
-          <h2 className="text-2xl font-bold text-gray-900">Product Management</h2>
-          <p className="text-sm md:text-base text-gray-600 mt-2">
-            Manage your product catalog and inventory
-          </p>
+      {/* Header Section */}
+      <div className="mb-6 sm:mb-8">
+        <BackButton className="mb-4" />
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-1">Products & Catalog</h1>
+            <p className="text-sm sm:text-base text-gray-600">
+              Manage your product catalog and inventory efficiently
+            </p>
+          </div>
+
+          {canEdit && (
+            <Button className="h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-6 flex items-center gap-2">
+              <Plus className="w-4 h-4" />
+              <span>Add Product</span>
+            </Button>
+          )}
         </div>
-        
-        {canEdit && (
-          <Button className="bg-blue-600 hover:bg-blue-700">
-            <Plus className="w-4 h-4 mr-2" />
-            Add Product
-          </Button>
-        )}
       </div>
 
-      {/* Stats Cards */}
-      <div className="grid-cards">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Products</CardTitle>
-            <Package className="h-4 w-4 text-muted-foreground" />
+      {/* Product Summary Cards - 2x2 on mobile, 4x1 on desktop */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6 sm:mb-8">
+        <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+          <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2 pt-4 px-4">
+            <div className="flex-1">
+              <CardTitle className="text-xs sm:text-sm font-medium text-blue-700 mb-1">Total Products</CardTitle>
+              <div className="text-lg sm:text-2xl font-bold text-blue-900 mb-1">{products.length}</div>
+              <p className="text-xs text-blue-600">
+                {products.filter(p => p.status === 'active').length} active
+              </p>
+            </div>
+            <div className="w-10 h-10 rounded-lg bg-blue-200 flex items-center justify-center flex-shrink-0">
+              <Package className="h-5 w-5 text-blue-600" />
+            </div>
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{products.length}</div>
-            <p className="text-xs text-muted-foreground">
-              {products.filter(p => p.status === 'active').length} active
-            </p>
-          </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Low Stock</CardTitle>
-            <AlertTriangle className="h-4 w-4 text-yellow-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-yellow-600">
-              {products.filter(p => p.stock <= p.minStock && p.stock > 0).length}
+        <Card className="bg-gradient-to-br from-yellow-50 to-yellow-100 border border-yellow-200 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+          <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2 pt-4 px-4">
+            <div className="flex-1">
+              <CardTitle className="text-xs sm:text-sm font-medium text-yellow-700 mb-1">Low Stock</CardTitle>
+              <div className="text-lg sm:text-2xl font-bold text-yellow-900 mb-1">
+                {products.filter(p => p.stock <= p.minStock && p.stock > 0).length}
+              </div>
+              <p className="text-xs text-yellow-600">Need restocking</p>
             </div>
-            <p className="text-xs text-muted-foreground">
-              Need restocking
-            </p>
-          </CardContent>
+            <div className="w-10 h-10 rounded-lg bg-yellow-200 flex items-center justify-center flex-shrink-0">
+              <AlertTriangle className="h-5 w-5 text-yellow-600" />
+            </div>
+          </CardHeader>
         </Card>
 
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Out of Stock</CardTitle>
-            <Archive className="h-4 w-4 text-red-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-red-600">
-              {products.filter(p => p.stock === 0).length}
+        <Card className="bg-gradient-to-br from-red-50 to-red-100 border border-red-200 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+          <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2 pt-4 px-4">
+            <div className="flex-1">
+              <CardTitle className="text-xs sm:text-sm font-medium text-red-700 mb-1">Out of Stock</CardTitle>
+              <div className="text-lg sm:text-2xl font-bold text-red-900 mb-1">
+                {products.filter(p => p.stock === 0).length}
+              </div>
+              <p className="text-xs text-red-600">Needs attention</p>
             </div>
-            <p className="text-xs text-muted-foreground">
-              Immediate attention needed
-            </p>
-          </CardContent>
+            <div className="w-10 h-10 rounded-lg bg-red-200 flex items-center justify-center flex-shrink-0">
+              <Archive className="h-5 w-5 text-red-600" />
+            </div>
+          </CardHeader>
         </Card>
 
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Value</CardTitle>
-            <BarChart3 className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
-              ₹{products.reduce((acc, p) => acc + (p.price * p.stock), 0).toLocaleString()}
+        <Card className="bg-gradient-to-br from-green-50 to-green-100 border border-green-200 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+          <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2 pt-4 px-4">
+            <div className="flex-1">
+              <CardTitle className="text-xs sm:text-sm font-medium text-green-700 mb-1">Total Value</CardTitle>
+              <div className="text-lg sm:text-2xl font-bold text-green-900 mb-1">
+                ₹{(products.reduce((acc, p) => acc + (p.price * p.stock), 0) / 100000).toFixed(1)}L
+              </div>
+              <p className="text-xs text-green-600">Inventory value</p>
             </div>
-            <p className="text-xs text-muted-foreground">
-              Inventory value
-            </p>
-          </CardContent>
+            <div className="w-10 h-10 rounded-lg bg-green-200 flex items-center justify-center flex-shrink-0">
+              <BarChart3 className="h-5 w-5 text-green-600" />
+            </div>
+          </CardHeader>
         </Card>
       </div>
 
