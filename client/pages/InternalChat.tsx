@@ -257,7 +257,7 @@ export default function InternalChat() {
   }
 
   return (
-    <div className="container mx-auto p-4 sm:p-6 min-h-screen">
+    <div className="container mx-auto p-4 sm:p-6 min-h-screen pb-24 sm:pb-0">
       <div className="flex flex-col md:flex-row h-full bg-white rounded-lg shadow-lg overflow-hidden">
         {/* Sidebar - Channels */}
         <div className="w-full md:w-80 border-r bg-gray-50 flex flex-col">
