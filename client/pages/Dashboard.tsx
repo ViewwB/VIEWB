@@ -532,16 +532,16 @@ export default function Dashboard() {
                   return (
                     <Link key={module.id} to={module.path}>
                       <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md aspect-square flex p-0">
-                        <CardHeader className="p-3 sm:p-4 w-full">
-                          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                            <div className={`w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-${getBusinessTypeConfig(business.type).primaryColor}-100 to-${getBusinessTypeConfig(business.type).primaryColor}-200 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform flex-shrink-0`}>
-                              <IconComponent className={`w-5 h-5 sm:w-5 sm:h-5 text-${getBusinessTypeConfig(business.type).primaryColor}-600`} />
+                        <CardHeader className="p-3 w-full">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <div className={`w-10 h-10 bg-gradient-to-br from-${getBusinessTypeConfig(business.type).primaryColor}-100 to-${getBusinessTypeConfig(business.type).primaryColor}-200 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform flex-shrink-0`}>
+                              <IconComponent className={`w-5 h-5 text-${getBusinessTypeConfig(business.type).primaryColor}-600`} />
                             </div>
                             <div className="min-w-0">
-                              <CardTitle className={`text-sm sm:text-base group-hover:text-${getBusinessTypeConfig(business.type).primaryColor}-600 transition-colors line-clamp-1`}>
+                              <CardTitle className={`text-sm group-hover:text-${getBusinessTypeConfig(business.type).primaryColor}-600 transition-colors line-clamp-1 leading-tight`}>
                                 {module.title}
                               </CardTitle>
-                              <CardDescription className="text-xs sm:text-sm line-clamp-1">
+                              <CardDescription className="text-xs line-clamp-1">
                                 {module.description}
                               </CardDescription>
                             </div>
