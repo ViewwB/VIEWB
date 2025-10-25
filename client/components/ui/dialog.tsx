@@ -57,7 +57,7 @@ const DialogHeader = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      "flex flex-col space-y-1.5 text-center sm:text-left px-5 py-4",
+      "flex flex-col space-y-1.5 text-center sm:text-left px-5 py-4 border-b flex-shrink-0",
       className,
     )}
     {...props}
@@ -65,13 +65,27 @@ const DialogHeader = ({
 );
 DialogHeader.displayName = "DialogHeader";
 
+const DialogBody = ({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) => (
+  <div
+    className={cn(
+      "px-5 py-4 overflow-y-auto flex-1",
+      className,
+    )}
+    {...props}
+  />
+);
+DialogBody.displayName = "DialogBody";
+
 const DialogFooter = ({
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      "flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 px-5 py-4 border-t",
+      "flex flex-col-reverse sm:flex-row sm:justify-end sm:gap-3 px-5 py-4 border-t flex-shrink-0",
       className,
     )}
     {...props}
