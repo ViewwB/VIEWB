@@ -595,9 +595,9 @@ export default function Dashboard() {
 
             {/* Staff Management Quick Actions */}
             {(permissions.hasPermission('manage_team') || permissions.hasPermission('hrAndStaffAttendance')) && (
-              <div className="mb-8">
-                <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-4">Staff Management</h2>
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
+              <div className="mb-8 mt-10">
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">Staff Management</h2>
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
                   {permissions.hasPermission('manage_team') && (
                     <Link to={ROUTES.staff}>
                       <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md h-full flex flex-col">
