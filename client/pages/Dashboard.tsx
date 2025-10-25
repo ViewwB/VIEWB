@@ -475,13 +475,13 @@ export default function Dashboard() {
                   </Card>
                 ) : (
                   <Card className="bg-gradient-to-r from-purple-500 to-purple-600 text-white border-0">
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 p-3 sm:p-4">
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1 p-3">
                       <CardTitle className="text-xs sm:text-sm font-medium text-purple-100 line-clamp-1">Customers</CardTitle>
                       <TrendingUp className="h-4 w-4 sm:h-5 sm:w-5 text-purple-200 flex-shrink-0" />
                     </CardHeader>
-                    <CardContent className="p-3 sm:p-4 pt-0">
+                    <CardContent className="p-3 pt-1">
                       <div className="text-xl sm:text-2xl font-bold truncate">{metrics?.customerCount || 0}</div>
-                      <p className="text-xs text-purple-100 truncate mt-1 sm:mt-2 line-clamp-1">
+                      <p className="text-xs text-purple-100 truncate mt-0.5 line-clamp-1">
                         {metrics?.customerCount ? 'Total customers' : 'No customers yet'}
                       </p>
                     </CardContent>
