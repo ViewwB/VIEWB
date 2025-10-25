@@ -27,29 +27,32 @@ export default function AddExpenseModal({ open, onClose }: { open: boolean; onCl
           <DialogTitle>Add Expense</DialogTitle>
           <DialogDescription>Record an outgoing payment.</DialogDescription>
         </DialogHeader>
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          <div>
-            <Label>Amount</Label>
-            <Input type="number" step="0.01" {...register('amount', { valueAsNumber: true })} />
-            {errors.amount && <p className="text-red-500 text-sm">{errors.amount.message}</p>}
-          </div>
-          <div>
-            <Label>Category</Label>
-            <select {...register('category')} className="w-full border rounded px-3 py-2">
-              {ExpenseCategoryEnum.options.map(c => <option key={c} value={c}>{c}</option>)}
-            </select>
-            {errors.category && <p className="text-red-500 text-sm">{errors.category.message}</p>}
-          </div>
-          <div>
-            <Label>Description (optional)</Label>
-            <Input {...register('description')} />
-          </div>
-          <div className="pt-2">
-            <Button type="submit" className="w-full" disabled={addMutation.isPending}>
-              {addMutation.isPending ? 'Saving...' : 'Add Expense'}
-            </Button>
-          </div>
-        </form>
+        <DialogBody>
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+            <div className="space-y-1.5">
+              <Label>Amount</Label>
+              <Input type="number" step="0.01" {...register('amount', { valueAsNumber: true })} />
+              {errors.amount && <p className="form-field-error">{errors.amount.message}</p>}
+            </div>
+            <div className="space-y-1.5">
+              <Label>Category</Label>
+              <select {...register('category')} className="h-11 px-3 rounded-lg border border-input bg-background w-full focus:outline-none focus:ring-2 focus:ring-primary/30">
+                {ExpenseCategoryEnum.options.map(c => <option key={c} value={c}>{c}</option>)}
+              </select>
+              {errors.category && <p className="form-field-error">{errors.category.message}</p>}
+            </div>
+            <div className="space-y-1.5">
+              <Label>Description (optional)</Label>
+              <Input {...register('description')} />
+            </div>
+          </form>
+        </DialogBody>
+        <DialogFooter>
+          <Button variant="outline" onClick={onClose} className="flex-1 sm:flex-none">Cancel</Button>
+          <Button type="submit" onClick={handleSubmit(onSubmit)} disabled={addMutation.isPending} className="flex-1 sm:flex-none">
+            {addMutation.isPending ? 'Saving...' : 'Add Expense'}
+          </Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );
