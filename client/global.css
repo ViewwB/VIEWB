@@ -454,6 +454,11 @@
 
 /* Form section and field spacing */
 @layer components {
+  /* Form structure with standardized spacing */
+  .form-container {
+    @apply space-y-6;
+  }
+
   .form-section {
     @apply space-y-6;
   }
@@ -471,16 +476,42 @@
   }
 
   .form-field-error {
-    @apply text-xs text-destructive;
+    @apply text-xs text-destructive font-medium;
   }
 
   .form-field-help {
     @apply text-xs text-muted-foreground;
   }
 
-  /* Modal/Dialog body padding */
+  /* Form grid layouts */
+  .form-grid-2 {
+    @apply grid grid-cols-1 sm:grid-cols-2 gap-6;
+  }
+
+  .form-grid-3 {
+    @apply grid grid-cols-1 sm:grid-cols-3 gap-6;
+  }
+
+  .form-grid-auto {
+    @apply grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(240px,1fr))];
+  }
+
+  /* Modal/Dialog layout components */
+  .modal-header {
+    @apply px-5 py-4 flex-shrink-0 border-b;
+  }
+
   .modal-body {
-    @apply p-5;
+    @apply p-5 overflow-y-auto flex-1 max-h-[calc(80vh-140px)];
+  }
+
+  .modal-footer {
+    @apply px-5 py-4 flex-shrink-0 border-t flex flex-col-reverse sm:flex-row sm:justify-end sm:gap-3;
+  }
+
+  /* Dialog with proper layout */
+  .dialog-container {
+    @apply flex flex-col max-h-[85vh];
   }
 
   /* Responsive modal grid */
@@ -491,6 +522,18 @@
   @media (max-width: 640px) {
     .modal-grid {
       @apply grid-cols-1;
+    }
+
+    .modal-body {
+      @apply p-4;
+    }
+
+    .modal-header {
+      @apply px-4 py-3;
+    }
+
+    .modal-footer {
+      @apply px-4 py-3;
     }
   }
 
