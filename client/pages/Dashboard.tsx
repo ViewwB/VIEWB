@@ -687,24 +687,24 @@ export default function Dashboard() {
 
             {/* Core Quick Actions */}
             {dashboardConfig && (
-              <div className="mb-8 mt-10">
-                <h2 className="text-xl font-semibold text-gray-900 mb-4">Quick Actions</h2>
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
+              <div className="mb-6 sm:mb-8 mt-8 sm:mt-10">
+                <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-3 sm:mb-4 line-clamp-2">Quick Actions</h2>
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
                   {dashboardConfig.quickActions.map((module) => {
                     const IconComponent = getIconComponent(module.icon);
                     return (
                       <Link key={module.id} to={module.path}>
-                        <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md aspect-square flex">
-                          <CardHeader>
-                            <div className="flex items-center space-x-3">
-                              <div className="w-12 h-12 bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
-                                <IconComponent className="w-6 h-6 text-blue-600" />
+                        <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md aspect-square flex p-0">
+                          <CardHeader className="p-3 sm:p-4 w-full">
+                            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform flex-shrink-0">
+                                <IconComponent className="w-5 h-5 sm:w-5 sm:h-5 text-blue-600" />
                               </div>
-                              <div>
-                                <CardTitle className="text-lg group-hover:text-blue-600 transition-colors">
+                              <div className="min-w-0">
+                                <CardTitle className="text-sm sm:text-base group-hover:text-blue-600 transition-colors line-clamp-1">
                                   {module.title}
                                 </CardTitle>
-                                <CardDescription className="text-sm">
+                                <CardDescription className="text-xs sm:text-sm line-clamp-1">
                                   {module.description}
                                 </CardDescription>
                               </div>
