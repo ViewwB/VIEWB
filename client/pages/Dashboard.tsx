@@ -503,13 +503,13 @@ export default function Dashboard() {
                   </Card>
                 ) : (
                   <Card className="bg-gradient-to-r from-orange-500 to-orange-600 text-white border-0">
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 p-3 sm:p-4">
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1 p-3">
                       <CardTitle className="text-xs sm:text-sm font-medium text-orange-100 line-clamp-1">Growth Rate</CardTitle>
                       <TrendingUp className="h-4 w-4 sm:h-5 sm:w-5 text-orange-200 flex-shrink-0" />
                     </CardHeader>
-                    <CardContent className="p-3 sm:p-4 pt-0">
+                    <CardContent className="p-3 pt-1">
                       <div className="text-xl sm:text-2xl font-bold truncate">{metrics?.monthlyGrowth ? `${metrics.monthlyGrowth > 0 ? '+' : ''}${metrics.monthlyGrowth.toFixed(1)}%` : '0%'}</div>
-                      <p className="text-xs text-orange-100 truncate mt-1 sm:mt-2 line-clamp-1">
+                      <p className="text-xs text-orange-100 truncate mt-0.5 line-clamp-1">
                         {metrics?.monthlyGrowth ? 'Monthly growth rate' : 'Growth will appear here'}
                       </p>
                     </CardContent>
