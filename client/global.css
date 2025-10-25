@@ -632,17 +632,41 @@
     @apply overflow-x-auto;
   }
 
-  /* Sticky action bar improvements */
+  /* Sticky action bar improvements - no overlap */
   .sticky-action-bar {
-    @apply sticky bottom-0 w-full bg-background shadow-sm border-t gap-3 flex items-center p-4 sm:p-6 z-40 safe-bottom;
+    @apply sticky bottom-0 w-full bg-background shadow-md border-t border-border gap-3 flex flex-wrap items-center justify-center sm:justify-end p-4 sm:p-6 z-40 safe-bottom;
   }
 
   .sticky-action-bar-button {
     @apply flex-1 sm:flex-none h-11;
   }
 
-  /* Content wrapper for pages with sticky bars */
+  .sticky-bottom-bar {
+    @apply sticky bottom-0 w-full bg-background shadow-md border-t border-border p-4 sm:p-6 z-40 safe-bottom flex gap-3 items-center justify-between;
+  }
+
+  /* Content wrapper for pages with sticky bars - prevents overlap */
   .page-with-sticky {
-    @apply pb-20 sm:pb-0;
+    @apply pb-24 sm:pb-0;
+  }
+
+  .container-with-sticky-bar {
+    @apply pb-24 sm:pb-0;
+  }
+
+  /* Safe spacing for sticky bottom on small viewports */
+  @media (max-width: 640px) {
+    .sticky-action-bar {
+      @apply p-3 gap-2;
+    }
+
+    .sticky-bottom-bar {
+      @apply p-3 gap-2;
+    }
+  }
+
+  /* Ensure footer visibility with sticky bars */
+  .with-sticky-footer {
+    @apply pb-28 sm:pb-0;
   }
 }
