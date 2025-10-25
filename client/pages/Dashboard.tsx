@@ -207,12 +207,12 @@ export default function Dashboard() {
         {/* Sidebar */}
         <aside className={`${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0 fixed lg:static inset-y-0 left-0 z-40 w-64 bg-white border-r border-gray-200 transition-transform duration-300 ease-in-out lg:transition-none`}>
           <div className="h-full flex flex-col">
-            <div className="p-6 border-b">
-              <div className="flex items-center space-x-3">
-                <Badge variant="outline" className="capitalize text-xs">
+            <div className="p-3 sm:p-4 border-b">
+              <div className="flex items-center gap-2">
+                <Badge variant="outline" className="capitalize text-xs truncate">
                   {permissions.businessType}
                 </Badge>
-                <Badge variant={permissions.isOwner ? 'default' : 'secondary'} className="text-xs">
+                <Badge variant={permissions.isOwner ? 'default' : 'secondary'} className="text-xs truncate">
                   {permissions.userRole}
                 </Badge>
               </div>
