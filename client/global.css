@@ -451,3 +451,68 @@
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
 }
+
+/* Normalized list cells - consistent mobile density */
+@layer components {
+  .list-cell {
+    @apply py-3 px-4 gap-3 flex items-center text-sm leading-5 transition-colors;
+  }
+
+  .list-cell-row {
+    @apply flex items-center gap-3;
+  }
+
+  .list-cell-icon {
+    @apply size-5 flex-shrink-0;
+  }
+
+  .list-cell-content {
+    @apply flex-1 min-w-0;
+  }
+
+  .list-cell-text {
+    @apply text-sm leading-5;
+  }
+
+  .list-cell-secondary {
+    @apply text-xs sm:text-sm text-muted-foreground leading-5;
+  }
+
+  .list-cell-action {
+    @apply flex-shrink-0 h-9 w-9 md:h-10 md:w-10 rounded-lg flex items-center justify-center focus-visible:ring-2 focus-visible:ring-primary/30 transition-all active:scale-[.99];
+  }
+
+  /* Quick action tiles - premium appearance */
+  .quick-action-tile {
+    @apply rounded-xl p-4 shadow-sm hover:shadow-md transition-all active:scale-[.99] overflow-hidden;
+  }
+
+  @media (max-width: 640px) {
+    .quick-action-tile {
+      @apply rounded-lg p-3;
+    }
+  }
+
+  .quick-action-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4;
+  }
+
+  @media (max-width: 640px) {
+    .quick-action-grid {
+      @apply gap-3;
+    }
+  }
+
+  /* List container with proper spacing */
+  .list-container {
+    @apply divide-y border-t border-b;
+  }
+
+  .list-item {
+    @apply list-cell hover:bg-muted/50 active:bg-muted transition-colors;
+  }
+
+  .list-item-active {
+    @apply bg-muted;
+  }
+}
