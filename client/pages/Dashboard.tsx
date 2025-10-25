@@ -518,10 +518,10 @@ export default function Dashboard() {
 
             {/* Business-Specific Quick Actions */}
             <div className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">
+              <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-4">
                 {getBusinessTypeConfig(business.type).name} Features
               </h2>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
                 {getBusinessModules(business.type, user.role)
                   .filter(m => m.id !== "sales-documents" && m.id !== "main-dashboard")
                   .slice(0, 4)
@@ -529,20 +529,18 @@ export default function Dashboard() {
                   const IconComponent = getIconComponent(module.icon);
                   return (
                     <Link key={module.id} to={module.path}>
-                      <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md aspect-square flex">
-                        <CardHeader>
-                          <div className="flex items-center space-x-3">
-                            <div className={`w-12 h-12 bg-gradient-to-br from-${getBusinessTypeConfig(business.type).primaryColor}-100 to-${getBusinessTypeConfig(business.type).primaryColor}-200 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform`}>
-                              <IconComponent className={`w-6 h-6 text-${getBusinessTypeConfig(business.type).primaryColor}-600`} />
-                            </div>
-                            <div>
-                              <CardTitle className={`text-lg group-hover:text-${getBusinessTypeConfig(business.type).primaryColor}-600 transition-colors`}>
-                                {module.title}
-                              </CardTitle>
-                              <CardDescription className="text-sm">
-                                {module.description}
-                              </CardDescription>
-                            </div>
+                      <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md h-full flex flex-col justify-start">
+                        <CardHeader className="flex flex-row items-start sm:items-center gap-3 pb-2 sm:pb-3">
+                          <div className={`w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-${getBusinessTypeConfig(business.type).primaryColor}-100 to-${getBusinessTypeConfig(business.type).primaryColor}-200 rounded-[12px] flex items-center justify-center group-hover:scale-110 transition-transform flex-shrink-0`}>
+                            <IconComponent className={`w-5 h-5 sm:w-6 sm:h-6 text-${getBusinessTypeConfig(business.type).primaryColor}-600`} />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <CardTitle className={`text-sm sm:text-base group-hover:text-${getBusinessTypeConfig(business.type).primaryColor}-600 transition-colors`}>
+                              {module.title}
+                            </CardTitle>
+                            <CardDescription className="text-xs sm:text-sm">
+                              {module.description}
+                            </CardDescription>
                           </div>
                         </CardHeader>
                       </Card>
