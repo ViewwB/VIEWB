@@ -130,51 +130,80 @@ export default function Inventory() {
         </div>
       </div>
 
+      {/* Filter/Search Bar */}
+      <div className="flex flex-col sm:flex-row gap-3 mb-6">
+        <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+          <Input
+            placeholder="Search by name or SKU..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="pl-10 h-10 rounded-lg"
+          />
+        </div>
+
+        <select
+          value={selectedCategory}
+          onChange={(e) => setSelectedCategory(e.target.value)}
+          className="px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+        >
+          <option value="all">All Categories</option>
+          {categories.map(category => (
+            <option key={category} value={category}>{category}</option>
+          ))}
+        </select>
+
+        <Button variant="outline" size="sm" className="h-10 rounded-lg">
+          <Filter className="w-4 h-4 mr-2" />
+          <span className="hidden sm:inline">Filters</span>
+        </Button>
+      </div>
+
       {/* Alerts */}
       {(lowStockCount > 0 || outOfStockCount > 0 || expiryAlerts.length > 0) && (
-        <div className="space-y-4">
+        <div className="space-y-3 mb-6">
           {outOfStockCount > 0 && (
-            <Alert className="border-red-200 bg-red-50">
+            <Alert className="border-red-200 bg-red-50 rounded-lg">
               <AlertDescription>
-                <div className="flex items-center justify-between">
-                  <span className="font-medium text-red-800">
-                    {outOfStockCount} product(s) are out of stock!
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-medium text-red-800 text-sm">
+                    {outOfStockCount} product(s) out of stock
                   </span>
-                  <Button variant="outline" size="sm" className="text-red-600 border-red-200">
-                    Restock Now
+                  <Button variant="outline" size="sm" className="text-red-600 border-red-200 h-8">
+                    Restock
                   </Button>
                 </div>
               </AlertDescription>
             </Alert>
           )}
           {lowStockCount > 0 && (
-            <Alert className="border-orange-200 bg-orange-50">
+            <Alert className="border-orange-200 bg-orange-50 rounded-lg">
               <AlertDescription>
-                <div className="flex items-center justify-between">
-                  <span className="font-medium text-orange-800">
-                    {lowStockCount} product(s) are running low on stock
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-medium text-orange-800 text-sm">
+                    {lowStockCount} product(s) running low
                   </span>
-                  <Button variant="outline" size="sm" className="text-orange-600 border-orange-200">
-                    Review Stock
+                  <Button variant="outline" size="sm" className="text-orange-600 border-orange-200 h-8">
+                    Review
                   </Button>
                 </div>
               </AlertDescription>
             </Alert>
           )}
           {expiryAlerts.length > 0 && (
-            <Alert className="border-yellow-200 bg-yellow-50">
+            <Alert className="border-yellow-200 bg-yellow-50 rounded-lg">
               <AlertDescription>
-                <div className="flex items-center justify-between">
-                  <span className="font-medium text-yellow-800">
-                    {expiryAlerts.length} product batch(es) are expiring soon
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-medium text-yellow-800 text-sm">
+                    {expiryAlerts.length} batch(es) expiring soon
                   </span>
-                  <Button 
-                    variant="outline" 
-                    size="sm" 
-                    className="text-yellow-600 border-yellow-200"
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="text-yellow-600 border-yellow-200 h-8"
                     onClick={() => window.location.href = '/dashboard/inventory-batches'}
                   >
-                    View Batches
+                    View
                   </Button>
                 </div>
               </AlertDescription>
