@@ -40,8 +40,8 @@ export default function StaffApprovals() {
   };
 
   return (
-    <div className="p-6 space-y-6">
-      <h1 className="text-3xl font-bold text-gray-900">Staff Approvals</h1>
+    <div className="container-responsive pb-sticky">
+      <h2 className="text-2xl font-bold text-gray-900">Staff Approvals</h2>
       <Card>
         <CardHeader><CardTitle>Pending Requests</CardTitle></CardHeader>
         <CardContent>

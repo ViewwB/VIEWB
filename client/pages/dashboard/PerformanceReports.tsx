@@ -351,10 +351,10 @@ ${staff.name} (${staff.role})
 
   if (loading) {
     return (
-      <div className="p-6">
+      <div className="container-responsive pb-sticky">
         <div className="animate-pulse space-y-6">
           <div className="h-8 bg-gray-200 rounded w-1/4"></div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid-cards">
             {[...Array(4)].map((_, i) => (
               <div key={i} className="h-32 bg-gray-200 rounded"></div>
             ))}
@@ -365,15 +365,15 @@ ${staff.name} (${staff.role})
   }
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="container-responsive pb-sticky">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
+        <div className="flex-col-safe">
           <BackButton />
-          <h1 className="text-3xl font-bold text-gray-900 mt-4">Performance Reports</h1>
-          <p className="text-gray-600 mt-1">Track staff productivity and performance metrics</p>
+          <h1 className="text-2xl font-bold text-gray-900 mt-4">Performance Reports</h1>
+          <p className="text-sm md:text-base text-gray-600 mt-2">Track staff productivity and performance metrics</p>
         </div>
-        
-        <div className="flex items-center gap-3">
+
+        <div className="flex flex-wrap items-center gap-2 md:gap-3">
           <Select value={timeRange} onValueChange={setTimeRange}>
             <SelectTrigger className="w-40">
               <SelectValue />
@@ -412,7 +412,7 @@ ${staff.name} (${staff.role})
 
       {/* Team Overview Metrics */}
       {teamMetrics && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid-cards">
           <Card className="bg-gradient-to-r from-blue-500 to-blue-600 text-white border-0">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium text-blue-100">Team Size</CardTitle>

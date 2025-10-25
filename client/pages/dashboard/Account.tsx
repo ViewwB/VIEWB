@@ -20,9 +20,9 @@ export default function AccountPage() {
   }, [invoices, expenses]);
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="container-responsive pb-sticky">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <h1 className="text-3xl font-bold text-gray-900">Account</h1>
+        <h2 className="text-2xl font-bold text-gray-900">Account</h2>
         <Button className="h-11 w-full sm:w-auto" onClick={()=>setOpen(true)}>Add Expense</Button>
       </div>
 

@@ -109,14 +109,14 @@ export default function BranchManagement() {
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="container-responsive pb-sticky">
       <BackButton />
-      
+
       {/* Header */}
-      <div className="flex justify-between items-center">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Branch Management</h1>
-          <p className="text-gray-600 mt-1">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div className="flex-col-safe">
+          <h2 className="text-2xl font-bold text-gray-900">Branch Management</h2>
+          <p className="text-sm md:text-base text-gray-600 mt-2">
             Manage your business branches and locations
           </p>
         </div>

@@ -302,9 +302,9 @@ export default function NewSale() {
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="container-responsive pb-sticky">
       <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold text-gray-900">Add Sale</h1>
+        <h2 className="text-2xl font-bold text-gray-900">Add Sale</h2>
         <BackButton />
       </div>
 
@@ -703,7 +703,7 @@ export default function NewSale() {
       </div>
 
       {/* Mobile sticky bottom summary */}
-      <div className="fixed md:hidden bottom-0 inset-x-0 z-40 px-4 pb-[env(safe-area-inset-bottom)] pt-2 bg-white/95 backdrop-blur border-t shadow-lg">
+      <div className="sticky-action-bar md:hidden">
         <div className="flex items-center justify-between gap-3">
           <div>
             <div className="text-xs text-muted-foreground">Total</div>

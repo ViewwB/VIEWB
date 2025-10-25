@@ -27,10 +27,10 @@ export function createServer() {
   app.post("/api/auth/staff-signin", handleStaffSignin);
 
   // Notifications API
+  app.post("/api/notifications/mark-all-read", markAllRead);
   app.post("/api/notifications", postNotification);
   app.get("/api/notifications", getNotifications);
   app.patch("/api/notifications/:id", patchNotification);
-  app.post("/api/notifications/mark-all-read", markAllRead);
 
   return app;
 }
