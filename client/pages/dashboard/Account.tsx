@@ -20,37 +20,39 @@ export default function AccountPage() {
   }, [invoices, expenses]);
 
   return (
-    <div className="container-responsive pb-sticky">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <h2 className="text-2xl font-bold text-gray-900">Account</h2>
-        <Button className="h-11 w-full sm:w-auto" onClick={()=>setOpen(true)}>Add Expense</Button>
-      </div>
+    <div className="min-h-screen bg-gray-50 pb-12 safe-bottom">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-12">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 truncate">Account</h2>
+          <Button size="default" className="w-full sm:w-auto" onClick={()=>setOpen(true)}>Add Expense</Button>
+        </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <KPICard title="Amount to be RECEIVED" amount={totals.receivable} accent="green" />
-        <KPICard title="Amount to be PAID" amount={totals.paid} accent="red" />
-      </div>
+        <div className="grid grid-cols-2 md:grid-cols-2 gap-3 sm:gap-4 md:gap-6 mb-8">
+          <KPICard title="Amount to be RECEIVED" amount={totals.receivable} accent="green" />
+          <KPICard title="Amount to be PAID" amount={totals.paid} accent="red" />
+        </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card>
-          <CardHeader>
-            <CardTitle>Receivables</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <PendingSalesTable onChanged={()=>refetchInvoices()} />
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle>Expenses</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ExpenseList />
-          </CardContent>
-        </Card>
-      </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
+          <Card className="shadow-md border-0">
+            <CardHeader>
+              <CardTitle className="text-lg sm:text-xl">Receivables</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <PendingSalesTable onChanged={()=>refetchInvoices()} />
+            </CardContent>
+          </Card>
+          <Card className="shadow-md border-0">
+            <CardHeader>
+              <CardTitle className="text-lg sm:text-xl">Expenses</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ExpenseList />
+            </CardContent>
+          </Card>
+        </div>
 
-      <AddExpenseModal open={open} onClose={()=>setOpen(false)} />
+        <AddExpenseModal open={open} onClose={()=>setOpen(false)} />
+      </div>
     </div>
   );
 }
