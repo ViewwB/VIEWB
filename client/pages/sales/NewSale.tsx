@@ -703,7 +703,7 @@ export default function NewSale() {
       </div>
 
       {/* Mobile sticky bottom summary */}
-      <div className="fixed md:hidden bottom-0 inset-x-0 z-40 px-4 pb-[env(safe-area-inset-bottom)] pt-2 bg-white/95 backdrop-blur border-t shadow-lg">
+      <div className="sticky-action-bar md:hidden">
         <div className="flex items-center justify-between gap-3">
           <div>
             <div className="text-xs text-muted-foreground">Total</div>
