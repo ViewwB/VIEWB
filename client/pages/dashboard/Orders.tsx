@@ -214,131 +214,106 @@ export default function Orders() {
         </Card>
       </div>
 
-      {/* Orders Table */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-lg">Orders</CardTitle>
-          <CardDescription>Manage all customer orders</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="flex flex-col sm:flex-row gap-4 mb-6">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-              <Input
-                placeholder="Search orders by number, customer name or email..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10"
-              />
-            </div>
-            
-            <div className="flex gap-2">
-              <select
-                value={selectedStatus}
-                onChange={(e) => setSelectedStatus(e.target.value)}
-                className="px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-              >
-                {statuses.map(status => (
-                  <option key={status} value={status}>
-                    {status === 'all' ? 'All Status' : status.charAt(0).toUpperCase() + status.slice(1)}
-                  </option>
-                ))}
-              </select>
-              
-              <Button variant="outline" size="sm">
-                <Filter className="w-4 h-4 mr-2" />
-                More Filters
-              </Button>
-            </div>
-          </div>
+      {/* Search and Filter Bar */}
+      <div className="flex flex-col sm:flex-row gap-3 mb-6">
+        <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+          <Input
+            placeholder="Search orders..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="pl-10 h-10 rounded-lg"
+          />
+        </div>
 
-          <div className="overflow-x-auto scrollbar-thin">
-            <table className="w-full">
-              <thead>
-                <tr className="border-b border-gray-200">
-                  <th className="text-left py-3 px-4 font-medium text-gray-900">Order</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-900">Customer</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-900">Items</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-900">Total</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-900">Status</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-900">Payment</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-900">Date</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-900">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredOrders.map((order) => (
-                  <tr key={order.id} className="border-b border-gray-100 hover:bg-gray-50">
-                    <td className="py-4 px-4">
-                      <div>
-                        <div className="font-medium text-gray-900">{order.orderNumber}</div>
-                        <div className="text-sm text-gray-500">
-                          Updated {formatDate(order.updatedAt)}
-                        </div>
-                      </div>
-                    </td>
-                    <td className="py-4 px-4">
-                      <div>
-                        <div className="font-medium text-gray-900">{order.customerName}</div>
-                        <div className="text-sm text-gray-500">{order.customerEmail}</div>
-                      </div>
-                    </td>
-                    <td className="py-4 px-4 text-sm text-gray-900">
-                      {order.items} item{order.items !== 1 ? 's' : ''}
-                    </td>
-                    <td className="py-4 px-4 text-sm text-gray-900 font-medium">
+        <select
+          value={selectedStatus}
+          onChange={(e) => setSelectedStatus(e.target.value)}
+          className="px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+        >
+          {statuses.map(status => (
+            <option key={status} value={status}>
+              {status === 'all' ? 'All Status' : status.charAt(0).toUpperCase() + status.slice(1)}
+            </option>
+          ))}
+        </select>
+
+        <Button variant="outline" size="sm" className="h-10 rounded-lg">
+          <Filter className="w-4 h-4 mr-2" />
+          <span className="hidden sm:inline">More Filters</span>
+        </Button>
+      </div>
+
+      {/* Orders List */}
+      {filteredOrders.length > 0 ? (
+        <div className="space-y-3 mb-6">
+          {filteredOrders.map((order) => (
+            <Card key={order.id} className="rounded-lg shadow-sm border-gray-200 hover:shadow-md transition-shadow">
+              <CardContent className="p-4">
+                <div className="grid grid-cols-12 gap-4 items-center">
+                  {/* Order Info - Left */}
+                  <div className="col-span-12 sm:col-span-6">
+                    <h4 className="font-semibold text-gray-900 text-sm sm:text-base truncate">
+                      {order.orderNumber}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-gray-600 truncate">
+                      {order.customerName}
+                    </p>
+                    <div className="flex items-center gap-2 mt-1 text-xs text-gray-500">
+                      <Calendar className="w-3 h-3" />
+                      {formatDate(order.createdAt)}
+                    </div>
+                  </div>
+
+                  {/* Amount & Status - Middle */}
+                  <div className="col-span-6 sm:col-span-3 flex flex-col items-end sm:items-center">
+                    <div className="text-sm sm:text-base font-bold text-gray-900">
                       ₹{order.total.toLocaleString()}
-                    </td>
-                    <td className="py-4 px-4">
+                    </div>
+                    <div className="flex gap-1.5 mt-1.5 flex-wrap justify-end sm:justify-center">
                       {getStatusBadge(order.status)}
-                    </td>
-                    <td className="py-4 px-4">
-                      {getPaymentStatusBadge(order.paymentStatus)}
-                    </td>
-                    <td className="py-4 px-4 text-sm text-gray-900">
-                      <div className="flex items-center gap-1">
-                        <Calendar className="w-4 h-4 text-gray-400" />
-                        {formatDate(order.createdAt)}
-                      </div>
-                    </td>
-                    <td className="py-4 px-4">
-                      <div className="flex items-center space-x-2">
-                        <Button variant="ghost" size="sm">
-                          <Eye className="w-4 h-4" />
-                        </Button>
-                        {canEdit && (
-                          <Button variant="ghost" size="sm">
-                            <Edit className="w-4 h-4" />
-                          </Button>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                    </div>
+                  </div>
 
-          {filteredOrders.length === 0 && (
-            <div className="text-center py-12">
-              <ShoppingCart className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-              <h3 className="text-lg font-medium text-gray-900 mb-2">No orders found</h3>
-              <p className="text-gray-500 mb-4">
-                {searchTerm || selectedStatus !== 'all' 
-                  ? 'Try adjusting your search or filter criteria.' 
-                  : 'Orders will appear here once customers start placing them.'
-                }
-              </p>
-              {canEdit && (
-                <Button>
-                  <Plus className="w-4 h-4 mr-2" />
-                  Create Order
-                </Button>
-              )}
-            </div>
-          )}
-        </CardContent>
-      </Card>
+                  {/* Actions - Right */}
+                  <div className="col-span-6 sm:col-span-3 flex justify-end gap-1">
+                    <Button variant="ghost" size="sm" className="h-8 px-2">
+                      <Eye className="w-4 h-4" />
+                    </Button>
+                    {canEdit && (
+                      <Button variant="ghost" size="sm" className="h-8 px-2">
+                        <Edit className="w-4 h-4" />
+                      </Button>
+                    )}
+                    <Button variant="ghost" size="sm" className="h-8 px-2">
+                      <ArrowRight className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      ) : (
+        <Card className="rounded-lg shadow-sm border-gray-200">
+          <CardContent className="p-12 text-center">
+            <ShoppingCart className="w-12 h-12 text-gray-300 mx-auto mb-4" />
+            <h3 className="text-lg font-semibold text-gray-900 mb-1">No orders found</h3>
+            <p className="text-sm text-gray-600 mb-6">
+              {searchTerm || selectedStatus !== 'all'
+                ? 'Try adjusting your search or filter criteria.'
+                : 'Orders will appear here once customers start placing them.'
+              }
+            </p>
+            {canEdit && (
+              <Button className="bg-blue-600 hover:bg-blue-700">
+                <Plus className="w-4 h-4 mr-2" />
+                Create Order
+              </Button>
+            )}
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 }
