@@ -720,17 +720,17 @@ export default function Dashboard() {
 
             {/* Recent Activity */}
             <Card className="shadow-md border-0">
-              <CardHeader className="p-3 sm:p-4">
-                <CardTitle className="flex items-center gap-2 line-clamp-1">
+              <CardHeader className="p-3">
+                <CardTitle className="flex items-center gap-2 line-clamp-1 text-sm sm:text-base">
                   <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse flex-shrink-0"></div>
                   Recent Activity
                 </CardTitle>
-                <CardDescription className="text-xs sm:text-sm line-clamp-1">
+                <CardDescription className="text-xs line-clamp-1 mt-0.5">
                   Latest updates and activities in your business
                 </CardDescription>
               </CardHeader>
-              <CardContent className="p-3 sm:p-4 pt-0">
-                <div className="space-y-2 sm:space-y-3">
+              <CardContent className="p-3 pt-1">
+                <div className="space-y-2">
                   <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-[12px] bg-blue-50 border border-blue-100">
                     <div className="w-9 h-9 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
                       <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
