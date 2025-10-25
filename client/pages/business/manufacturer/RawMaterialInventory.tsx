@@ -34,7 +34,7 @@ export default function RawMaterialInventory() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl p-4 sm:p-6 space-y-6">
+    <div className="mx-auto max-w-7xl p-4 sm:p-6 space-y-6 pb-24 sm:pb-0">
       <BackButton />
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <h1 className="text-2xl font-bold">Raw Material Inventory</h1>

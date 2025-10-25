@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogBody, DialogFooter, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -44,28 +44,30 @@ const QuickAddProductModal: React.FC<QuickAddProductModalProps> = ({ open, onClo
           <DialogTitle>Create Product</DialogTitle>
           <DialogDescription>Barcode will be saved as SKU for quick scanning.</DialogDescription>
         </DialogHeader>
-        <div className="space-y-3">
-          <div className="space-y-1">
-            <Label>Barcode/SKU</Label>
-            <Input value={barcode || ""} readOnly />
+        <DialogBody>
+          <div className="space-y-6">
+            <div className="space-y-1.5">
+              <Label>Barcode/SKU</Label>
+              <Input value={barcode || ""} readOnly />
+            </div>
+            <div className="space-y-1.5">
+              <Label>Product Name</Label>
+              <Input value={name} onChange={(e)=>setName(e.target.value)} placeholder="e.g., Chocolate Bar" />
+            </div>
+            <div className="space-y-1.5">
+              <Label>Category</Label>
+              <Input value={category} onChange={(e)=>setCategory(e.target.value)} placeholder="e.g., Snacks" />
+            </div>
+            <div className="space-y-1.5">
+              <Label>Unit Price (₹)</Label>
+              <Input type="number" inputMode="decimal" min={0} step={0.01} value={price} onChange={(e)=>setPrice(Number(e.target.value))} />
+            </div>
           </div>
-          <div className="space-y-1">
-            <Label>Product Name</Label>
-            <Input value={name} onChange={(e)=>setName(e.target.value)} placeholder="e.g., Chocolate Bar" />
-          </div>
-          <div className="space-y-1">
-            <Label>Category</Label>
-            <Input value={category} onChange={(e)=>setCategory(e.target.value)} placeholder="e.g., Snacks" />
-          </div>
-          <div className="space-y-1">
-            <Label>Unit Price (₹)</Label>
-            <Input type="number" inputMode="decimal" min={0} step={0.01} value={price} onChange={(e)=>setPrice(Number(e.target.value))} />
-          </div>
-          <div className="pt-2 flex justify-end gap-2">
-            <Button variant="outline" onClick={onClose}>Cancel</Button>
-            <Button onClick={handleCreate} disabled={!canSave}>Create</Button>
-          </div>
-        </div>
+        </DialogBody>
+        <DialogFooter>
+          <Button variant="outline" onClick={onClose} className="flex-1 sm:flex-none">Cancel</Button>
+          <Button onClick={handleCreate} disabled={!canSave} className="flex-1 sm:flex-none">Create</Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogBody, DialogFooter, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -139,11 +139,12 @@ export const SmartImportModal: React.FC<Props> = ({ open, onClose, module }) => 
 
   return (
     <Dialog open={open} onOpenChange={(o) => !o ? onClose() : null}>
-      <DialogContent className="max-w-4xl">
+      <DialogContent className="max-w-4xl max-h-[80vh] overflow-hidden flex flex-col">
         <DialogHeader>
           <DialogTitle>Smart Import</DialogTitle>
         </DialogHeader>
 
+        <DialogBody>
         {step === 'upload' && (
           <div className="space-y-4">
             <div className="flex gap-2">
@@ -289,6 +290,7 @@ export const SmartImportModal: React.FC<Props> = ({ open, onClose, module }) => 
             </div>
           </div>
         )}
+        </DialogBody>
       </DialogContent>
     </Dialog>
   );

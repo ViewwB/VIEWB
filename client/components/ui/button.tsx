@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 overflow-hidden text-ellipsis whitespace-nowrap max-w-full rounded-lg text-[15px] sm:text-sm md:text-base font-medium ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 active:scale-[.99] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center row gap-2 max-w-full rounded-lg text-[15px] sm:text-sm md:text-base font-medium ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 active:scale-[.99] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:w-4 [&_svg]:h-4 [&_svg]:shrink-0 overflow-hidden text-ellipsis whitespace-nowrap",
   {
     variants: {
       variant: {
@@ -24,7 +24,7 @@ const buttonVariants = cva(
         sm: "h-10 px-3",
         lg: "h-12 px-6",
         xs: "h-10 px-3",
-        icon: "h-11 w-11",
+        icon: "h-11 w-11 p-0",
       },
     },
     defaultVariants: {
@@ -41,14 +41,22 @@ export interface ButtonProps
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
+  ({ className, variant, size, asChild = false, title, children, ...props }, ref) => {
     const Comp = asChild ? Slot : "button";
+
+    // Add title attribute for long text if not provided
+    const shouldAddTitle = !title && typeof children === 'string' && children.length > 25;
+    const titleAttr = shouldAddTitle ? children : title;
+
     return (
       <Comp
         className={cn(buttonVariants({ variant, size, className }))}
         ref={ref}
+        title={titleAttr}
         {...props}
-      />
+      >
+        {children}
+      </Comp>
     );
   },
 );

@@ -53,14 +53,14 @@ export default function AddBillOfMaterialsForm({ onSuccess }: { onSuccess?: () =
   }, [components, materials, watch]);
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-      <div>
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+      <div className="space-y-1.5">
         <Label>BOM name</Label>
         <Input {...register('name')} placeholder="e.g., Chocolate Bar Recipe" />
-        {errors.name && <p className="text-red-500 text-sm">{errors.name.message}</p>}
+        {errors.name && <p className="form-field-error">{errors.name.message}</p>}
       </div>
 
-      <div>
+      <div className="space-y-1.5">
         <Label>Select raw materials</Label>
         <Input placeholder="Search materials..." value={search} onChange={e => setSearch(e.target.value)} className="mb-2" />
         <div className="max-h-40 overflow-y-auto border rounded p-2 space-y-1">
@@ -70,12 +70,12 @@ export default function AddBillOfMaterialsForm({ onSuccess }: { onSuccess?: () =
               <Button type="button" size="sm" variant="outline" onClick={() => addComponent(m.id)}>Add</Button>
             </div>
           ))}
-          {filteredMaterials && filteredMaterials.length === 0 && <div className="text-xs text-gray-500">No materials found</div>}
+          {filteredMaterials && filteredMaterials.length === 0 && <div className="text-xs text-muted-foreground">No materials found</div>}
         </div>
       </div>
 
       {components.length > 0 && (
-        <div className="space-y-2">
+        <div className="space-y-3">
           <Label>Selected materials</Label>
           {components.map(c => {
             const mat = (materials || []).find(m => m.id === c.materialId);
@@ -86,7 +86,7 @@ export default function AddBillOfMaterialsForm({ onSuccess }: { onSuccess?: () =
                   <Input type="number" step="0.0001" value={c.quantity} onChange={e => updateQuantity(c.materialId, parseFloat(e.target.value))} />
                 </div>
                 <div>
-                  <Button type="button" variant="outline" onClick={() => removeComponent(c.materialId)}>Remove</Button>
+                  <Button type="button" size="sm" variant="outline" onClick={() => removeComponent(c.materialId)}>Remove</Button>
                 </div>
               </div>
             );
@@ -94,23 +94,23 @@ export default function AddBillOfMaterialsForm({ onSuccess }: { onSuccess?: () =
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-3 items-end">
-        <div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-end">
+        <div className="space-y-1.5">
           <Label>Output units</Label>
           <Input type="number" step="1" {...register('outputUnits', { valueAsNumber: true })} />
-          {errors.outputUnits && <p className="text-red-500 text-sm">{errors.outputUnits.message}</p>}
+          {errors.outputUnits && <p className="form-field-error">{errors.outputUnits.message}</p>}
         </div>
-        <div>
+        <div className="space-y-1.5">
           <Label>Cost per unit (auto)</Label>
           <Input value={previewCost.perUnit.toFixed(4)} disabled />
         </div>
       </div>
 
-      <div className="bg-gray-50 rounded p-3 text-sm">
-        <div className="flex justify-between mb-1"><span>Total raw material cost</span><span>{previewCost.total.toFixed(2)}</span></div>
+      <div className="bg-muted/50 rounded-lg p-4 text-sm">
+        <div className="flex justify-between"><span className="text-muted-foreground">Total raw material cost</span><span className="font-medium">{previewCost.total.toFixed(2)}</span></div>
       </div>
 
-      <div className="pt-2">
+      <div className="pt-4">
         <Button type="submit" className="w-full" disabled={addMutation.isPending}>
           {addMutation.isPending ? 'Saving...' : 'Create BOM'}
         </Button>
