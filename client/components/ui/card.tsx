@@ -36,9 +36,16 @@ const CardTitle = React.forwardRef<
   <h3
     ref={ref}
     className={cn(
-      "text-base sm:text-lg md:text-xl font-semibold leading-tight tracking-tight min-w-0 overflow-hidden text-ellipsis display-webkit-box -webkit-line-clamp-2 -webkit-box-orient-vertical",
+      "text-base sm:text-lg md:text-xl font-semibold leading-tight tracking-tight min-w-0",
       className,
     )}
+    style={{
+      overflow: 'hidden',
+      textOverflow: 'ellipsis',
+      display: '-webkit-box',
+      WebkitLineClamp: 2,
+      WebkitBoxOrient: 'vertical',
+    }}
     {...props}
   />
 ));
