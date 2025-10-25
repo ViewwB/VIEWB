@@ -212,49 +212,64 @@ export default function Inventory() {
         </div>
       )}
 
-      {/* KPI cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600">Total Products</p>
-                <p className="text-2xl font-bold mt-2">{products.length}</p>
+      {/* Inventory Summary - 2x2 on mobile, 4x1 on tablet/desktop */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 sm:mb-8">
+        <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+          <CardContent className="p-4 flex flex-col">
+            <div className="flex items-start justify-between">
+              <div className="flex-1">
+                <p className="text-xs sm:text-sm font-medium text-blue-700 mb-1">Total Items</p>
+                <div className="text-lg sm:text-2xl font-bold text-blue-900 mb-1">{products.length}</div>
+                <p className="text-xs text-blue-600">In inventory</p>
               </div>
-              <Package className="w-8 h-8 text-blue-600" />
+              <div className="w-10 h-10 rounded-lg bg-blue-200 flex items-center justify-center flex-shrink-0">
+                <Package className="h-5 w-5 text-blue-600" />
+              </div>
             </div>
           </CardContent>
         </Card>
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600">Low Stock</p>
-                <p className="text-2xl font-bold mt-2 text-orange-600">{lowStockCount}</p>
+
+        <Card className="bg-gradient-to-br from-green-50 to-green-100 border border-green-200 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+          <CardContent className="p-4 flex flex-col">
+            <div className="flex items-start justify-between">
+              <div className="flex-1">
+                <p className="text-xs sm:text-sm font-medium text-green-700 mb-1">In Stock</p>
+                <div className="text-lg sm:text-2xl font-bold text-green-900 mb-1">{products.filter(p => p.stock > p.minStock).length}</div>
+                <p className="text-xs text-green-600">Adequate stock</p>
               </div>
-              <TrendingDown className="w-8 h-8 text-orange-600" />
+              <div className="w-10 h-10 rounded-lg bg-green-200 flex items-center justify-center flex-shrink-0">
+                <CheckCircle className="h-5 w-5 text-green-600" />
+              </div>
             </div>
           </CardContent>
         </Card>
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600">Out of Stock</p>
-                <p className="text-2xl font-bold mt-2 text-red-600">{outOfStockCount}</p>
+
+        <Card className="bg-gradient-to-br from-orange-50 to-orange-100 border border-orange-200 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+          <CardContent className="p-4 flex flex-col">
+            <div className="flex items-start justify-between">
+              <div className="flex-1">
+                <p className="text-xs sm:text-sm font-medium text-orange-700 mb-1">Low Stock</p>
+                <div className="text-lg sm:text-2xl font-bold text-orange-900 mb-1">{lowStockCount}</div>
+                <p className="text-xs text-orange-600">Need restock</p>
               </div>
-              <AlertTriangle className="w-8 h-8 text-red-600" />
+              <div className="w-10 h-10 rounded-lg bg-orange-200 flex items-center justify-center flex-shrink-0">
+                <TrendingDown className="h-5 w-5 text-orange-600" />
+              </div>
             </div>
           </CardContent>
         </Card>
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600">Total Value</p>
-                <p className="text-2xl font-bold mt-2">{formatCurrency(totalValue)}</p>
+
+        <Card className="bg-gradient-to-br from-red-50 to-red-100 border border-red-200 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+          <CardContent className="p-4 flex flex-col">
+            <div className="flex items-start justify-between">
+              <div className="flex-1">
+                <p className="text-xs sm:text-sm font-medium text-red-700 mb-1">Out of Stock</p>
+                <div className="text-lg sm:text-2xl font-bold text-red-900 mb-1">{outOfStockCount}</div>
+                <p className="text-xs text-red-600">Urgent action</p>
               </div>
-              <Warehouse className="w-8 h-8 text-green-600" />
+              <div className="w-10 h-10 rounded-lg bg-red-200 flex items-center justify-center flex-shrink-0">
+                <AlertTriangle className="h-5 w-5 text-red-600" />
+              </div>
             </div>
           </CardContent>
         </Card>
