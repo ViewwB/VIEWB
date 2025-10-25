@@ -112,32 +112,20 @@ export default function Inventory() {
 
   return (
     <div className="container-responsive pb-sticky">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
-        <div className="flex-col-safe">
-          <BackButton className="mb-4" />
-          <h2 className="text-2xl font-semibold text-gray-900 flex items-center gap-3 leading-[1.3]">
-            <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-lg flex items-center justify-center">
-              <Package className="w-6 h-6 text-white" />
-            </div>
-            Inventory Management
-          </h2>
-          <p className="text-sm md:text-base text-gray-600 mt-2 leading-[1.3]">Manage products, stock levels, and inventory alerts</p>
-        </div>
-        {/* Grouped quick actions */}
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          <Button variant="outline" className="h-8 px-2.5 rounded-full whitespace-nowrap" onClick={() => window.location.href = '/dashboard/inventory-batches'}>
-            <Calendar className="w-4 h-4 mr-2" />
-            Batch Tracking
-          </Button>
-          <SmartImportButton onImport={() => { /* no-op UI grouping */ }} />
-          <Button variant="outline" className="h-8 px-2.5 rounded-full whitespace-nowrap">
-            <Filter className="w-4 h-4 mr-2" />
-            Filters
-          </Button>
-          <Button className="h-11 w-full sm:w-auto">
-            <Plus className="w-4 h-4 mr-2" />
-            Add Product
+      {/* Header Section */}
+      <div className="mb-6 sm:mb-8">
+        <BackButton className="mb-4" />
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-1">Inventory Management</h1>
+            <p className="text-sm sm:text-base text-gray-600">
+              Manage products, stock levels, and inventory alerts
+            </p>
+          </div>
+
+          <Button className="h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-6 flex items-center gap-2">
+            <Plus className="w-4 h-4" />
+            <span>Add Item</span>
           </Button>
         </div>
       </div>
