@@ -117,7 +117,7 @@ export default function Products() {
 
       {/* Product Summary Cards - 2x2 on mobile, 4x1 on tablet/desktop */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 sm:mb-8">
-        <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+        <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
           <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2 pt-4 px-4">
             <div className="flex-1">
               <CardTitle className="text-xs sm:text-sm font-medium text-blue-700 mb-1">Total Products</CardTitle>
@@ -132,7 +132,7 @@ export default function Products() {
           </CardHeader>
         </Card>
 
-        <Card className="bg-gradient-to-br from-yellow-50 to-yellow-100 border border-yellow-200 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+        <Card className="bg-gradient-to-br from-yellow-50 to-yellow-100 border border-yellow-200 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
           <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2 pt-4 px-4">
             <div className="flex-1">
               <CardTitle className="text-xs sm:text-sm font-medium text-yellow-700 mb-1">Low Stock</CardTitle>
@@ -147,7 +147,7 @@ export default function Products() {
           </CardHeader>
         </Card>
 
-        <Card className="bg-gradient-to-br from-red-50 to-red-100 border border-red-200 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+        <Card className="bg-gradient-to-br from-red-50 to-red-100 border border-red-200 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
           <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2 pt-4 px-4">
             <div className="flex-1">
               <CardTitle className="text-xs sm:text-sm font-medium text-red-700 mb-1">Out of Stock</CardTitle>
@@ -162,7 +162,7 @@ export default function Products() {
           </CardHeader>
         </Card>
 
-        <Card className="bg-gradient-to-br from-green-50 to-green-100 border border-green-200 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+        <Card className="bg-gradient-to-br from-green-50 to-green-100 border border-green-200 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
           <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2 pt-4 px-4">
             <div className="flex-1">
               <CardTitle className="text-xs sm:text-sm font-medium text-green-700 mb-1">Total Value</CardTitle>
