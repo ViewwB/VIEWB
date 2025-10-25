@@ -383,43 +383,45 @@ export default function Dashboard() {
           <div className="max-w-7xl mx-auto p-6">
             {/* Welcome Section */}
             <div className="mb-8">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <h1 className="text-3xl font-bold text-gray-900">
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                <div className="flex-1 min-w-0">
+                  <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 truncate">
                     Welcome back, {user.name}
                   </h1>
-                  <p className="text-gray-600 mt-1 flex items-center gap-2">
-                    <Calendar className="w-4 h-4" />
-                    {new Date().toLocaleDateString('en-US', { 
-                      weekday: 'long', 
-                      year: 'numeric', 
-                      month: 'long', 
-                      day: 'numeric' 
-                    })}
+                  <p className="text-sm sm:text-base text-gray-600 mt-2 sm:mt-1 flex items-center gap-2 flex-wrap">
+                    <Calendar className="w-4 h-4 flex-shrink-0" />
+                    <span className="truncate">
+                      {new Date().toLocaleDateString('en-US', {
+                        weekday: 'long',
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                      })}
+                    </span>
                   </p>
-                  <p className="text-sm text-gray-500 mt-1">
+                  <p className="text-xs sm:text-sm text-gray-500 mt-2 sm:mt-1 truncate">
                     Managing your {permissions.businessType.toLowerCase()} business
                   </p>
                 </div>
-                
-                <div className="mt-4 sm:mt-0 flex items-center space-x-2">
+
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-shrink-0 w-full sm:w-auto">
                   {/* Owner Analytics Button */}
                   {permissions.isOwner && (
-                    <Link to={ROUTES.ownerAnalytics}>
+                    <Link to={ROUTES.ownerAnalytics} className="flex-1 sm:flex-none">
                       <Button
                         variant="default"
-                        size="sm"
-                        className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700"
+                        size="default"
+                        className="w-full sm:w-auto bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700"
                       >
-                        <TrendingUp className="w-4 h-4 mr-2" />
+                        <TrendingUp className="w-5 h-5" />
                         Analytics
                       </Button>
                     </Link>
                   )}
 
-                  <div className="flex items-center gap-2 text-sm text-gray-500">
-                    <Clock className="w-4 h-4" />
-                    Online now
+                  <div className="flex items-center gap-2 text-xs sm:text-sm text-gray-500 justify-center sm:justify-start px-3 py-2 sm:py-0">
+                    <Clock className="w-4 h-4 flex-shrink-0" />
+                    <span className="truncate">Online now</span>
                   </div>
                 </div>
               </div>
