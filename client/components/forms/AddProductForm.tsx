@@ -39,56 +39,56 @@ export default function AddProductForm({ onSuccess }: { onSuccess?: () => void }
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-      <div>
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+      <div className="space-y-1.5">
         <Label>Product name</Label>
         <Input {...register('name')} placeholder="e.g., Chocolate Bar" />
-        {errors.name && <p className="text-red-500 text-sm">{errors.name.message}</p>}
+        {errors.name && <p className="form-field-error">{errors.name.message}</p>}
       </div>
-      <div className="grid grid-cols-2 gap-3">
-        <div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div className="space-y-1.5">
           <Label>SKU (optional)</Label>
           <Input {...register('sku')} placeholder="e.g., CB-001" />
         </div>
-        <div>
+        <div className="space-y-1.5">
           <Label>Variant (optional)</Label>
           <Input {...register('variant')} placeholder="e.g., Dark" />
         </div>
       </div>
-      <div>
+      <div className="space-y-1.5">
         <Label>Category</Label>
         <Input {...register('category')} placeholder="e.g., Confectionery" />
-        {errors.category && <p className="text-red-500 text-sm">{errors.category.message}</p>}
+        {errors.category && <p className="form-field-error">{errors.category.message}</p>}
       </div>
-      <div className="grid grid-cols-3 gap-3">
-        <div>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div className="space-y-1.5">
           <Label>Order quantity</Label>
           <Input type="number" step="0.0001" {...register('orderQuantity', { valueAsNumber: true })} />
-          {errors.orderQuantity && <p className="text-red-500 text-sm">{errors.orderQuantity.message}</p>}
+          {errors.orderQuantity && <p className="form-field-error">{errors.orderQuantity.message}</p>}
         </div>
-        <div>
+        <div className="space-y-1.5">
           <Label>Total cost</Label>
           <Input type="number" step="0.01" {...register('totalCost', { valueAsNumber: true })} />
-          {errors.totalCost && <p className="text-red-500 text-sm">{errors.totalCost.message}</p>}
+          {errors.totalCost && <p className="form-field-error">{errors.totalCost.message}</p>}
         </div>
-        <div>
+        <div className="space-y-1.5">
           <Label>Cost per unit (auto)</Label>
           <Input value={costPerUnit} disabled />
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-3">
-        <div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div className="space-y-1.5">
           <Label>Unit</Label>
-          <select {...register('unit')} className="w-full border rounded px-3 py-2">
+          <select {...register('unit')} className="h-11 px-3 rounded-lg border border-input bg-background w-full focus:outline-none focus:ring-2 focus:ring-primary/30">
             {unitOptions.map(u => <option key={u.value} value={u.value}>{u.label}</option>)}
           </select>
         </div>
-        <div>
+        <div className="space-y-1.5">
           <Label>Expiry (optional)</Label>
           <Input type="date" {...register('expiry')} />
         </div>
       </div>
-      <div className="pt-2">
+      <div className="pt-4">
         <Button type="submit" className="w-full" disabled={addMutation.isPending}>
           {addMutation.isPending ? 'Saving...' : 'Add Product'}
         </Button>
