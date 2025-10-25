@@ -284,6 +284,31 @@
     }
   }
 
+  /* Responsive padding utilities */
+  .p-mobile { @apply p-4; }
+  @media (min-width: 640px) {
+    .p-mobile { @apply p-6; }
+  }
+
+  .px-mobile { @apply px-4; }
+  @media (min-width: 640px) {
+    .px-mobile { @apply px-6; }
+  }
+
+  .py-mobile { @apply py-4; }
+  @media (min-width: 640px) {
+    .py-mobile { @apply py-6; }
+  }
+
+  /* Flex containers with proper text wrapping */
+  .flex-wrap-safe {
+    @apply flex min-w-0;
+  }
+
+  .flex-col-safe {
+    @apply flex flex-col min-w-0;
+  }
+
   /* Sticky action bar for primary CTAs on mobile */
   .sticky-action-bar {
     position: sticky;
