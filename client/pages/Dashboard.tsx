@@ -430,7 +430,7 @@ export default function Dashboard() {
 
             {/* Quick Stats Dashboard */}
             {permissions.hasPermission('view_basic_analytics') && (
-              <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
+              <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mb-3 sm:mb-4">
                 <Card className="bg-gradient-to-r from-blue-500 to-blue-600 text-white border-0">
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 p-3 sm:p-4">
                     <CardTitle className="text-xs sm:text-sm font-medium text-blue-100 line-clamp-1">Total Revenue</CardTitle>
