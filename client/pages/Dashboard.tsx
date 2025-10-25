@@ -592,24 +592,22 @@ export default function Dashboard() {
             {/* Staff Management Quick Actions */}
             {(permissions.hasPermission('manage_team') || permissions.hasPermission('hrAndStaffAttendance')) && (
               <div className="mb-8">
-                <h2 className="text-xl font-semibold text-gray-900 mb-4">Staff Management</h2>
-                <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-4">Staff Management</h2>
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
                   {permissions.hasPermission('manage_team') && (
                     <Link to={ROUTES.staff}>
-                      <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md aspect-square flex">
-                        <CardHeader>
-                          <div className="flex items-center space-x-3">
-                            <div className="w-12 h-12 bg-gradient-to-br from-green-100 to-green-200 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
-                              <Users className="w-6 h-6 text-green-600" />
-                            </div>
-                            <div>
-                              <CardTitle className="text-lg group-hover:text-green-600 transition-colors">
-                                Staff Directory
-                              </CardTitle>
-                              <CardDescription className="text-sm">
-                                Manage team members and roles
-                              </CardDescription>
-                            </div>
+                      <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md h-full flex flex-col">
+                        <CardHeader className="flex flex-row items-start sm:items-center gap-3 pb-2 sm:pb-3">
+                          <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-green-100 to-green-200 rounded-[12px] flex items-center justify-center group-hover:scale-110 transition-transform flex-shrink-0">
+                            <Users className="w-5 h-5 sm:w-6 sm:h-6 text-green-600" />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <CardTitle className="text-sm sm:text-base group-hover:text-green-600 transition-colors">
+                              Staff Directory
+                            </CardTitle>
+                            <CardDescription className="text-xs sm:text-sm">
+                              Manage team members and roles
+                            </CardDescription>
                           </div>
                         </CardHeader>
                       </Card>
@@ -617,20 +615,18 @@ export default function Dashboard() {
                   )}
 
                   <Link to={ROUTES.staffAttendance}>
-                    <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md aspect-square flex">
-                      <CardHeader>
-                        <div className="flex items-center space-x-3">
-                          <div className="w-12 h-12 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
-                            <Clock className="w-6 h-6 text-blue-600" />
-                          </div>
-                          <div>
-                            <CardTitle className="text-lg group-hover:text-blue-600 transition-colors">
-                              Attendance
-                            </CardTitle>
-                            <CardDescription className="text-sm">
-                              Track check-ins and leave
-                            </CardDescription>
-                          </div>
+                    <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md h-full flex flex-col">
+                      <CardHeader className="flex flex-row items-start sm:items-center gap-3 pb-2 sm:pb-3">
+                        <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-blue-100 to-blue-200 rounded-[12px] flex items-center justify-center group-hover:scale-110 transition-transform flex-shrink-0">
+                          <Clock className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <CardTitle className="text-sm sm:text-base group-hover:text-blue-600 transition-colors">
+                            Attendance
+                          </CardTitle>
+                          <CardDescription className="text-xs sm:text-sm">
+                            Track check-ins and leave
+                          </CardDescription>
                         </div>
                       </CardHeader>
                     </Card>
@@ -638,20 +634,18 @@ export default function Dashboard() {
 
                   {permissions.hasPermission('performanceDashboard') && (
                     <Link to={ROUTES.staffLeaderboard}>
-                      <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md aspect-square flex">
-                        <CardHeader>
-                          <div className="flex items-center space-x-3">
-                            <div className="w-12 h-12 bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
-                              <Trophy className="w-6 h-6 text-yellow-600" />
-                            </div>
-                            <div>
-                              <CardTitle className="text-lg group-hover:text-yellow-600 transition-colors">
-                                Leaderboard
-                              </CardTitle>
-                              <CardDescription className="text-sm">
-                                Performance rankings
-                              </CardDescription>
-                            </div>
+                      <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md h-full flex flex-col">
+                        <CardHeader className="flex flex-row items-start sm:items-center gap-3 pb-2 sm:pb-3">
+                          <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-[12px] flex items-center justify-center group-hover:scale-110 transition-transform flex-shrink-0">
+                            <Trophy className="w-5 h-5 sm:w-6 sm:h-6 text-yellow-600" />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <CardTitle className="text-sm sm:text-base group-hover:text-yellow-600 transition-colors">
+                              Leaderboard
+                            </CardTitle>
+                            <CardDescription className="text-xs sm:text-sm">
+                              Performance rankings
+                            </CardDescription>
                           </div>
                         </CardHeader>
                       </Card>
@@ -659,20 +653,18 @@ export default function Dashboard() {
                   )}
 
                   <Link to={ROUTES.chat}>
-                    <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md aspect-square flex">
-                      <CardHeader>
-                        <div className="flex items-center space-x-3">
-                          <div className="w-12 h-12 bg-gradient-to-br from-purple-100 to-purple-200 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
-                            <MessageCircle className="w-6 h-6 text-purple-600" />
-                          </div>
-                          <div>
-                            <CardTitle className="text-lg group-hover:text-purple-600 transition-colors">
-                              Team Chat
-                            </CardTitle>
-                            <CardDescription className="text-sm">
-                              Internal communication
-                            </CardDescription>
-                          </div>
+                    <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md h-full flex flex-col">
+                      <CardHeader className="flex flex-row items-start sm:items-center gap-3 pb-2 sm:pb-3">
+                        <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-purple-100 to-purple-200 rounded-[12px] flex items-center justify-center group-hover:scale-110 transition-transform flex-shrink-0">
+                          <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6 text-purple-600" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <CardTitle className="text-sm sm:text-base group-hover:text-purple-600 transition-colors">
+                            Team Chat
+                          </CardTitle>
+                          <CardDescription className="text-xs sm:text-sm">
+                            Internal communication
+                          </CardDescription>
                         </div>
                       </CardHeader>
                     </Card>
