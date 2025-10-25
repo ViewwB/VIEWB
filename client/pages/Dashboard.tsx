@@ -553,39 +553,35 @@ export default function Dashboard() {
             {/* Manufacturer Production/Recipe Tabs (manufacturer only) */}
             {permissions.businessType === 'manufacturer' && (
               <div className="mb-8">
-                <h2 className="text-xl font-semibold text-gray-900 mb-4">Manufacturing</h2>
+                <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-4">Manufacturing</h2>
                 <Tabs defaultValue="production" className="w-full">
                   <TabsList className="grid grid-cols-2 w-full gap-2">
-                    <TabsTrigger value="production">Production</TabsTrigger>
-                    <TabsTrigger value="recipe">Recipe</TabsTrigger>
+                    <TabsTrigger value="production" className="h-10 text-sm">Production</TabsTrigger>
+                    <TabsTrigger value="recipe" className="h-10 text-sm">Recipe</TabsTrigger>
                   </TabsList>
                   <TabsContent value="production">
                     <Card className="border-0 shadow-md">
-                      <CardHeader>
-                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                          <div>
-                            <CardTitle className="text-lg">Plan Production</CardTitle>
-                            <CardDescription>Create production orders, assign staff, and estimate costs</CardDescription>
-                          </div>
-                          <Link to={ROUTES.manufacturerProduction}>
-                            <Button size="sm" className="w-full sm:w-auto">Open Production</Button>
-                          </Link>
+                      <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div className="flex-1 min-w-0">
+                          <CardTitle className="text-base sm:text-lg">Plan Production</CardTitle>
+                          <CardDescription>Create production orders, assign staff, and estimate costs</CardDescription>
                         </div>
+                        <Link to={ROUTES.manufacturerProduction} className="flex-shrink-0 w-full sm:w-auto">
+                          <Button size="default" className="w-full sm:w-auto">Open Production</Button>
+                        </Link>
                       </CardHeader>
                     </Card>
                   </TabsContent>
                   <TabsContent value="recipe">
                     <Card className="border-0 shadow-md">
-                      <CardHeader>
-                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                          <div>
-                            <CardTitle className="text-lg">Manage Recipes</CardTitle>
-                            <CardDescription>Define material breakdowns and live unit costs</CardDescription>
-                          </div>
-                          <Link to={ROUTES.manufacturerRecipe}>
-                            <Button size="sm" className="w-full sm:w-auto">Open Recipes</Button>
-                          </Link>
+                      <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div className="flex-1 min-w-0">
+                          <CardTitle className="text-base sm:text-lg">Manage Recipes</CardTitle>
+                          <CardDescription>Define material breakdowns and live unit costs</CardDescription>
                         </div>
+                        <Link to={ROUTES.manufacturerRecipe} className="flex-shrink-0 w-full sm:w-auto">
+                          <Button size="default" className="w-full sm:w-auto">Open Recipes</Button>
+                        </Link>
                       </CardHeader>
                     </Card>
                   </TabsContent>
