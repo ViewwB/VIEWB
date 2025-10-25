@@ -430,15 +430,15 @@ export default function Dashboard() {
 
             {/* Quick Stats Dashboard */}
             {permissions.hasPermission('view_basic_analytics') && (
-              <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8">
+              <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
                 <Card className="bg-gradient-to-r from-blue-500 to-blue-600 text-white border-0">
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium text-blue-100">Total Revenue</CardTitle>
-                    <TrendingUp className="h-5 w-5 text-blue-200" />
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 p-3 sm:p-4">
+                    <CardTitle className="text-xs sm:text-sm font-medium text-blue-100 line-clamp-1">Total Revenue</CardTitle>
+                    <TrendingUp className="h-4 w-4 sm:h-5 sm:w-5 text-blue-200 flex-shrink-0" />
                   </CardHeader>
-                  <CardContent>
-                    <div className="text-2xl font-bold truncate">₹{metrics?.totalRevenue.toFixed(2) || '0.00'}</div>
-                    <p className="text-xs text-blue-100 truncate mt-2">
+                  <CardContent className="p-3 sm:p-4 pt-0">
+                    <div className="text-xl sm:text-2xl font-bold truncate overflow-wrap-anywhere">₹{metrics?.totalRevenue.toFixed(2) || '0.00'}</div>
+                    <p className="text-xs text-blue-100 truncate mt-1 sm:mt-2 line-clamp-1">
                       {metrics?.monthlyGrowth ?
                         `${metrics.monthlyGrowth > 0 ? '+' : ''}${metrics.monthlyGrowth.toFixed(1)}% from last month` :
                         'Track your revenue growth'
@@ -448,13 +448,13 @@ export default function Dashboard() {
                 </Card>
 
                 <Card className="bg-gradient-to-r from-green-500 to-green-600 text-white border-0">
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium text-green-100">Active Orders</CardTitle>
-                    <TrendingUp className="h-5 w-5 text-green-200" />
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 p-3 sm:p-4">
+                    <CardTitle className="text-xs sm:text-sm font-medium text-green-100 line-clamp-1">Active Orders</CardTitle>
+                    <TrendingUp className="h-4 w-4 sm:h-5 sm:w-5 text-green-200 flex-shrink-0" />
                   </CardHeader>
-                  <CardContent>
-                    <div className="text-2xl font-bold truncate">0</div>
-                    <p className="text-xs text-green-100 truncate mt-2">
+                  <CardContent className="p-3 sm:p-4 pt-0">
+                    <div className="text-xl sm:text-2xl font-bold truncate">0</div>
+                    <p className="text-xs text-green-100 truncate mt-1 sm:mt-2 line-clamp-1">
                       No orders yet
                     </p>
                   </CardContent>
@@ -462,26 +462,26 @@ export default function Dashboard() {
 
                 {permissions.hasPermission('manage_team') ? (
                   <Card className="bg-gradient-to-r from-purple-500 to-purple-600 text-white border-0">
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                      <CardTitle className="text-sm font-medium text-purple-100">Team Members</CardTitle>
-                      <Users className="h-5 w-5 text-purple-200" />
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 p-3 sm:p-4">
+                      <CardTitle className="text-xs sm:text-sm font-medium text-purple-100 line-clamp-1">Team Members</CardTitle>
+                      <Users className="h-4 w-4 sm:h-5 sm:w-5 text-purple-200 flex-shrink-0" />
                     </CardHeader>
-                    <CardContent>
-                      <div className="text-2xl font-bold truncate">{metrics?.teamMembers || 0}</div>
-                      <p className="text-xs text-purple-100 truncate mt-2">
+                    <CardContent className="p-3 sm:p-4 pt-0">
+                      <div className="text-xl sm:text-2xl font-bold truncate">{metrics?.teamMembers || 0}</div>
+                      <p className="text-xs text-purple-100 truncate mt-1 sm:mt-2 line-clamp-1">
                         {metrics?.teamMembers ? 'Active team members' : 'No staff added yet'}
                       </p>
                     </CardContent>
                   </Card>
                 ) : (
                   <Card className="bg-gradient-to-r from-purple-500 to-purple-600 text-white border-0">
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                      <CardTitle className="text-sm font-medium text-purple-100">Customers</CardTitle>
-                      <TrendingUp className="h-5 w-5 text-purple-200" />
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 p-3 sm:p-4">
+                      <CardTitle className="text-xs sm:text-sm font-medium text-purple-100 line-clamp-1">Customers</CardTitle>
+                      <TrendingUp className="h-4 w-4 sm:h-5 sm:w-5 text-purple-200 flex-shrink-0" />
                     </CardHeader>
-                    <CardContent>
-                      <div className="text-2xl font-bold truncate">{metrics?.customerCount || 0}</div>
-                      <p className="text-xs text-purple-100 truncate mt-2">
+                    <CardContent className="p-3 sm:p-4 pt-0">
+                      <div className="text-xl sm:text-2xl font-bold truncate">{metrics?.customerCount || 0}</div>
+                      <p className="text-xs text-purple-100 truncate mt-1 sm:mt-2 line-clamp-1">
                         {metrics?.customerCount ? 'Total customers' : 'No customers yet'}
                       </p>
                     </CardContent>
@@ -490,26 +490,26 @@ export default function Dashboard() {
 
                 {permissions.hasPermission('manage_team') ? (
                   <Card className="bg-gradient-to-r from-orange-500 to-orange-600 text-white border-0">
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                      <CardTitle className="text-sm font-medium text-orange-100">Active Tasks</CardTitle>
-                      <UserCheck className="h-5 w-5 text-orange-200" />
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 p-3 sm:p-4">
+                      <CardTitle className="text-xs sm:text-sm font-medium text-orange-100 line-clamp-1">Active Tasks</CardTitle>
+                      <UserCheck className="h-4 w-4 sm:h-5 sm:w-5 text-orange-200 flex-shrink-0" />
                     </CardHeader>
-                    <CardContent>
-                      <div className="text-2xl font-bold truncate">{metrics?.activeTasks || 0}</div>
-                      <p className="text-xs text-orange-100 truncate mt-2">
+                    <CardContent className="p-3 sm:p-4 pt-0">
+                      <div className="text-xl sm:text-2xl font-bold truncate">{metrics?.activeTasks || 0}</div>
+                      <p className="text-xs text-orange-100 truncate mt-1 sm:mt-2 line-clamp-1">
                         {metrics?.activeTasks ? 'Pending completion' : 'No active tasks'}
                       </p>
                     </CardContent>
                   </Card>
                 ) : (
                   <Card className="bg-gradient-to-r from-orange-500 to-orange-600 text-white border-0">
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                      <CardTitle className="text-sm font-medium text-orange-100">Growth Rate</CardTitle>
-                      <TrendingUp className="h-5 w-5 text-orange-200" />
+                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 p-3 sm:p-4">
+                      <CardTitle className="text-xs sm:text-sm font-medium text-orange-100 line-clamp-1">Growth Rate</CardTitle>
+                      <TrendingUp className="h-4 w-4 sm:h-5 sm:w-5 text-orange-200 flex-shrink-0" />
                     </CardHeader>
-                    <CardContent>
-                      <div className="text-2xl font-bold truncate">{metrics?.monthlyGrowth ? `${metrics.monthlyGrowth > 0 ? '+' : ''}${metrics.monthlyGrowth.toFixed(1)}%` : '0%'}</div>
-                      <p className="text-xs text-orange-100 truncate mt-2">
+                    <CardContent className="p-3 sm:p-4 pt-0">
+                      <div className="text-xl sm:text-2xl font-bold truncate">{metrics?.monthlyGrowth ? `${metrics.monthlyGrowth > 0 ? '+' : ''}${metrics.monthlyGrowth.toFixed(1)}%` : '0%'}</div>
+                      <p className="text-xs text-orange-100 truncate mt-1 sm:mt-2 line-clamp-1">
                         {metrics?.monthlyGrowth ? 'Monthly growth rate' : 'Growth will appear here'}
                       </p>
                     </CardContent>
