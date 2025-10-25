@@ -452,8 +452,49 @@
   100% { background-position: 200% 0; }
 }
 
-/* Normalized list cells - consistent mobile density */
+/* Form section and field spacing */
 @layer components {
+  .form-section {
+    @apply space-y-6;
+  }
+
+  .form-field {
+    @apply space-y-1.5;
+  }
+
+  .form-field-label {
+    @apply text-sm font-medium leading-snug break-words;
+  }
+
+  .form-field-input {
+    @apply h-11 px-3 rounded-lg;
+  }
+
+  .form-field-error {
+    @apply text-xs text-destructive;
+  }
+
+  .form-field-help {
+    @apply text-xs text-muted-foreground;
+  }
+
+  /* Modal/Dialog body padding */
+  .modal-body {
+    @apply p-5;
+  }
+
+  /* Responsive modal grid */
+  .modal-grid {
+    @apply grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(240px,1fr))];
+  }
+
+  @media (max-width: 640px) {
+    .modal-grid {
+      @apply grid-cols-1;
+    }
+  }
+
+  /* Normalized list cells - consistent mobile density */
   .list-cell {
     @apply py-3 px-4 gap-3 flex items-center text-sm leading-5 transition-colors;
   }
