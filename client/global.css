@@ -159,6 +159,50 @@
     @apply bg-blue-50/50;
   }
 
+  /* Responsive Auto-fit Grid */
+  .grid-responsive {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+
+  @media (max-width: 640px) {
+    .grid-responsive {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+
+  /* Standardized card grid for metrics/KPIs */
+  .grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+
+  @media (min-width: 641px) and (max-width: 1024px) {
+    .grid-cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1025px) {
+    .grid-cards {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  /* Mobile-first responsive layout container */
+  .container-responsive {
+    @apply p-4 sm:p-6 space-y-4 sm:space-y-6;
+  }
+
+  /* Vertical rhythm utilities */
+  .space-y-tight { @apply space-y-2; }
+  .space-y-normal { @apply space-y-4; }
+  .space-y-relaxed { @apply space-y-6; }
+  .space-y-spacious { @apply space-y-8; }
+
   /* Mobile-friendly table collapse */
   @media (max-width: 768px) {
     .table-enhanced thead { display: none; }
