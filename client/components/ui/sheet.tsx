@@ -143,6 +143,7 @@ export {
   SheetClose,
   SheetContent,
   SheetDescription,
+  SheetBody,
   SheetFooter,
   SheetHeader,
   SheetOverlay,
