@@ -382,13 +382,13 @@ export default function Dashboard() {
         <main className="flex-1 lg:ml-0 safe-bottom">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-12">
             {/* Welcome Section */}
-            <div className="mb-8">
-              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+            <div className="mb-6 sm:mb-8">
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4">
                 <div className="flex-1 min-w-0">
-                  <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 truncate">
+                  <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 line-clamp-2">
                     Welcome back, {user.name}
                   </h1>
-                  <p className="text-sm sm:text-base text-gray-600 mt-2 sm:mt-1 flex items-center gap-2 flex-wrap">
+                  <p className="text-xs sm:text-sm text-gray-600 mt-1 sm:mt-2 flex items-center gap-2 flex-wrap line-clamp-1">
                     <Calendar className="w-4 h-4 flex-shrink-0" />
                     <span className="truncate">
                       {new Date().toLocaleDateString('en-US', {
@@ -399,29 +399,29 @@ export default function Dashboard() {
                       })}
                     </span>
                   </p>
-                  <p className="text-xs sm:text-sm text-gray-500 mt-2 sm:mt-1 truncate">
+                  <p className="text-xs text-gray-500 mt-1 truncate line-clamp-1">
                     Managing your {permissions.businessType.toLowerCase()} business
                   </p>
                 </div>
 
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-shrink-0 w-full sm:w-auto">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 flex-shrink-0 w-full sm:w-auto">
                   {/* Owner Analytics Button */}
                   {permissions.isOwner && (
                     <Link to={ROUTES.ownerAnalytics} className="flex-1 sm:flex-none">
                       <Button
                         variant="default"
                         size="default"
-                        className="w-full sm:w-auto bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700"
+                        className="w-full sm:w-auto h-11 sm:h-12 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700"
                       >
-                        <TrendingUp className="w-5 h-5" />
-                        Analytics
+                        <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5" />
+                        <span className="truncate">Analytics</span>
                       </Button>
                     </Link>
                   )}
 
-                  <div className="flex items-center gap-2 text-xs sm:text-sm text-gray-500 justify-center sm:justify-start px-3 py-2 sm:py-0">
+                  <div className="flex items-center gap-2 text-xs text-gray-500 justify-center sm:justify-start px-2 sm:px-3 py-2 sm:py-0 whitespace-nowrap">
                     <Clock className="w-4 h-4 flex-shrink-0" />
-                    <span className="truncate">Online now</span>
+                    <span className="truncate hidden sm:inline">Online now</span>
                   </div>
                 </div>
               </div>
