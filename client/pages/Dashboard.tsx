@@ -432,13 +432,13 @@ export default function Dashboard() {
             {permissions.hasPermission('view_basic_analytics') && (
               <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mb-3 sm:mb-4">
                 <Card className="bg-gradient-to-r from-blue-500 to-blue-600 text-white border-0">
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 p-3 sm:p-4">
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1 p-3">
                     <CardTitle className="text-xs sm:text-sm font-medium text-blue-100 line-clamp-1">Total Revenue</CardTitle>
                     <TrendingUp className="h-4 w-4 sm:h-5 sm:w-5 text-blue-200 flex-shrink-0" />
                   </CardHeader>
-                  <CardContent className="p-3 sm:p-4 pt-0">
+                  <CardContent className="p-3 pt-1">
                     <div className="text-xl sm:text-2xl font-bold truncate overflow-wrap-anywhere">₹{metrics?.totalRevenue.toFixed(2) || '0.00'}</div>
-                    <p className="text-xs text-blue-100 truncate mt-1 sm:mt-2 line-clamp-1">
+                    <p className="text-xs text-blue-100 truncate mt-0.5 line-clamp-1">
                       {metrics?.monthlyGrowth ?
                         `${metrics.monthlyGrowth > 0 ? '+' : ''}${metrics.monthlyGrowth.toFixed(1)}% from last month` :
                         'Track your revenue growth'
