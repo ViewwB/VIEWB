@@ -112,81 +112,98 @@ export default function Inventory() {
 
   return (
     <div className="container-responsive pb-sticky">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
-        <div className="flex-col-safe">
-          <BackButton className="mb-4" />
-          <h2 className="text-2xl font-semibold text-gray-900 flex items-center gap-3 leading-[1.3]">
-            <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-lg flex items-center justify-center">
-              <Package className="w-6 h-6 text-white" />
-            </div>
-            Inventory Management
-          </h2>
-          <p className="text-sm md:text-base text-gray-600 mt-2 leading-[1.3]">Manage products, stock levels, and inventory alerts</p>
-        </div>
-        {/* Grouped quick actions */}
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          <Button variant="outline" className="h-8 px-2.5 rounded-full whitespace-nowrap" onClick={() => window.location.href = '/dashboard/inventory-batches'}>
-            <Calendar className="w-4 h-4 mr-2" />
-            Batch Tracking
-          </Button>
-          <SmartImportButton onImport={() => { /* no-op UI grouping */ }} />
-          <Button variant="outline" className="h-8 px-2.5 rounded-full whitespace-nowrap">
-            <Filter className="w-4 h-4 mr-2" />
-            Filters
-          </Button>
-          <Button className="h-11 w-full sm:w-auto">
-            <Plus className="w-4 h-4 mr-2" />
-            Add Product
+      {/* Header Section */}
+      <div className="mb-6 sm:mb-8">
+        <BackButton className="mb-4" />
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-1">Inventory Management</h1>
+            <p className="text-sm sm:text-base text-gray-600">
+              Manage products, stock levels, and inventory alerts
+            </p>
+          </div>
+
+          <Button className="h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-6 flex items-center gap-2">
+            <Plus className="w-4 h-4" />
+            <span>Add Item</span>
           </Button>
         </div>
       </div>
 
+      {/* Filter/Search Bar */}
+      <div className="flex flex-col sm:flex-row gap-3 mb-6">
+        <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+          <Input
+            placeholder="Search by name or SKU..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="pl-10 h-10 rounded-lg"
+          />
+        </div>
+
+        <select
+          value={selectedCategory}
+          onChange={(e) => setSelectedCategory(e.target.value)}
+          className="px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+        >
+          <option value="all">All Categories</option>
+          {categories.map(category => (
+            <option key={category} value={category}>{category}</option>
+          ))}
+        </select>
+
+        <Button variant="outline" size="sm" className="h-10 rounded-lg">
+          <Filter className="w-4 h-4 mr-2" />
+          <span className="hidden sm:inline">Filters</span>
+        </Button>
+      </div>
+
       {/* Alerts */}
       {(lowStockCount > 0 || outOfStockCount > 0 || expiryAlerts.length > 0) && (
-        <div className="space-y-4">
+        <div className="space-y-3 mb-6">
           {outOfStockCount > 0 && (
-            <Alert className="border-red-200 bg-red-50">
+            <Alert className="border-red-200 bg-red-50 rounded-lg">
               <AlertDescription>
-                <div className="flex items-center justify-between">
-                  <span className="font-medium text-red-800">
-                    {outOfStockCount} product(s) are out of stock!
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-medium text-red-800 text-sm">
+                    {outOfStockCount} product(s) out of stock
                   </span>
-                  <Button variant="outline" size="sm" className="text-red-600 border-red-200">
-                    Restock Now
+                  <Button variant="outline" size="sm" className="text-red-600 border-red-200 h-8">
+                    Restock
                   </Button>
                 </div>
               </AlertDescription>
             </Alert>
           )}
           {lowStockCount > 0 && (
-            <Alert className="border-orange-200 bg-orange-50">
+            <Alert className="border-orange-200 bg-orange-50 rounded-lg">
               <AlertDescription>
-                <div className="flex items-center justify-between">
-                  <span className="font-medium text-orange-800">
-                    {lowStockCount} product(s) are running low on stock
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-medium text-orange-800 text-sm">
+                    {lowStockCount} product(s) running low
                   </span>
-                  <Button variant="outline" size="sm" className="text-orange-600 border-orange-200">
-                    Review Stock
+                  <Button variant="outline" size="sm" className="text-orange-600 border-orange-200 h-8">
+                    Review
                   </Button>
                 </div>
               </AlertDescription>
             </Alert>
           )}
           {expiryAlerts.length > 0 && (
-            <Alert className="border-yellow-200 bg-yellow-50">
+            <Alert className="border-yellow-200 bg-yellow-50 rounded-lg">
               <AlertDescription>
-                <div className="flex items-center justify-between">
-                  <span className="font-medium text-yellow-800">
-                    {expiryAlerts.length} product batch(es) are expiring soon
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-medium text-yellow-800 text-sm">
+                    {expiryAlerts.length} batch(es) expiring soon
                   </span>
-                  <Button 
-                    variant="outline" 
-                    size="sm" 
-                    className="text-yellow-600 border-yellow-200"
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="text-yellow-600 border-yellow-200 h-8"
                     onClick={() => window.location.href = '/dashboard/inventory-batches'}
                   >
-                    View Batches
+                    View
                   </Button>
                 </div>
               </AlertDescription>
@@ -195,173 +212,157 @@ export default function Inventory() {
         </div>
       )}
 
-      {/* KPI cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600">Total Products</p>
-                <p className="text-2xl font-bold mt-2">{products.length}</p>
+      {/* Inventory Summary - 2x2 on mobile, 4x1 on tablet/desktop */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 sm:mb-8">
+        <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+          <CardContent className="p-4 flex flex-col">
+            <div className="flex items-start justify-between">
+              <div className="flex-1">
+                <p className="text-xs sm:text-sm font-medium text-blue-700 mb-1">Total Items</p>
+                <div className="text-lg sm:text-2xl font-bold text-blue-900 mb-1">{products.length}</div>
+                <p className="text-xs text-blue-600">In inventory</p>
               </div>
-              <Package className="w-8 h-8 text-blue-600" />
+              <div className="w-10 h-10 rounded-lg bg-blue-200 flex items-center justify-center flex-shrink-0">
+                <Package className="h-5 w-5 text-blue-600" />
+              </div>
             </div>
           </CardContent>
         </Card>
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600">Low Stock</p>
-                <p className="text-2xl font-bold mt-2 text-orange-600">{lowStockCount}</p>
+
+        <Card className="bg-gradient-to-br from-green-50 to-green-100 border border-green-200 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+          <CardContent className="p-4 flex flex-col">
+            <div className="flex items-start justify-between">
+              <div className="flex-1">
+                <p className="text-xs sm:text-sm font-medium text-green-700 mb-1">In Stock</p>
+                <div className="text-lg sm:text-2xl font-bold text-green-900 mb-1">{products.filter(p => p.stock > p.minStock).length}</div>
+                <p className="text-xs text-green-600">Adequate stock</p>
               </div>
-              <TrendingDown className="w-8 h-8 text-orange-600" />
+              <div className="w-10 h-10 rounded-lg bg-green-200 flex items-center justify-center flex-shrink-0">
+                <CheckCircle className="h-5 w-5 text-green-600" />
+              </div>
             </div>
           </CardContent>
         </Card>
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600">Out of Stock</p>
-                <p className="text-2xl font-bold mt-2 text-red-600">{outOfStockCount}</p>
+
+        <Card className="bg-gradient-to-br from-orange-50 to-orange-100 border border-orange-200 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+          <CardContent className="p-4 flex flex-col">
+            <div className="flex items-start justify-between">
+              <div className="flex-1">
+                <p className="text-xs sm:text-sm font-medium text-orange-700 mb-1">Low Stock</p>
+                <div className="text-lg sm:text-2xl font-bold text-orange-900 mb-1">{lowStockCount}</div>
+                <p className="text-xs text-orange-600">Need restock</p>
               </div>
-              <AlertTriangle className="w-8 h-8 text-red-600" />
+              <div className="w-10 h-10 rounded-lg bg-orange-200 flex items-center justify-center flex-shrink-0">
+                <TrendingDown className="h-5 w-5 text-orange-600" />
+              </div>
             </div>
           </CardContent>
         </Card>
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600">Total Value</p>
-                <p className="text-2xl font-bold mt-2">{formatCurrency(totalValue)}</p>
+
+        <Card className="bg-gradient-to-br from-red-50 to-red-100 border border-red-200 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+          <CardContent className="p-4 flex flex-col">
+            <div className="flex items-start justify-between">
+              <div className="flex-1">
+                <p className="text-xs sm:text-sm font-medium text-red-700 mb-1">Out of Stock</p>
+                <div className="text-lg sm:text-2xl font-bold text-red-900 mb-1">{outOfStockCount}</div>
+                <p className="text-xs text-red-600">Urgent action</p>
               </div>
-              <Warehouse className="w-8 h-8 text-green-600" />
+              <div className="w-10 h-10 rounded-lg bg-red-200 flex items-center justify-center flex-shrink-0">
+                <AlertTriangle className="h-5 w-5 text-red-600" />
+              </div>
             </div>
           </CardContent>
         </Card>
       </div>
 
       <Tabs defaultValue="products" className="space-y-6">
-        <TabsList className="grid grid-cols-3 sm:grid-cols-3 gap-2">
-          <TabsTrigger value="products">All Products</TabsTrigger>
-          <TabsTrigger value="lowstock">Low Stock ({lowStockCount})</TabsTrigger>
-          <TabsTrigger value="outofstock">Out of Stock ({outOfStockCount})</TabsTrigger>
+        <TabsList className="grid grid-cols-3 gap-2 mb-6">
+          <TabsTrigger value="products" className="text-xs sm:text-sm">All Products</TabsTrigger>
+          <TabsTrigger value="lowstock" className="text-xs sm:text-sm">Low Stock ({lowStockCount})</TabsTrigger>
+          <TabsTrigger value="outofstock" className="text-xs sm:text-sm">Out of Stock ({outOfStockCount})</TabsTrigger>
         </TabsList>
 
         {/* All Products Tab */}
         <TabsContent value="products">
-          <Card>
-            <CardHeader>
-              <CardTitle>Product Inventory</CardTitle>
-              <CardDescription>Manage your product catalog and stock levels</CardDescription>
-            </CardHeader>
-            <CardContent>
-              {/* Filters row */}
-              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-6">
-                <div className="flex-1">
-                  <div className="relative">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
-                    <Input
-                      placeholder="Search products by name or SKU..."
-                      value={searchTerm}
-                      onChange={(e) => setSearchTerm(e.target.value)}
-                      className="pl-10"
-                    />
-                  </div>
-                </div>
-                <select
-                  value={selectedCategory}
-                  onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="w-full sm:w-48 px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                >
-                  <option value="all">All Categories</option>
-                  {categories.map(category => (
-                    <option key={category} value={category}>{category}</option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Product Table (desktop/tablet) */}
-              <div className="table-enhanced overflow-x-auto hidden md:block">
-                <table className="w-full text-sm">
-                  <thead className="sticky top-0">
-                    <tr>
-                      <th className="px-4 py-2 text-left">Name</th>
-                      <th className="px-4 py-2 text-left">SKU</th>
-                      <th className="px-4 py-2 text-left">Category</th>
-                      <th className="px-4 py-2 text-left">Price</th>
-                      <th className="px-4 py-2 text-left">Stock</th>
-                      <th className="px-4 py-2 text-left">Status</th>
-                      <th className="px-4 py-2 text-right">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filteredProducts.map((product) => (
-                      <tr key={product.id}>
-                        <td className="px-4 py-2 font-medium">{product.name}</td>
-                        <td className="px-4 py-2 text-gray-600">{product.sku}</td>
-                        <td className="px-4 py-2 text-gray-600">{product.category}</td>
-                        <td className="px-4 py-2">{formatCurrency(product.price)}</td>
-                        <td className={"px-4 py-2 font-medium " + getStockStatusColor(product.stock, product.minStock)}>{product.stock}</td>
-                        <td className="px-4 py-2"><Badge className={getStatusColor(product.status)}>{product.status.replace('_',' ')}</Badge></td>
-                        <td className="px-4 py-2">
-                          <div className="flex justify-end gap-2">
-                            <Button variant="outline" size="sm"><Eye className="w-4 h-4 mr-2" /> View</Button>
-                            <Button variant="outline" size="sm"><Edit className="w-4 h-4 mr-2" /> Edit</Button>
-                            <Button variant="outline" size="sm"><BarChart3 className="w-4 h-4 mr-2" /> Analytics</Button>
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              {/* Mobile card list */}
-              <div className="md:hidden space-y-3">
-                {filteredProducts.map((product) => (
-                  <div key={product.id} className="product-card">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <div className="font-medium">{product.name}</div>
-                        <div className="text-xs text-gray-500">SKU: {product.sku} • {product.category}</div>
+          {/* Product Table (desktop/tablet) */}
+          <div className="overflow-x-auto hidden md:block rounded-lg shadow-sm border border-gray-200">
+            <table className="w-full text-sm">
+              <thead className="sticky top-0 bg-gray-50">
+                <tr>
+                  <th className="px-4 py-3 text-left font-semibold text-gray-900">Name</th>
+                  <th className="px-4 py-3 text-left font-semibold text-gray-900">SKU</th>
+                  <th className="px-4 py-3 text-left font-semibold text-gray-900">Category</th>
+                  <th className="px-4 py-3 text-left font-semibold text-gray-900">Price</th>
+                  <th className="px-4 py-3 text-left font-semibold text-gray-900">Stock</th>
+                  <th className="px-4 py-3 text-left font-semibold text-gray-900">Status</th>
+                  <th className="px-4 py-3 text-right font-semibold text-gray-900">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredProducts.map((product, idx) => (
+                  <tr key={product.id} className={`border-t border-gray-100 hover:bg-gray-50 ${idx % 2 === 0 ? 'bg-white' : 'bg-gray-50/30'}`}>
+                    <td className="px-4 py-3 font-medium text-gray-900 truncate">{product.name}</td>
+                    <td className="px-4 py-3 text-gray-600 font-mono text-xs">{product.sku}</td>
+                    <td className="px-4 py-3 text-gray-600">{product.category}</td>
+                    <td className="px-4 py-3 font-medium text-gray-900">{formatCurrency(product.price)}</td>
+                    <td className={"px-4 py-3 font-medium " + getStockStatusColor(product.stock, product.minStock)}>{product.stock}</td>
+                    <td className="px-4 py-3"><Badge className={getStatusColor(product.status)}>{product.status.replace('_',' ')}</Badge></td>
+                    <td className="px-4 py-3">
+                      <div className="flex justify-end gap-1">
+                        <Button variant="ghost" size="sm" className="h-8 px-2"><Eye className="w-4 h-4" /></Button>
+                        <Button variant="ghost" size="sm" className="h-8 px-2"><Edit className="w-4 h-4" /></Button>
                       </div>
-                      <Badge className={getStatusColor(product.status)}>{product.status.replace('_',' ')}</Badge>
-                    </div>
-                    <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
-                      <div>
-                        <div className="text-gray-500">Price</div>
-                        <div className="font-medium">{formatCurrency(product.price)}</div>
-                      </div>
-                      <div>
-                        <div className="text-gray-500">Stock</div>
-                        <div className={"font-medium " + getStockStatusColor(product.stock, product.minStock)}>{product.stock}</div>
-                      </div>
-                    </div>
-                    <div className="mt-3 flex gap-2">
-                      <Button variant="outline" className="flex-1">View</Button>
-                      <Button variant="outline" className="flex-1">Edit</Button>
-                    </div>
-                  </div>
+                    </td>
+                  </tr>
                 ))}
-              </div>
+              </tbody>
+            </table>
+          </div>
 
-              {/* Empty state */}
-              {filteredProducts.length === 0 && (
-                <div className="text-center py-10">
-                  <Package className="w-12 h-12 mx-auto mb-4 text-gray-300" />
-                  <p className="font-medium">No products found</p>
-                  <p className="text-sm text-gray-500 mb-4">Start by adding a product or importing your catalog</p>
-                  <div className="flex items-center justify-center gap-2">
-                    <Button><Plus className="w-4 h-4 mr-2" /> Add Product</Button>
-                    <SmartImportButton onImport={() => { /* no-op */ }} variant="outline" size="default" />
+          {/* Mobile card list */}
+          <div className="md:hidden space-y-3">
+            {filteredProducts.map((product) => (
+              <Card key={product.id} className="rounded-lg shadow-sm border-gray-200 hover:shadow-md transition-shadow">
+                <CardContent className="p-4">
+                  <div className="flex items-start justify-between gap-2 mb-3">
+                    <div className="flex-1 min-w-0">
+                      <div className="font-semibold text-gray-900 truncate">{product.name}</div>
+                      <div className="text-xs text-gray-500 truncate">SKU: {product.sku} • {product.category}</div>
+                    </div>
+                    <Badge className={getStatusColor(product.status)} className="flex-shrink-0">{product.status.replace('_',' ')}</Badge>
                   </div>
-                </div>
-              )}
-            </CardContent>
-          </Card>
+                  <div className="grid grid-cols-2 gap-3 mb-3">
+                    <div>
+                      <div className="text-xs text-gray-500 mb-0.5">Price</div>
+                      <div className="text-sm font-semibold text-gray-900">{formatCurrency(product.price)}</div>
+                    </div>
+                    <div>
+                      <div className="text-xs text-gray-500 mb-0.5">Stock</div>
+                      <div className={"text-sm font-semibold " + getStockStatusColor(product.stock, product.minStock)}>{product.stock}</div>
+                    </div>
+                  </div>
+                  <div className="flex gap-2">
+                    <Button variant="outline" size="sm" className="flex-1 h-8"><Eye className="w-3 h-3 mr-1" /> View</Button>
+                    <Button variant="outline" size="sm" className="flex-1 h-8"><Edit className="w-3 h-3 mr-1" /> Edit</Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          {/* Empty state */}
+          {filteredProducts.length === 0 && (
+            <Card className="rounded-lg shadow-sm border-gray-200">
+              <CardContent className="p-12 text-center">
+                <Package className="w-12 h-12 mx-auto mb-4 text-gray-300" />
+                <p className="font-medium text-gray-900 mb-1">No products found</p>
+                <p className="text-sm text-gray-600 mb-6">Start by adding a product to your inventory</p>
+                <Button className="bg-blue-600 hover:bg-blue-700">
+                  <Plus className="w-4 h-4 mr-2" /> Add Product
+                </Button>
+              </CardContent>
+            </Card>
+          )}
         </TabsContent>
 
         {/* Low Stock Tab */}

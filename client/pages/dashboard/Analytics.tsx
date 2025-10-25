@@ -182,210 +182,280 @@ export default function Analytics() {
 
   return (
     <div className="container-responsive pb-sticky">
-      {/* Header */}
-      <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-4">
-        <div className="flex-col-safe">
-          <BackButton className="mb-4" />
-          <h1 className="text-2xl font-bold text-gray-900">Business Analytics</h1>
-          <p className="text-sm md:text-base text-gray-600 mt-2">
-            Real-time insights into your {permissions.businessType?.toLowerCase() || 'business'} performance
-          </p>
-          <div className="flex items-center gap-2 mt-2">
-            <Badge variant="outline" className="text-xs">
-              <RefreshCw className="w-3 h-3 mr-1" />
-              Auto-updated
-            </Badge>
-            <span className="text-xs text-gray-500">
-              Last updated: {new Date(analyticsData.lastUpdated).toLocaleString('en-IN')}
-            </span>
+      {/* Header Section */}
+      <div className="mb-6 sm:mb-8">
+        <BackButton className="mb-4" />
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4 mb-4">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-1">Analytics & Insights</h1>
+            <p className="text-sm sm:text-base text-gray-600">
+              Real-time insights into your {permissions.businessType?.toLowerCase() || 'business'} performance
+            </p>
           </div>
         </div>
-        
-        <div className="flex flex-wrap items-center gap-2 md:gap-3">
-          <select
-            value={selectedTimeframe}
-            onChange={(e) => setSelectedTimeframe(e.target.value)}
-            className="px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+
+        {/* Filter Bar - Pill buttons 40-44px tall, radius 12px */}
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={() => setSelectedTimeframe('7d')}
+            className={`h-11 px-4 rounded-lg text-sm font-medium transition-all flex items-center ${
+              selectedTimeframe === '7d'
+                ? 'bg-blue-600 text-white shadow-md'
+                : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
+            }`}
           >
-            <option value="7d">Last 7 days</option>
-            <option value="30d">Last 30 days</option>
-            <option value="90d">Last 90 days</option>
-            <option value="1y">Last year</option>
-          </select>
-          <Button variant="outline" size="sm" onClick={exportAnalytics}>
-            <Download className="w-4 h-4 mr-2" />
-            Export Report
-          </Button>
-          <Button variant="outline" size="sm" onClick={loadAnalyticsData}>
-            <RefreshCw className="w-4 h-4 mr-2" />
-            Refresh
-          </Button>
+            <Calendar className="w-[18px] h-[18px] mr-2" />
+            Last 7 days
+          </button>
+          <button
+            onClick={() => setSelectedTimeframe('30d')}
+            className={`h-11 px-4 rounded-lg text-sm font-medium transition-all flex items-center ${
+              selectedTimeframe === '30d'
+                ? 'bg-blue-600 text-white shadow-md'
+                : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
+            }`}
+          >
+            <Calendar className="w-[18px] h-[18px] mr-2" />
+            Last 30 days
+          </button>
+          <button
+            onClick={() => setSelectedTimeframe('90d')}
+            className={`h-11 px-4 rounded-lg text-sm font-medium transition-all flex items-center ${
+              selectedTimeframe === '90d'
+                ? 'bg-blue-600 text-white shadow-md'
+                : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
+            }`}
+          >
+            <Calendar className="w-[18px] h-[18px] mr-2" />
+            Last 90 days
+          </button>
+          <button
+            onClick={() => setSelectedTimeframe('1y')}
+            className={`h-11 px-4 rounded-lg text-sm font-medium transition-all flex items-center ${
+              selectedTimeframe === '1y'
+                ? 'bg-blue-600 text-white shadow-md'
+                : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
+            }`}
+          >
+            <Calendar className="w-[18px] h-[18px] mr-2" />
+            Last year
+          </button>
+          <div className="flex-1 sm:flex-initial flex gap-2 ml-auto">
+            <Button variant="outline" size="sm" onClick={exportAnalytics} className="h-10">
+              <Download className="w-4 h-4 mr-2" />
+              <span className="hidden sm:inline">Export</span>
+            </Button>
+            <Button variant="outline" size="sm" onClick={loadAnalyticsData} className="h-10">
+              <RefreshCw className="w-4 h-4" />
+              <span className="hidden sm:inline ml-2">Refresh</span>
+            </Button>
+          </div>
+        </div>
+
+        {/* Status Badge */}
+        <div className="flex items-center gap-2 mt-3">
+          <Badge variant="outline" className="text-xs">
+            <RefreshCw className="w-3 h-3 mr-1" />
+            Auto-updated
+          </Badge>
+          <span className="text-xs text-gray-500">
+            Last updated: {new Date(analyticsData.lastUpdated).toLocaleString('en-IN')}
+          </span>
         </div>
       </div>
 
-      {/* Key Metrics */}
-      <div className="grid-cards">
-        <Card className="bg-gradient-to-r from-blue-500 to-blue-600 text-white border-0">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-blue-100">Total Revenue</CardTitle>
-            <DollarSign className="h-5 w-5 text-blue-200" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{formatCurrency(analyticsData.totalRevenue)}</div>
-            <div className="flex items-center space-x-2 mt-2">
-              <revenueGrowth.icon className={`h-4 w-4 ${revenueGrowth.color === 'text-green-600' ? 'text-green-200' : 'text-red-200'}`} />
-              <p className="text-xs text-blue-100">
+      {/* KPI Summary - 2x2 on mobile, 4x1 on tablet/desktop */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 sm:mb-8">
+        <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+          <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2 pt-4 px-4">
+            <div className="flex-1">
+              <CardTitle className="text-xs sm:text-sm font-medium text-blue-700 mb-1">Total Revenue</CardTitle>
+              <div className="text-lg sm:text-2xl font-bold text-blue-900 mb-1">
+                {formatCurrency(analyticsData.totalRevenue)}
+              </div>
+              <p className="text-xs text-blue-600">
+                <revenueGrowth.icon className="w-3 h-3 inline mr-1" />
                 {revenueGrowth.value} from last period
               </p>
             </div>
-          </CardContent>
+            <div className="w-10 h-10 rounded-lg bg-blue-200 flex items-center justify-center flex-shrink-0">
+              <DollarSign className="h-5 w-5 text-blue-600" />
+            </div>
+          </CardHeader>
         </Card>
 
-        <Card className="bg-gradient-to-r from-green-500 to-green-600 text-white border-0">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-green-100">Total Orders</CardTitle>
-            <ShoppingCart className="h-5 w-5 text-green-200" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{analyticsData.totalOrders.toLocaleString('en-IN')}</div>
-            <div className="flex items-center space-x-2 mt-2">
-              <orderGrowth.icon className={`h-4 w-4 ${orderGrowth.color === 'text-green-600' ? 'text-green-200' : 'text-red-200'}`} />
-              <p className="text-xs text-green-100">
+        <Card className="bg-gradient-to-br from-green-50 to-green-100 border border-green-200 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+          <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2 pt-4 px-4">
+            <div className="flex-1">
+              <CardTitle className="text-xs sm:text-sm font-medium text-green-700 mb-1">Total Orders</CardTitle>
+              <div className="text-lg sm:text-2xl font-bold text-green-900 mb-1">
+                {analyticsData.totalOrders.toLocaleString('en-IN')}
+              </div>
+              <p className="text-xs text-green-600">
+                <orderGrowth.icon className="w-3 h-3 inline mr-1" />
                 {orderGrowth.value} from last period
               </p>
             </div>
-          </CardContent>
+            <div className="w-10 h-10 rounded-lg bg-green-200 flex items-center justify-center flex-shrink-0">
+              <ShoppingCart className="h-5 w-5 text-green-600" />
+            </div>
+          </CardHeader>
         </Card>
 
-        <Card className="bg-gradient-to-r from-purple-500 to-purple-600 text-white border-0">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-purple-100">Active Customers</CardTitle>
-            <Users className="h-5 w-5 text-purple-200" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{analyticsData.customersCount.toLocaleString('en-IN')}</div>
-            <div className="flex items-center space-x-2 mt-2">
-              <Activity className="h-4 w-4 text-purple-200" />
-              <p className="text-xs text-purple-100">
+        <Card className="bg-gradient-to-br from-purple-50 to-purple-100 border border-purple-200 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+          <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2 pt-4 px-4">
+            <div className="flex-1">
+              <CardTitle className="text-xs sm:text-sm font-medium text-purple-700 mb-1">Active Customers</CardTitle>
+              <div className="text-lg sm:text-2xl font-bold text-purple-900 mb-1">
+                {analyticsData.customersCount.toLocaleString('en-IN')}
+              </div>
+              <p className="text-xs text-purple-600">
                 Avg: {formatCurrency(analyticsData.averageOrderValue)}
               </p>
             </div>
-          </CardContent>
+            <div className="w-10 h-10 rounded-lg bg-purple-200 flex items-center justify-center flex-shrink-0">
+              <Users className="h-5 w-5 text-purple-600" />
+            </div>
+          </CardHeader>
         </Card>
 
-        <Card className="bg-gradient-to-r from-orange-500 to-orange-600 text-white border-0">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-orange-100">Business Valuation</CardTitle>
-            <Building2 className="h-5 w-5 text-orange-200" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{formatCurrency(analyticsData.businessValuation)}</div>
-            <div className="flex items-center space-x-2 mt-2">
-              <Activity className="h-4 w-4 text-orange-200" />
-              <p className="text-xs text-orange-100">
-                3x annual revenue estimate
+        <Card className="bg-gradient-to-br from-orange-50 to-orange-100 border border-orange-200 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+          <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2 pt-4 px-4">
+            <div className="flex-1">
+              <CardTitle className="text-xs sm:text-sm font-medium text-orange-700 mb-1">Business Value</CardTitle>
+              <div className="text-lg sm:text-2xl font-bold text-orange-900 mb-1">
+                {formatCurrency(analyticsData.businessValuation)}
+              </div>
+              <p className="text-xs text-orange-600">
+                3x revenue estimate
               </p>
             </div>
-          </CardContent>
+            <div className="w-10 h-10 rounded-lg bg-orange-200 flex items-center justify-center flex-shrink-0">
+              <Building2 className="h-5 w-5 text-orange-600" />
+            </div>
+          </CardHeader>
         </Card>
       </div>
 
       {/* Charts and Detailed Analytics */}
       <Tabs defaultValue="overview" className="w-full">
-        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 gap-2">
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="revenue">Revenue</TabsTrigger>
-          <TabsTrigger value="customers">Customers</TabsTrigger>
-          <TabsTrigger value="performance">Performance</TabsTrigger>
+        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 gap-2 mb-6">
+          <TabsTrigger value="overview" className="text-xs sm:text-sm">Overview</TabsTrigger>
+          <TabsTrigger value="revenue" className="text-xs sm:text-sm">Revenue</TabsTrigger>
+          <TabsTrigger value="customers" className="text-xs sm:text-sm">Customers</TabsTrigger>
+          <TabsTrigger value="performance" className="text-xs sm:text-sm">Performance</TabsTrigger>
         </TabsList>
 
         <TabsContent value="overview" className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <BarChart3 className="h-5 w-5" />
+            <Card className="rounded-lg shadow-sm border-gray-200">
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <BarChart3 className="h-5 w-5 text-blue-600" />
                   Revenue Trends
                 </CardTitle>
-                <CardDescription>Monthly sales performance</CardDescription>
+                <CardDescription className="text-xs">Monthly sales performance</CardDescription>
               </CardHeader>
               <CardContent>
                 {recentSales.length > 0 ? (
-                  <div className="space-y-4">
+                  <div className="space-y-3">
                     {recentSales.map((sale, index) => (
-                      <div key={index} className="flex justify-between items-center p-3 bg-gray-50 rounded">
-                        <span className="text-sm font-medium">{sale.month}</span>
+                      <div key={index} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-100">
+                        <span className="text-sm font-medium text-gray-700">{sale.month}</span>
                         <div className="text-right">
-                          <div className="text-sm font-semibold">{formatCurrency(sale.revenue)}</div>
+                          <div className="text-sm font-semibold text-gray-900">{formatCurrency(sale.revenue)}</div>
                           <div className="text-xs text-gray-500">{sale.orders} orders</div>
                         </div>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <div className="text-center text-gray-500 py-8">
-                    <BarChart3 className="h-12 w-12 mx-auto mb-4 text-gray-400" />
-                    <p>No sales data yet</p>
+                  <div className="text-center text-gray-500 py-12">
+                    <BarChart3 className="h-12 w-12 mx-auto mb-4 text-gray-300" />
+                    <p className="font-medium mb-1">No sales data yet</p>
                     <p className="text-sm">Start adding sales to see revenue trends</p>
                   </div>
                 )}
               </CardContent>
             </Card>
 
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <TrendingUp className="h-5 w-5" />
+            <Card className="rounded-lg shadow-sm border-gray-200">
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <TrendingUp className="h-5 w-5 text-green-600" />
                   Growth Metrics
                 </CardTitle>
-                <CardDescription>Month-over-month growth</CardDescription>
+                <CardDescription className="text-xs">Month-over-month growth</CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded">
-                    <span className="text-sm font-medium">Revenue Growth</span>
-                    <div className={`flex items-center gap-1 px-2 py-1 rounded text-xs ${revenueGrowth.bgColor}`}>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-100">
+                    <span className="text-sm font-medium text-gray-700">Revenue Growth</span>
+                    <div className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium ${revenueGrowth.bgColor}`}>
                       <revenueGrowth.icon className={`h-3 w-3 ${revenueGrowth.color}`} />
                       <span className={revenueGrowth.color}>{revenueGrowth.value}</span>
                     </div>
                   </div>
-                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded">
-                    <span className="text-sm font-medium">Order Growth</span>
-                    <div className={`flex items-center gap-1 px-2 py-1 rounded text-xs ${orderGrowth.bgColor}`}>
+                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-100">
+                    <span className="text-sm font-medium text-gray-700">Order Growth</span>
+                    <div className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium ${orderGrowth.bgColor}`}>
                       <orderGrowth.icon className={`h-3 w-3 ${orderGrowth.color}`} />
                       <span className={orderGrowth.color}>{orderGrowth.value}</span>
                     </div>
                   </div>
-                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded">
-                    <span className="text-sm font-medium">Avg Order Value</span>
-                    <span className="text-sm font-semibold">{formatCurrency(analyticsData.averageOrderValue)}</span>
+                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-100">
+                    <span className="text-sm font-medium text-gray-700">Avg Order Value</span>
+                    <span className="text-sm font-semibold text-gray-900">{formatCurrency(analyticsData.averageOrderValue)}</span>
                   </div>
-                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded">
-                    <span className="text-sm font-medium">Customer Count</span>
-                    <span className="text-sm font-semibold">{analyticsData.customersCount}</span>
+                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-100">
+                    <span className="text-sm font-medium text-gray-700">Customer Count</span>
+                    <span className="text-sm font-semibold text-gray-900">{analyticsData.customersCount}</span>
                   </div>
                 </div>
               </CardContent>
             </Card>
           </div>
+
+          {/* Insights Card */}
+          <Card className="rounded-lg shadow-sm border-l-4 border-l-blue-500 border-gray-200 bg-gradient-to-r from-blue-50 to-transparent">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm font-semibold text-gray-900">Key Insights</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-2 text-sm text-gray-700">
+                <li className="flex items-start gap-2">
+                  <span className="text-blue-600 font-bold mt-0.5">•</span>
+                  <span>Your business is performing {analyticsData.revenueGrowth >= 0 ? 'well' : 'below'} expectations with {analyticsData.revenueGrowth}% monthly growth</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-blue-600 font-bold mt-0.5">•</span>
+                  <span>{analyticsData.customersCount} active customers contributing to your revenue stream</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-blue-600 font-bold mt-0.5">•</span>
+                  <span>Average order value is {formatCurrency(analyticsData.averageOrderValue)} with {analyticsData.totalOrders} total orders</span>
+                </li>
+              </ul>
+            </CardContent>
+          </Card>
         </TabsContent>
 
         <TabsContent value="customers" className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Crown className="h-5 w-5" />
+          <Card className="rounded-lg shadow-sm border-gray-200">
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center gap-2 text-base">
+                <Crown className="h-5 w-5 text-yellow-600" />
                 Top Customers
               </CardTitle>
-              <CardDescription>Your most valuable customers by total spending</CardDescription>
+              <CardDescription className="text-xs">Your most valuable customers by total spending</CardDescription>
             </CardHeader>
             <CardContent>
               {analyticsData.topCustomers.length > 0 ? (
-                <div className="space-y-4">
+                <div className="space-y-3">
                   {analyticsData.topCustomers.slice(0, 10).map((customer, index) => (
-                    <div key={customer.phone} className="flex justify-between items-center p-4 border rounded-lg">
-                      <div className="flex items-center gap-3">
-                        <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${
+                    <div key={customer.phone} className="flex justify-between items-center p-4 bg-gray-50 rounded-lg border border-gray-100 hover:bg-gray-100 transition-colors">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 ${
                           index === 0 ? 'bg-yellow-100 text-yellow-800' :
                           index === 1 ? 'bg-gray-100 text-gray-800' :
                           index === 2 ? 'bg-orange-100 text-orange-800' :
@@ -393,22 +463,22 @@ export default function Analytics() {
                         }`}>
                           {index + 1}
                         </div>
-                        <div>
-                          <h4 className="font-medium">{customer.name}</h4>
-                          <p className="text-sm text-gray-500">{customer.phone}</p>
+                        <div className="min-w-0">
+                          <h4 className="font-medium text-gray-900 truncate">{customer.name}</h4>
+                          <p className="text-sm text-gray-500 truncate">{customer.phone}</p>
                         </div>
                       </div>
-                      <div className="text-right">
-                        <div className="font-semibold">{formatCurrency(customer.totalSpent)}</div>
-                        <div className="text-sm text-gray-500">{customer.orderCount} orders</div>
+                      <div className="text-right flex-shrink-0 ml-2">
+                        <div className="font-semibold text-gray-900">{formatCurrency(customer.totalSpent)}</div>
+                        <div className="text-xs text-gray-500">{customer.orderCount} orders</div>
                       </div>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="text-center text-gray-500 py-8">
-                  <Users className="h-12 w-12 mx-auto mb-4 text-gray-400" />
-                  <p>No customer data yet</p>
+                <div className="text-center text-gray-500 py-12">
+                  <Users className="h-12 w-12 mx-auto mb-4 text-gray-300" />
+                  <p className="font-medium mb-1">No customer data yet</p>
                   <p className="text-sm">Customer insights will appear after sales</p>
                 </div>
               )}
@@ -418,40 +488,40 @@ export default function Analytics() {
 
         <TabsContent value="performance" className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Target className="h-5 w-5" />
+            <Card className="rounded-lg shadow-sm border-gray-200">
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <Target className="h-5 w-5 text-red-600" />
                   Key Performance Indicators
                 </CardTitle>
-                <CardDescription>Essential business metrics</CardDescription>
+                <CardDescription className="text-xs">Essential business metrics</CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded">
-                    <span className="text-sm font-medium">Revenue per Customer</span>
-                    <span className="text-sm font-semibold">
-                      {analyticsData.customersCount > 0 
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-100">
+                    <span className="text-sm font-medium text-gray-700">Revenue per Customer</span>
+                    <span className="text-sm font-semibold text-gray-900">
+                      {analyticsData.customersCount > 0
                         ? formatCurrency(analyticsData.totalRevenue / analyticsData.customersCount)
                         : formatCurrency(0)
                       }
                     </span>
                   </div>
-                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded">
-                    <span className="text-sm font-medium">Orders per Customer</span>
-                    <span className="text-sm font-semibold">
-                      {analyticsData.customersCount > 0 
+                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-100">
+                    <span className="text-sm font-medium text-gray-700">Orders per Customer</span>
+                    <span className="text-sm font-semibold text-gray-900">
+                      {analyticsData.customersCount > 0
                         ? (analyticsData.totalOrders / analyticsData.customersCount).toFixed(1)
                         : '0'
                       }
                     </span>
                   </div>
-                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded">
-                    <span className="text-sm font-medium">Business Valuation</span>
-                    <span className="text-sm font-semibold">{formatCurrency(analyticsData.businessValuation)}</span>
+                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-100">
+                    <span className="text-sm font-medium text-gray-700">Business Valuation</span>
+                    <span className="text-sm font-semibold text-gray-900">{formatCurrency(analyticsData.businessValuation)}</span>
                   </div>
-                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded">
-                    <span className="text-sm font-medium">Data Quality Score</span>
+                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-100">
+                    <span className="text-sm font-medium text-gray-700">Data Quality</span>
                     <div className="flex items-center gap-1">
                       <Award className="h-4 w-4 text-green-600" />
                       <span className="text-sm font-semibold text-green-600">100%</span>
@@ -461,46 +531,46 @@ export default function Analytics() {
               </CardContent>
             </Card>
 
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Activity className="h-5 w-5" />
+            <Card className="rounded-lg shadow-sm border-gray-200">
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <Activity className="h-5 w-5 text-indigo-600" />
                   Business Health
                 </CardTitle>
-                <CardDescription>Overall business performance</CardDescription>
+                <CardDescription className="text-xs">Overall business performance</CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="space-y-4">
-                  <div className="p-4 bg-green-50 rounded-lg">
+                <div className="space-y-3">
+                  <div className="p-4 bg-green-50 rounded-lg border border-green-200">
                     <div className="flex items-center gap-2 mb-2">
-                      <TrendingUp className="h-5 w-5 text-green-600" />
-                      <span className="font-medium text-green-800">Revenue Trend</span>
+                      <TrendingUp className="h-4 w-4 text-green-600" />
+                      <span className="font-medium text-green-800 text-sm">Revenue Trend</span>
                     </div>
                     <p className="text-sm text-green-700">
                       {analyticsData.revenueGrowth >= 0 ? 'Growing' : 'Declining'} at {Math.abs(analyticsData.revenueGrowth).toFixed(1)}% monthly rate
                     </p>
                   </div>
-                  
-                  <div className="p-4 bg-blue-50 rounded-lg">
+
+                  <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
                     <div className="flex items-center gap-2 mb-2">
-                      <Users className="h-5 w-5 text-blue-600" />
-                      <span className="font-medium text-blue-800">Customer Base</span>
+                      <Users className="h-4 w-4 text-blue-600" />
+                      <span className="font-medium text-blue-800 text-sm">Customer Base</span>
                     </div>
                     <p className="text-sm text-blue-700">
-                      {analyticsData.customersCount > 0 
-                        ? `${analyticsData.customersCount} active customers with avg ${formatCurrency(analyticsData.averageOrderValue)} orders`
+                      {analyticsData.customersCount > 0
+                        ? `${analyticsData.customersCount} active customers`
                         : 'Ready to acquire first customers'
                       }
                     </p>
                   </div>
-                  
-                  <div className="p-4 bg-purple-50 rounded-lg">
+
+                  <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
                     <div className="flex items-center gap-2 mb-2">
-                      <Building2 className="h-5 w-5 text-purple-600" />
-                      <span className="font-medium text-purple-800">Business Value</span>
+                      <Building2 className="h-4 w-4 text-purple-600" />
+                      <span className="font-medium text-purple-800 text-sm">Business Value</span>
                     </div>
                     <p className="text-sm text-purple-700">
-                      Estimated at {formatCurrency(analyticsData.businessValuation)} based on revenue performance
+                      {formatCurrency(analyticsData.businessValuation)}
                     </p>
                   </div>
                 </div>
