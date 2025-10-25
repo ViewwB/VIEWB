@@ -212,9 +212,9 @@ export default function Products() {
       {filteredProducts.length > 0 ? (
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-6">
           {filteredProducts.map((product) => (
-            <Card key={product.id} className="rounded-lg shadow-sm border-gray-200 hover:shadow-md transition-shadow overflow-hidden flex flex-col">
+            <Card key={product.id} className="rounded-2xl shadow-sm border-gray-200 hover:shadow-md transition-shadow overflow-hidden flex flex-col">
               {/* Product Image Placeholder */}
-              <div className="w-full aspect-square bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center relative">
+              <div className="w-full aspect-square bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center relative rounded-t-2xl">
                 <Package className="w-8 h-8 sm:w-10 sm:h-10 text-gray-400" />
                 <div className="absolute top-2 right-2">
                   {getStatusBadge(product)}
@@ -222,7 +222,7 @@ export default function Products() {
               </div>
 
               {/* Product Info */}
-              <CardContent className="p-3 flex-1 flex flex-col">
+              <CardContent className="p-4 flex-1 flex flex-col">
                 {/* Product Name */}
                 <h3 className="text-sm font-semibold text-gray-900 line-clamp-2 mb-1">
                   {product.name}
