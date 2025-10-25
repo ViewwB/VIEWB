@@ -218,10 +218,10 @@ export default function Dashboard() {
               </div>
             </div>
             
-            <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
+            <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
               {/* Business-specific modules */}
-              <div className="mb-4">
-                <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+              <div className="mb-3">
+                <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 px-1">
                   {getBusinessTypeConfig(business.type).name}
                 </h3>
                 {getBusinessModules(business.type, user.role).slice(0, 5).map((module) => {
@@ -230,11 +230,11 @@ export default function Dashboard() {
                     <Link
                       key={module.id}
                       to={module.path}
-                      className="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors group"
+                      className="flex items-center gap-2 px-2 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors group"
                     >
-                      <IconComponent className="w-5 h-5" />
-                      <span className="text-sm font-medium">{module.title}</span>
-                      <ChevronRight className="w-4 h-4 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <IconComponent className="w-4 h-4 flex-shrink-0" />
+                      <span className="text-xs sm:text-sm font-medium truncate">{module.title}</span>
+                      <ChevronRight className="w-3 h-3 ml-auto opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
                     </Link>
                   );
                 })}
@@ -242,40 +242,40 @@ export default function Dashboard() {
 
               {/* Staff Management Section */}
               {(permissions.hasPermission('manage_team') || permissions.hasPermission('hrAndStaffAttendance')) && (
-                <div className="mb-4">
-                  <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                <div className="mb-3">
+                  <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 px-1">
                     Staff Management
                   </h3>
 
                   {permissions.hasPermission('manage_team') && (
                     <Link
                       to={ROUTES.staff}
-                      className="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors group"
+                      className="flex items-center gap-2 px-2 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors group"
                     >
-                      <Users className="w-5 h-5" />
-                      <span className="text-sm font-medium">Staff Directory</span>
-                      <ChevronRight className="w-4 h-4 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <Users className="w-4 h-4 flex-shrink-0" />
+                      <span className="text-xs sm:text-sm font-medium truncate">Staff Directory</span>
+                      <ChevronRight className="w-3 h-3 ml-auto opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
                     </Link>
                   )}
 
                   {(permissions.hasPermission('financialReports') || permissions.userRole === 'sales_staff') && (
                     <Link
                       to={ROUTES.staffCommission}
-                      className="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors group"
+                      className="flex items-center gap-2 px-2 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors group"
                     >
-                      <Package className="w-5 h-5" />
-                      <span className="text-sm font-medium">Sales Commission</span>
-                      <ChevronRight className="w-4 h-4 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <Package className="w-4 h-4 flex-shrink-0" />
+                      <span className="text-xs sm:text-sm font-medium truncate">Sales Commission</span>
+                      <ChevronRight className="w-3 h-3 ml-auto opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
                     </Link>
                   )}
 
                   <Link
                     to={ROUTES.staffAttendance}
-                    className="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors group"
+                    className="flex items-center gap-2 px-2 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors group"
                   >
-                    <Clock className="w-5 h-5" />
-                    <span className="text-sm font-medium">Staff Attendance</span>
-                    <ChevronRight className="w-4 h-4 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <Clock className="w-4 h-4 flex-shrink-0" />
+                    <span className="text-xs sm:text-sm font-medium truncate">Staff Attendance</span>
+                    <ChevronRight className="w-3 h-3 ml-auto opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
                   </Link>
 
                   {permissions.hasPermission('performanceDashboard') && (
@@ -283,14 +283,14 @@ export default function Dashboard() {
                     to={isPremium ? ROUTES.staffLeaderboard : "#"}
                     onClick={(e) => { if (!isPremium) e.preventDefault(); }}
                     aria-disabled={!isPremium}
-                    className={`flex items-center space-x-3 px-3 py-2 rounded-lg transition-colors group ${!isPremium ? 'text-gray-400 cursor-not-allowed' : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'}`}
+                    className={`flex items-center gap-2 px-2 py-2 rounded-lg transition-colors group ${!isPremium ? 'text-gray-400 cursor-not-allowed' : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'}`}
                   >
-                    <Trophy className="w-5 h-5" />
-                    <span className="text-sm font-medium flex items-center gap-2">
+                    <Trophy className="w-4 h-4 flex-shrink-0" />
+                    <span className="text-xs sm:text-sm font-medium truncate flex items-center gap-1">
                       Staff Leaderboard
-                      {!isPremium && <Crown className="w-3 h-3 text-yellow-600" aria-label="Premium" />}
+                      {!isPremium && <Crown className="w-3 h-3 text-yellow-600 flex-shrink-0" aria-label="Premium" />}
                     </span>
-                    <ChevronRight className="w-4 h-4 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <ChevronRight className="w-3 h-3 ml-auto opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
                   </Link>
                   )}
 
@@ -298,47 +298,47 @@ export default function Dashboard() {
                     to={isPremium ? ROUTES.tasksAssignment : "#"}
                     onClick={(e) => { if (!isPremium) e.preventDefault(); }}
                     aria-disabled={!isPremium}
-                    className={`flex items-center space-x-3 px-3 py-2 rounded-lg transition-colors group ${!isPremium ? 'text-gray-400 cursor-not-allowed' : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'}`}
+                    className={`flex items-center gap-2 px-2 py-2 rounded-lg transition-colors group ${!isPremium ? 'text-gray-400 cursor-not-allowed' : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'}`}
                   >
-                    <UserCheck className="w-5 h-5" />
-                    <span className="text-sm font-medium flex items-center gap-2">
+                    <UserCheck className="w-4 h-4 flex-shrink-0" />
+                    <span className="text-xs sm:text-sm font-medium truncate flex items-center gap-1">
                       Task Assignment
-                      {!isPremium && <Crown className="w-3 h-3 text-yellow-600" aria-label="Premium" />}
+                      {!isPremium && <Crown className="w-3 h-3 text-yellow-600 flex-shrink-0" aria-label="Premium" />}
                     </span>
-                    <ChevronRight className="w-4 h-4 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <ChevronRight className="w-3 h-3 ml-auto opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
                   </Link>
 
                   <Link
                     to={isPremium ? ROUTES.staffSupport : "#"}
                     onClick={(e) => { if (!isPremium) e.preventDefault(); }}
                     aria-disabled={!isPremium}
-                    className={`flex items-center space-x-3 px-3 py-2 rounded-lg transition-colors group ${!isPremium ? 'text-gray-400 cursor-not-allowed' : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'}`}
+                    className={`flex items-center gap-2 px-2 py-2 rounded-lg transition-colors group ${!isPremium ? 'text-gray-400 cursor-not-allowed' : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'}`}
                   >
-                    <HelpCircle className="w-5 h-5" />
-                    <span className="text-sm font-medium flex items-center gap-2">
+                    <HelpCircle className="w-4 h-4 flex-shrink-0" />
+                    <span className="text-xs sm:text-sm font-medium truncate flex items-center gap-1">
                       Support Tickets
-                      {!isPremium && <Crown className="w-3 h-3 text-yellow-600" aria-label="Premium" />}
+                      {!isPremium && <Crown className="w-3 h-3 text-yellow-600 flex-shrink-0" aria-label="Premium" />}
                     </span>
-                    <ChevronRight className="w-4 h-4 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <ChevronRight className="w-3 h-3 ml-auto opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
                   </Link>
 
                   <Link
                     to={ROUTES.chat}
-                    className="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors group"
+                    className="flex items-center gap-2 px-2 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors group"
                   >
-                    <MessageCircle className="w-5 h-5" />
-                    <span className="text-sm font-medium">Internal Chat</span>
-                    <ChevronRight className="w-4 h-4 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <MessageCircle className="w-4 h-4 flex-shrink-0" />
+                    <span className="text-xs sm:text-sm font-medium truncate">Internal Chat</span>
+                    <ChevronRight className="w-3 h-3 ml-auto opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
                   </Link>
 
                   {permissions.hasPermission('performanceDashboard') && (
                     <Link
                       to={ROUTES.staffPerformance}
-                      className="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors group"
+                      className="flex items-center gap-2 px-2 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors group"
                     >
-                      <TrendingUp className="w-5 h-5" />
-                      <span className="text-sm font-medium">Performance Reports</span>
-                      <ChevronRight className="w-4 h-4 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <TrendingUp className="w-4 h-4 flex-shrink-0" />
+                      <span className="text-xs sm:text-sm font-medium truncate">Performance Reports</span>
+                      <ChevronRight className="w-3 h-3 ml-auto opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
                     </Link>
                   )}
                 </div>
@@ -347,7 +347,7 @@ export default function Dashboard() {
               {/* Core modules */}
               {dashboardConfig && (
                 <div>
-                  <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                  <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 px-1">
                     Core Features
                   </h3>
                   {dashboardConfig.primaryWidgets.map((module) => {
@@ -356,21 +356,21 @@ export default function Dashboard() {
                       <Link
                         key={module.id}
                         to={module.path}
-                        className="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors group"
+                        className="flex items-center gap-2 px-2 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors group"
                       >
-                        <IconComponent className="w-5 h-5" />
-                        <span className="text-sm font-medium">{module.title}</span>
-                        <ChevronRight className="w-4 h-4 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <IconComponent className="w-4 h-4 flex-shrink-0" />
+                        <span className="text-xs sm:text-sm font-medium truncate">{module.title}</span>
+                        <ChevronRight className="w-3 h-3 ml-auto opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
                       </Link>
                     );
                   })}
                   <Link
                     to={ROUTES.account}
-                    className="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors group"
+                    className="flex items-center gap-2 px-2 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors group"
                   >
-                    <PieChart className="w-5 h-5" />
-                    <span className="text-sm font-medium">Account</span>
-                    <ChevronRight className="w-4 h-4 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <PieChart className="w-4 h-4 flex-shrink-0" />
+                    <span className="text-xs sm:text-sm font-medium truncate">Account</span>
+                    <ChevronRight className="w-3 h-3 ml-auto opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
                   </Link>
                 </div>
               )}
