@@ -181,13 +181,13 @@ export default function Analytics() {
   const recentSales = getRecentSalesData();
 
   return (
-    <div className="p-6 space-y-6 pb-20">
+    <div className="container-responsive pb-sticky">
       {/* Header */}
       <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-4">
-        <div>
+        <div className="flex-col-safe">
           <BackButton className="mb-4" />
-          <h1 className="text-3xl font-bold text-gray-900">Business Analytics</h1>
-          <p className="text-gray-600 mt-1">
+          <h1 className="text-2xl font-bold text-gray-900">Business Analytics</h1>
+          <p className="text-sm md:text-base text-gray-600 mt-2">
             Real-time insights into your {permissions.businessType?.toLowerCase() || 'business'} performance
           </p>
           <div className="flex items-center gap-2 mt-2">
@@ -201,7 +201,7 @@ export default function Analytics() {
           </div>
         </div>
         
-        <div className="flex items-center space-x-3">
+        <div className="flex flex-wrap items-center gap-2 md:gap-3">
           <select
             value={selectedTimeframe}
             onChange={(e) => setSelectedTimeframe(e.target.value)}
@@ -224,7 +224,7 @@ export default function Analytics() {
       </div>
 
       {/* Key Metrics */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid-cards">
         <Card className="bg-gradient-to-r from-blue-500 to-blue-600 text-white border-0">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-blue-100">Total Revenue</CardTitle>
