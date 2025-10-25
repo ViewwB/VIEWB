@@ -276,10 +276,10 @@ export default function Inventory() {
       </div>
 
       <Tabs defaultValue="products" className="space-y-6">
-        <TabsList className="grid grid-cols-3 sm:grid-cols-3 gap-2">
-          <TabsTrigger value="products">All Products</TabsTrigger>
-          <TabsTrigger value="lowstock">Low Stock ({lowStockCount})</TabsTrigger>
-          <TabsTrigger value="outofstock">Out of Stock ({outOfStockCount})</TabsTrigger>
+        <TabsList className="grid grid-cols-3 gap-2 mb-6">
+          <TabsTrigger value="products" className="text-xs sm:text-sm">All Products</TabsTrigger>
+          <TabsTrigger value="lowstock" className="text-xs sm:text-sm">Low Stock ({lowStockCount})</TabsTrigger>
+          <TabsTrigger value="outofstock" className="text-xs sm:text-sm">Out of Stock ({outOfStockCount})</TabsTrigger>
         </TabsList>
 
         {/* All Products Tab */}
