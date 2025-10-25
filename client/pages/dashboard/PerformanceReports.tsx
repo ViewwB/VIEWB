@@ -412,7 +412,7 @@ ${staff.name} (${staff.role})
 
       {/* Team Overview Metrics */}
       {teamMetrics && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid-cards">
           <Card className="bg-gradient-to-r from-blue-500 to-blue-600 text-white border-0">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium text-blue-100">Team Size</CardTitle>
