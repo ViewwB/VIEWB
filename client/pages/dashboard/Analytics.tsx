@@ -194,50 +194,50 @@ export default function Analytics() {
           </div>
         </div>
 
-        {/* Filter Bar */}
+        {/* Filter Bar - Pill buttons 40-44px tall, radius 12px */}
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setSelectedTimeframe('7d')}
-            className={`px-4 py-2.5 rounded-full text-sm font-medium transition-all ${
+            className={`h-11 px-4 rounded-lg text-sm font-medium transition-all flex items-center ${
               selectedTimeframe === '7d'
                 ? 'bg-blue-600 text-white shadow-md'
                 : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
             }`}
           >
-            <Calendar className="w-4 h-4 inline mr-1.5" />
+            <Calendar className="w-[18px] h-[18px] mr-2" />
             Last 7 days
           </button>
           <button
             onClick={() => setSelectedTimeframe('30d')}
-            className={`px-4 py-2.5 rounded-full text-sm font-medium transition-all ${
+            className={`h-11 px-4 rounded-lg text-sm font-medium transition-all flex items-center ${
               selectedTimeframe === '30d'
                 ? 'bg-blue-600 text-white shadow-md'
                 : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
             }`}
           >
-            <Calendar className="w-4 h-4 inline mr-1.5" />
+            <Calendar className="w-[18px] h-[18px] mr-2" />
             Last 30 days
           </button>
           <button
             onClick={() => setSelectedTimeframe('90d')}
-            className={`px-4 py-2.5 rounded-full text-sm font-medium transition-all ${
+            className={`h-11 px-4 rounded-lg text-sm font-medium transition-all flex items-center ${
               selectedTimeframe === '90d'
                 ? 'bg-blue-600 text-white shadow-md'
                 : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
             }`}
           >
-            <Calendar className="w-4 h-4 inline mr-1.5" />
+            <Calendar className="w-[18px] h-[18px] mr-2" />
             Last 90 days
           </button>
           <button
             onClick={() => setSelectedTimeframe('1y')}
-            className={`px-4 py-2.5 rounded-full text-sm font-medium transition-all ${
+            className={`h-11 px-4 rounded-lg text-sm font-medium transition-all flex items-center ${
               selectedTimeframe === '1y'
                 ? 'bg-blue-600 text-white shadow-md'
                 : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
             }`}
           >
-            <Calendar className="w-4 h-4 inline mr-1.5" />
+            <Calendar className="w-[18px] h-[18px] mr-2" />
             Last year
           </button>
           <div className="flex-1 sm:flex-initial flex gap-2 ml-auto">
