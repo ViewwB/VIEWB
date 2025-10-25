@@ -1,21 +1,22 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { 
-  ShoppingCart, 
-  Plus, 
-  Search, 
-  Filter, 
-  Eye, 
+import {
+  ShoppingCart,
+  Plus,
+  Search,
+  Filter,
+  Eye,
   Edit,
   Truck,
   Clock,
   CheckCircle,
   AlertCircle,
   Package,
-  Calendar
+  Calendar,
+  ArrowRight
 } from 'lucide-react';
 import { usePermissions } from '@/lib/permissions';
 import { dataManager } from '@/lib/data-manager';
