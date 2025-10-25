@@ -130,30 +130,29 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen bg-gray-50 overflow-x-hidden">
       {/* Header */}
-      <header className="bg-white shadow-sm border-b sticky top-0 z-50 safe-top">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16 max-w-full overflow-x-hidden">
-            <div className="flex items-center space-x-4">
+      <header className="bg-white shadow-sm border-b sticky top-0 z-50 safe-top h-14 flex items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <div className="flex justify-between items-center h-full max-w-full">
+            <div className="flex items-center gap-3 min-w-0">
               <button
                 onClick={() => setSidebarOpen(!sidebarOpen)}
-                className="lg:hidden p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100"
+                className="lg:hidden h-11 w-11 flex items-center justify-center rounded-lg text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-primary/30 transition-all active:scale-[.99]"
+                aria-label="Toggle sidebar"
               >
-                {sidebarOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
-              
-              <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center">
+
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center flex-shrink-0">
                   <PieChart className="w-5 h-5 text-white" />
                 </div>
-                <div>
-                  <span className="text-xl font-bold text-gray-900 truncate-safe max-w-[60vw] sm:max-w-[50vw]">
-                    {business.name}
-                  </span>
-                </div>
+                <span className="text-lg font-semibold text-gray-900 truncate max-w-[calc(100vw-120px)] sm:max-w-xs">
+                  {business.name}
+                </span>
               </div>
             </div>
-            
-            <div className="flex items-center space-x-4">
+
+            <div className="flex items-center gap-2">
               {/* Command Palette Trigger */}
               <Button
                 variant="outline"
@@ -168,9 +167,10 @@ export default function Dashboard() {
               {/* Mobile search button */}
               <Button
                 variant="ghost"
-                size="sm"
+                size="icon"
                 onClick={() => setCommandPaletteOpen(true)}
                 className="sm:hidden"
+                aria-label="Search"
               >
                 <Search className="w-5 h-5" />
               </Button>
@@ -185,18 +185,18 @@ export default function Dashboard() {
               {/* Notifications */}
               <div className="shrink-0"><NotificationsInbox /></div>
 
-              <div className="flex items-center space-x-2">
-                <div className="w-8 h-8 bg-gradient-to-br from-gray-100 to-gray-200 rounded-full flex items-center justify-center">
+              <div className="hidden sm:flex items-center gap-2">
+                <div className="w-8 h-8 bg-gradient-to-br from-gray-100 to-gray-200 rounded-lg flex items-center justify-center flex-shrink-0">
                   {permissions.isOwner ? <Crown className="w-4 h-4 text-yellow-600" /> : <User className="w-4 h-4 text-gray-600" />}
                 </div>
-                <div className="hidden sm:block text-right">
-                  <p className="text-sm font-medium text-gray-900">{user.name}</p>
+                <div className="text-right min-w-0">
+                  <p className="text-sm font-medium text-gray-900 truncate">{user.name}</p>
                   <p className="text-xs text-gray-500">{permissions.userRole}</p>
                 </div>
               </div>
-              
-              <Button variant="ghost" size="sm" onClick={handleLogout}>
-                <LogOut className="w-4 h-4" />
+
+              <Button variant="ghost" size="icon" onClick={handleLogout} aria-label="Logout">
+                <LogOut className="w-5 h-5" />
               </Button>
             </div>
           </div>
