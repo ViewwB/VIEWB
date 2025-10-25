@@ -336,7 +336,7 @@ export default function AddRawMaterialModal({ isOpen, onClose, onAdd }: AddRawMa
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-w-4xl max-h-[80vh] overflow-hidden flex flex-col">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Factory className="w-5 h-5 text-blue-600" />
@@ -347,6 +347,7 @@ export default function AddRawMaterialModal({ isOpen, onClose, onAdd }: AddRawMa
           </DialogDescription>
         </DialogHeader>
 
+        <DialogBody>
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Basic Information */}
           <Card>
@@ -838,15 +839,17 @@ export default function AddRawMaterialModal({ isOpen, onClose, onAdd }: AddRawMa
             />
           </div>
 
-          <DialogFooter className="flex gap-3">
-            <Button type="button" variant="outline" onClick={() => { resetForm(); onClose(); }}>
-              Cancel
-            </Button>
-            <Button type="submit" disabled={loading} className="min-w-32">
-              {loading ? 'Adding...' : 'Add Raw Material'}
-            </Button>
-          </DialogFooter>
         </form>
+        </DialogBody>
+
+        <DialogFooter className="flex gap-3">
+          <Button type="button" variant="outline" onClick={() => { resetForm(); onClose(); }}>
+            Cancel
+          </Button>
+          <Button type="submit" onClick={handleSubmit} disabled={loading} className="min-w-32">
+            {loading ? 'Adding...' : 'Add Raw Material'}
+          </Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );
