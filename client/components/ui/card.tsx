@@ -9,7 +9,7 @@ const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "rounded-xl border bg-card text-card-foreground shadow-sm transition-shadow duration-200 hover:shadow-md min-h-[120px] overflow-hidden touch-manipulation",
+      "rounded-xl border bg-card text-card-foreground shadow-sm hover:shadow-md transition-shadow duration-200 overflow-hidden touch-manipulation",
       className,
     )}
     {...props}
@@ -23,7 +23,7 @@ const CardHeader = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("flex flex-col space-y-2 p-4 sm:p-5 md:p-6 min-w-0", className)}
+    className={cn("flex flex-col space-y-2 p-5 min-w-0", className)}
     {...props}
   />
 ));
@@ -36,7 +36,7 @@ const CardTitle = React.forwardRef<
   <h3
     ref={ref}
     className={cn(
-      "text-lg sm:text-xl md:text-2xl font-semibold leading-tight tracking-tight line-clamp-2 min-w-0",
+      "text-lg md:text-xl font-semibold leading-tight tracking-tight min-w-0 break-words",
       className,
     )}
     {...props}
@@ -50,7 +50,7 @@ const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn("text-sm text-muted-foreground line-clamp-2 min-w-0", className)}
+    className={cn("text-sm text-muted-foreground min-w-0 break-words", className)}
     {...props}
   />
 ));
@@ -60,7 +60,7 @@ const CardContent = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => (
-  <div ref={ref} className={cn("p-4 pt-0 sm:p-5 sm:pt-0 md:p-6 md:pt-0 min-w-0", className)} {...props} />
+  <div ref={ref} className={cn("p-5 pt-0 min-w-0", className)} {...props} />
 ));
 CardContent.displayName = "CardContent";
 
@@ -70,7 +70,7 @@ const CardFooter = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("flex items-center p-5 pt-0 md:p-6", className)}
+    className={cn("flex items-center p-5 pt-0", className)}
     {...props}
   />
 ));
