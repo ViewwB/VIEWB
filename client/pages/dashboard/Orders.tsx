@@ -131,13 +131,13 @@ export default function Orders() {
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="container-responsive pb-sticky">
       {/* Header */}
-      <div className="flex justify-between items-center">
-        <div>
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div className="flex-col-safe">
           <BackButton className="mb-4" />
-          <h1 className="text-3xl font-bold text-gray-900">Order Management</h1>
-          <p className="text-gray-600 mt-1">
+          <h2 className="text-2xl font-bold text-gray-900">Order Management</h2>
+          <p className="text-sm md:text-base text-gray-600 mt-2">
             Track and manage customer orders
           </p>
         </div>
@@ -151,7 +151,7 @@ export default function Orders() {
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid-cards">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Orders</CardTitle>
