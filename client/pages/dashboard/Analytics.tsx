@@ -339,82 +339,105 @@ export default function Analytics() {
 
       {/* Charts and Detailed Analytics */}
       <Tabs defaultValue="overview" className="w-full">
-        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 gap-2">
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="revenue">Revenue</TabsTrigger>
-          <TabsTrigger value="customers">Customers</TabsTrigger>
-          <TabsTrigger value="performance">Performance</TabsTrigger>
+        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 gap-2 mb-6">
+          <TabsTrigger value="overview" className="text-xs sm:text-sm">Overview</TabsTrigger>
+          <TabsTrigger value="revenue" className="text-xs sm:text-sm">Revenue</TabsTrigger>
+          <TabsTrigger value="customers" className="text-xs sm:text-sm">Customers</TabsTrigger>
+          <TabsTrigger value="performance" className="text-xs sm:text-sm">Performance</TabsTrigger>
         </TabsList>
 
         <TabsContent value="overview" className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <BarChart3 className="h-5 w-5" />
+            <Card className="rounded-lg shadow-sm border-gray-200">
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <BarChart3 className="h-5 w-5 text-blue-600" />
                   Revenue Trends
                 </CardTitle>
-                <CardDescription>Monthly sales performance</CardDescription>
+                <CardDescription className="text-xs">Monthly sales performance</CardDescription>
               </CardHeader>
               <CardContent>
                 {recentSales.length > 0 ? (
-                  <div className="space-y-4">
+                  <div className="space-y-3">
                     {recentSales.map((sale, index) => (
-                      <div key={index} className="flex justify-between items-center p-3 bg-gray-50 rounded">
-                        <span className="text-sm font-medium">{sale.month}</span>
+                      <div key={index} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-100">
+                        <span className="text-sm font-medium text-gray-700">{sale.month}</span>
                         <div className="text-right">
-                          <div className="text-sm font-semibold">{formatCurrency(sale.revenue)}</div>
+                          <div className="text-sm font-semibold text-gray-900">{formatCurrency(sale.revenue)}</div>
                           <div className="text-xs text-gray-500">{sale.orders} orders</div>
                         </div>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <div className="text-center text-gray-500 py-8">
-                    <BarChart3 className="h-12 w-12 mx-auto mb-4 text-gray-400" />
-                    <p>No sales data yet</p>
+                  <div className="text-center text-gray-500 py-12">
+                    <BarChart3 className="h-12 w-12 mx-auto mb-4 text-gray-300" />
+                    <p className="font-medium mb-1">No sales data yet</p>
                     <p className="text-sm">Start adding sales to see revenue trends</p>
                   </div>
                 )}
               </CardContent>
             </Card>
 
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <TrendingUp className="h-5 w-5" />
+            <Card className="rounded-lg shadow-sm border-gray-200">
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <TrendingUp className="h-5 w-5 text-green-600" />
                   Growth Metrics
                 </CardTitle>
-                <CardDescription>Month-over-month growth</CardDescription>
+                <CardDescription className="text-xs">Month-over-month growth</CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded">
-                    <span className="text-sm font-medium">Revenue Growth</span>
-                    <div className={`flex items-center gap-1 px-2 py-1 rounded text-xs ${revenueGrowth.bgColor}`}>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-100">
+                    <span className="text-sm font-medium text-gray-700">Revenue Growth</span>
+                    <div className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium ${revenueGrowth.bgColor}`}>
                       <revenueGrowth.icon className={`h-3 w-3 ${revenueGrowth.color}`} />
                       <span className={revenueGrowth.color}>{revenueGrowth.value}</span>
                     </div>
                   </div>
-                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded">
-                    <span className="text-sm font-medium">Order Growth</span>
-                    <div className={`flex items-center gap-1 px-2 py-1 rounded text-xs ${orderGrowth.bgColor}`}>
+                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-100">
+                    <span className="text-sm font-medium text-gray-700">Order Growth</span>
+                    <div className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium ${orderGrowth.bgColor}`}>
                       <orderGrowth.icon className={`h-3 w-3 ${orderGrowth.color}`} />
                       <span className={orderGrowth.color}>{orderGrowth.value}</span>
                     </div>
                   </div>
-                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded">
-                    <span className="text-sm font-medium">Avg Order Value</span>
-                    <span className="text-sm font-semibold">{formatCurrency(analyticsData.averageOrderValue)}</span>
+                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-100">
+                    <span className="text-sm font-medium text-gray-700">Avg Order Value</span>
+                    <span className="text-sm font-semibold text-gray-900">{formatCurrency(analyticsData.averageOrderValue)}</span>
                   </div>
-                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded">
-                    <span className="text-sm font-medium">Customer Count</span>
-                    <span className="text-sm font-semibold">{analyticsData.customersCount}</span>
+                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-100">
+                    <span className="text-sm font-medium text-gray-700">Customer Count</span>
+                    <span className="text-sm font-semibold text-gray-900">{analyticsData.customersCount}</span>
                   </div>
                 </div>
               </CardContent>
             </Card>
           </div>
+
+          {/* Insights Card */}
+          <Card className="rounded-lg shadow-sm border-l-4 border-l-blue-500 border-gray-200 bg-gradient-to-r from-blue-50 to-transparent">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm font-semibold text-gray-900">Key Insights</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-2 text-sm text-gray-700">
+                <li className="flex items-start gap-2">
+                  <span className="text-blue-600 font-bold mt-0.5">•</span>
+                  <span>Your business is performing {analyticsData.revenueGrowth >= 0 ? 'well' : 'below'} expectations with {analyticsData.revenueGrowth}% monthly growth</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-blue-600 font-bold mt-0.5">•</span>
+                  <span>{analyticsData.customersCount} active customers contributing to your revenue stream</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-blue-600 font-bold mt-0.5">•</span>
+                  <span>Average order value is {formatCurrency(analyticsData.averageOrderValue)} with {analyticsData.totalOrders} total orders</span>
+                </li>
+              </ul>
+            </CardContent>
+          </Card>
         </TabsContent>
 
         <TabsContent value="customers" className="space-y-6">
