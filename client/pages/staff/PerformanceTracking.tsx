@@ -271,7 +271,7 @@ export default function PerformanceTracking() {
 
         <TabsContent value="overview" className="space-y-6">
           {/* Performance Summary Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid-cards">
             {performanceData.map((metrics) => (
               <Card key={metrics.staffId} className="hover:shadow-lg transition-shadow">
                 <CardHeader className="pb-3">
