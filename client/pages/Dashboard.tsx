@@ -379,47 +379,49 @@ export default function Dashboard() {
         </aside>
 
         {/* Main content */}
-        <main className="flex-1 lg:ml-0">
-          <div className="max-w-7xl mx-auto p-6">
+        <main className="flex-1 lg:ml-0 safe-bottom">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-12">
             {/* Welcome Section */}
             <div className="mb-8">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <h1 className="text-3xl font-bold text-gray-900">
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                <div className="flex-1 min-w-0">
+                  <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 truncate">
                     Welcome back, {user.name}
                   </h1>
-                  <p className="text-gray-600 mt-1 flex items-center gap-2">
-                    <Calendar className="w-4 h-4" />
-                    {new Date().toLocaleDateString('en-US', { 
-                      weekday: 'long', 
-                      year: 'numeric', 
-                      month: 'long', 
-                      day: 'numeric' 
-                    })}
+                  <p className="text-sm sm:text-base text-gray-600 mt-2 sm:mt-1 flex items-center gap-2 flex-wrap">
+                    <Calendar className="w-4 h-4 flex-shrink-0" />
+                    <span className="truncate">
+                      {new Date().toLocaleDateString('en-US', {
+                        weekday: 'long',
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                      })}
+                    </span>
                   </p>
-                  <p className="text-sm text-gray-500 mt-1">
+                  <p className="text-xs sm:text-sm text-gray-500 mt-2 sm:mt-1 truncate">
                     Managing your {permissions.businessType.toLowerCase()} business
                   </p>
                 </div>
-                
-                <div className="mt-4 sm:mt-0 flex items-center space-x-2">
+
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-shrink-0 w-full sm:w-auto">
                   {/* Owner Analytics Button */}
                   {permissions.isOwner && (
-                    <Link to={ROUTES.ownerAnalytics}>
+                    <Link to={ROUTES.ownerAnalytics} className="flex-1 sm:flex-none">
                       <Button
                         variant="default"
-                        size="sm"
-                        className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700"
+                        size="default"
+                        className="w-full sm:w-auto bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700"
                       >
-                        <TrendingUp className="w-4 h-4 mr-2" />
+                        <TrendingUp className="w-5 h-5" />
                         Analytics
                       </Button>
                     </Link>
                   )}
 
-                  <div className="flex items-center gap-2 text-sm text-gray-500">
-                    <Clock className="w-4 h-4" />
-                    Online now
+                  <div className="flex items-center gap-2 text-xs sm:text-sm text-gray-500 justify-center sm:justify-start px-3 py-2 sm:py-0">
+                    <Clock className="w-4 h-4 flex-shrink-0" />
+                    <span className="truncate">Online now</span>
                   </div>
                 </div>
               </div>
@@ -432,11 +434,11 @@ export default function Dashboard() {
                 <Card className="bg-gradient-to-r from-blue-500 to-blue-600 text-white border-0">
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-sm font-medium text-blue-100">Total Revenue</CardTitle>
-                    <TrendingUp className="h-4 w-4 text-blue-200" />
+                    <TrendingUp className="h-5 w-5 text-blue-200" />
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold">₹{metrics?.totalRevenue.toFixed(2) || '0.00'}</div>
-                    <p className="text-xs text-blue-100">
+                    <div className="text-2xl font-bold truncate">₹{metrics?.totalRevenue.toFixed(2) || '0.00'}</div>
+                    <p className="text-xs text-blue-100 truncate mt-2">
                       {metrics?.monthlyGrowth ?
                         `${metrics.monthlyGrowth > 0 ? '+' : ''}${metrics.monthlyGrowth.toFixed(1)}% from last month` :
                         'Track your revenue growth'
@@ -448,11 +450,11 @@ export default function Dashboard() {
                 <Card className="bg-gradient-to-r from-green-500 to-green-600 text-white border-0">
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-sm font-medium text-green-100">Active Orders</CardTitle>
-                    <TrendingUp className="h-4 w-4 text-green-200" />
+                    <TrendingUp className="h-5 w-5 text-green-200" />
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold">0</div>
-                    <p className="text-xs text-green-100">
+                    <div className="text-2xl font-bold truncate">0</div>
+                    <p className="text-xs text-green-100 truncate mt-2">
                       No orders yet
                     </p>
                   </CardContent>
@@ -462,11 +464,11 @@ export default function Dashboard() {
                   <Card className="bg-gradient-to-r from-purple-500 to-purple-600 text-white border-0">
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                       <CardTitle className="text-sm font-medium text-purple-100">Team Members</CardTitle>
-                      <Users className="h-4 w-4 text-purple-200" />
+                      <Users className="h-5 w-5 text-purple-200" />
                     </CardHeader>
                     <CardContent>
-                      <div className="text-2xl font-bold">{metrics?.teamMembers || 0}</div>
-                      <p className="text-xs text-purple-100">
+                      <div className="text-2xl font-bold truncate">{metrics?.teamMembers || 0}</div>
+                      <p className="text-xs text-purple-100 truncate mt-2">
                         {metrics?.teamMembers ? 'Active team members' : 'No staff added yet'}
                       </p>
                     </CardContent>
@@ -475,11 +477,11 @@ export default function Dashboard() {
                   <Card className="bg-gradient-to-r from-purple-500 to-purple-600 text-white border-0">
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                       <CardTitle className="text-sm font-medium text-purple-100">Customers</CardTitle>
-                      <TrendingUp className="h-4 w-4 text-purple-200" />
+                      <TrendingUp className="h-5 w-5 text-purple-200" />
                     </CardHeader>
                     <CardContent>
-                      <div className="text-2xl font-bold">{metrics?.customerCount || 0}</div>
-                      <p className="text-xs text-purple-100">
+                      <div className="text-2xl font-bold truncate">{metrics?.customerCount || 0}</div>
+                      <p className="text-xs text-purple-100 truncate mt-2">
                         {metrics?.customerCount ? 'Total customers' : 'No customers yet'}
                       </p>
                     </CardContent>
@@ -490,11 +492,11 @@ export default function Dashboard() {
                   <Card className="bg-gradient-to-r from-orange-500 to-orange-600 text-white border-0">
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                       <CardTitle className="text-sm font-medium text-orange-100">Active Tasks</CardTitle>
-                      <UserCheck className="h-4 w-4 text-orange-200" />
+                      <UserCheck className="h-5 w-5 text-orange-200" />
                     </CardHeader>
                     <CardContent>
-                      <div className="text-2xl font-bold">{metrics?.activeTasks || 0}</div>
-                      <p className="text-xs text-orange-100">
+                      <div className="text-2xl font-bold truncate">{metrics?.activeTasks || 0}</div>
+                      <p className="text-xs text-orange-100 truncate mt-2">
                         {metrics?.activeTasks ? 'Pending completion' : 'No active tasks'}
                       </p>
                     </CardContent>
@@ -503,11 +505,11 @@ export default function Dashboard() {
                   <Card className="bg-gradient-to-r from-orange-500 to-orange-600 text-white border-0">
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                       <CardTitle className="text-sm font-medium text-orange-100">Growth Rate</CardTitle>
-                      <TrendingUp className="h-4 w-4 text-orange-200" />
+                      <TrendingUp className="h-5 w-5 text-orange-200" />
                     </CardHeader>
                     <CardContent>
-                      <div className="text-2xl font-bold">{metrics?.monthlyGrowth ? `${metrics.monthlyGrowth > 0 ? '+' : ''}${metrics.monthlyGrowth.toFixed(1)}%` : '0%'}</div>
-                      <p className="text-xs text-orange-100">
+                      <div className="text-2xl font-bold truncate">{metrics?.monthlyGrowth ? `${metrics.monthlyGrowth > 0 ? '+' : ''}${metrics.monthlyGrowth.toFixed(1)}%` : '0%'}</div>
+                      <p className="text-xs text-orange-100 truncate mt-2">
                         {metrics?.monthlyGrowth ? 'Monthly growth rate' : 'Growth will appear here'}
                       </p>
                     </CardContent>
@@ -517,7 +519,7 @@ export default function Dashboard() {
             )}
 
             {/* Business-Specific Quick Actions */}
-            <div className="mb-8">
+            <div className="mb-8 mt-10">
               <h2 className="text-xl font-semibold text-gray-900 mb-4">
                 {getBusinessTypeConfig(business.type).name} Features
               </h2>
@@ -555,39 +557,35 @@ export default function Dashboard() {
             {/* Manufacturer Production/Recipe Tabs (manufacturer only) */}
             {permissions.businessType === 'manufacturer' && (
               <div className="mb-8">
-                <h2 className="text-xl font-semibold text-gray-900 mb-4">Manufacturing</h2>
+                <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-4">Manufacturing</h2>
                 <Tabs defaultValue="production" className="w-full">
                   <TabsList className="grid grid-cols-2 w-full gap-2">
-                    <TabsTrigger value="production">Production</TabsTrigger>
-                    <TabsTrigger value="recipe">Recipe</TabsTrigger>
+                    <TabsTrigger value="production" className="h-10 text-sm">Production</TabsTrigger>
+                    <TabsTrigger value="recipe" className="h-10 text-sm">Recipe</TabsTrigger>
                   </TabsList>
                   <TabsContent value="production">
                     <Card className="border-0 shadow-md">
-                      <CardHeader>
-                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                          <div>
-                            <CardTitle className="text-lg">Plan Production</CardTitle>
-                            <CardDescription>Create production orders, assign staff, and estimate costs</CardDescription>
-                          </div>
-                          <Link to={ROUTES.manufacturerProduction}>
-                            <Button size="sm" className="w-full sm:w-auto">Open Production</Button>
-                          </Link>
+                      <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div className="flex-1 min-w-0">
+                          <CardTitle className="text-base sm:text-lg">Plan Production</CardTitle>
+                          <CardDescription>Create production orders, assign staff, and estimate costs</CardDescription>
                         </div>
+                        <Link to={ROUTES.manufacturerProduction} className="flex-shrink-0 w-full sm:w-auto">
+                          <Button size="default" className="w-full sm:w-auto">Open Production</Button>
+                        </Link>
                       </CardHeader>
                     </Card>
                   </TabsContent>
                   <TabsContent value="recipe">
                     <Card className="border-0 shadow-md">
-                      <CardHeader>
-                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                          <div>
-                            <CardTitle className="text-lg">Manage Recipes</CardTitle>
-                            <CardDescription>Define material breakdowns and live unit costs</CardDescription>
-                          </div>
-                          <Link to={ROUTES.manufacturerRecipe}>
-                            <Button size="sm" className="w-full sm:w-auto">Open Recipes</Button>
-                          </Link>
+                      <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div className="flex-1 min-w-0">
+                          <CardTitle className="text-base sm:text-lg">Manage Recipes</CardTitle>
+                          <CardDescription>Define material breakdowns and live unit costs</CardDescription>
                         </div>
+                        <Link to={ROUTES.manufacturerRecipe} className="flex-shrink-0 w-full sm:w-auto">
+                          <Button size="default" className="w-full sm:w-auto">Open Recipes</Button>
+                        </Link>
                       </CardHeader>
                     </Card>
                   </TabsContent>
@@ -597,9 +595,9 @@ export default function Dashboard() {
 
             {/* Staff Management Quick Actions */}
             {(permissions.hasPermission('manage_team') || permissions.hasPermission('hrAndStaffAttendance')) && (
-              <div className="mb-8">
+              <div className="mb-8 mt-10">
                 <h2 className="text-xl font-semibold text-gray-900 mb-4">Staff Management</h2>
-                <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
                   {permissions.hasPermission('manage_team') && (
                     <Link to={ROUTES.staff}>
                       <Card className="hover:shadow-lg transition-all duration-200 cursor-pointer group border-0 shadow-md aspect-square flex">
@@ -689,7 +687,7 @@ export default function Dashboard() {
 
             {/* Core Quick Actions */}
             {dashboardConfig && (
-              <div className="mb-8">
+              <div className="mb-8 mt-10">
                 <h2 className="text-xl font-semibold text-gray-900 mb-4">Quick Actions</h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
                   {dashboardConfig.quickActions.map((module) => {
@@ -700,7 +698,7 @@ export default function Dashboard() {
                           <CardHeader>
                             <div className="flex items-center space-x-3">
                               <div className="w-12 h-12 bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
-                                <IconComponent className="w-5 h-5 text-blue-600" />
+                                <IconComponent className="w-6 h-6 text-blue-600" />
                               </div>
                               <div>
                                 <CardTitle className="text-lg group-hover:text-blue-600 transition-colors">
@@ -732,81 +730,81 @@ export default function Dashboard() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="space-y-4">
-                  <div className="flex items-center space-x-4 p-3 rounded-lg bg-blue-50 border border-blue-100">
-                    <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
+                <div className="space-y-3 sm:space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-3 p-3 sm:p-4 rounded-[12px] bg-blue-50 border border-blue-100">
+                    <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
                       <TrendingUp className="w-5 h-5 text-white" />
                     </div>
-                    <div className="flex-1">
-                      <p className="text-sm font-medium text-gray-900 line-clamp-2">New order received</p>
-                      <p className="text-sm text-gray-500">Recent order completed</p>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium text-gray-900 truncate">New order received</p>
+                      <p className="text-xs sm:text-sm text-gray-500 truncate">Recent order completed</p>
                     </div>
-                    <div className="text-right">
+                    <div className="text-right flex-shrink-0">
                       <p className="text-xs text-gray-500">2 minutes ago</p>
-                      <Badge variant="secondary" className="text-xs">New</Badge>
+                      <Badge variant="secondary" className="text-xs mt-1">New</Badge>
                     </div>
                   </div>
 
                   {permissions.hasPermission('addEditDeleteProducts') && (
-                    <div className="flex items-center space-x-4 p-3 rounded-lg bg-green-50 border border-green-100">
-                      <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-3 p-3 sm:p-4 rounded-[12px] bg-green-50 border border-green-100">
+                      <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
                         <Package className="w-5 h-5 text-white" />
                       </div>
-                      <div className="flex-1">
-                        <p className="text-sm font-medium text-gray-900 line-clamp-2">Inventory updated</p>
-                        <p className="text-sm text-gray-500">Products updated in inventory</p>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-medium text-gray-900 truncate">Inventory updated</p>
+                        <p className="text-xs sm:text-sm text-gray-500 truncate">Products updated in inventory</p>
                       </div>
-                      <div className="text-right">
+                      <div className="text-right flex-shrink-0">
                         <p className="text-xs text-gray-500">1 hour ago</p>
-                        <Badge variant="outline" className="text-xs">Inventory</Badge>
+                        <Badge variant="outline" className="text-xs mt-1">Inventory</Badge>
                       </div>
                     </div>
                   )}
 
                   {permissions.hasPermission('hrAndStaffAttendance') && (
-                    <div className="flex items-center space-x-4 p-3 rounded-lg bg-purple-50 border border-purple-100">
-                      <div className="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-3 p-3 sm:p-4 rounded-[12px] bg-purple-50 border border-purple-100">
+                      <div className="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center flex-shrink-0">
                         <User className="w-5 h-5 text-white" />
                       </div>
-                      <div className="flex-1">
-                        <p className="text-sm font-medium text-gray-900 line-clamp-2">Team member joined</p>
-                        <p className="text-sm text-gray-500">New team member added</p>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-medium text-gray-900 truncate">Team member joined</p>
+                        <p className="text-xs sm:text-sm text-gray-500 truncate">New team member added</p>
                       </div>
-                      <div className="text-right">
+                      <div className="text-right flex-shrink-0">
                         <p className="text-xs text-gray-500">3 hours ago</p>
-                        <Badge variant="outline" className="text-xs">HR</Badge>
+                        <Badge variant="outline" className="text-xs mt-1">HR</Badge>
                       </div>
                     </div>
                   )}
 
                   {permissions.hasPermission('assignTasksOrRoutes') && (
-                    <div className="flex items-center space-x-4 p-3 rounded-lg bg-yellow-50 border border-yellow-100">
-                      <div className="w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-3 p-3 sm:p-4 rounded-[12px] bg-yellow-50 border border-yellow-100">
+                      <div className="w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center flex-shrink-0">
                         <UserCheck className="w-5 h-5 text-white" />
                       </div>
-                      <div className="flex-1">
-                        <p className="text-sm font-medium text-gray-900 line-clamp-2">Task completed</p>
-                        <p className="text-sm text-gray-500">Monthly report generated</p>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-medium text-gray-900 truncate">Task completed</p>
+                        <p className="text-xs sm:text-sm text-gray-500 truncate">Monthly report generated</p>
                       </div>
-                      <div className="text-right">
+                      <div className="text-right flex-shrink-0">
                         <p className="text-xs text-gray-500">5 hours ago</p>
-                        <Badge variant="outline" className="text-xs">Tasks</Badge>
+                        <Badge variant="outline" className="text-xs mt-1">Tasks</Badge>
                       </div>
                     </div>
                   )}
 
                   {(permissions.hasPermission('financialReports') || permissions.userRole === 'sales_staff') && (
-                    <div className="flex items-center space-x-4 p-3 rounded-lg bg-indigo-50 border border-indigo-100">
-                      <div className="w-10 h-10 bg-indigo-500 rounded-full flex items-center justify-center">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-3 p-3 sm:p-4 rounded-[12px] bg-indigo-50 border border-indigo-100">
+                      <div className="w-10 h-10 bg-indigo-500 rounded-full flex items-center justify-center flex-shrink-0">
                         <TrendingUp className="w-5 h-5 text-white" />
                       </div>
-                      <div className="flex-1">
-                        <p className="text-sm font-medium text-gray-900 line-clamp-2">Commission earned</p>
-                        <p className="text-sm text-gray-500">Commission processed for sales team</p>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-medium text-gray-900 truncate">Commission earned</p>
+                        <p className="text-xs sm:text-sm text-gray-500 truncate">Commission processed for sales team</p>
                       </div>
-                      <div className="text-right">
+                      <div className="text-right flex-shrink-0">
                         <p className="text-xs text-gray-500">1 day ago</p>
-                        <Badge variant="outline" className="text-xs">Commission</Badge>
+                        <Badge variant="outline" className="text-xs mt-1">Commission</Badge>
                       </div>
                     </div>
                   )}

@@ -1,4 +1,5 @@
 import "./global.css"
+import "@/lib/resize-observer-polyfill"
 
 import { Toaster } from "@/components/ui/toaster"
 import { createRoot } from "react-dom/client"

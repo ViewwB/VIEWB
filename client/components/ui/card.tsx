@@ -9,7 +9,7 @@ const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "rounded-lg border bg-card text-card-foreground shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden touch-manipulation active:scale-[.99]",
+      "rounded-[16px] border bg-card text-card-foreground shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden touch-manipulation active:scale-[.99]",
       className,
     )}
     {...props}
@@ -23,7 +23,7 @@ const CardHeader = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("flex flex-col gap-2 p-4 sm:p-5 min-w-0", className)}
+    className={cn("flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-4 sm:p-5 min-w-0", className)}
     {...props}
   />
 ));
@@ -36,9 +36,16 @@ const CardTitle = React.forwardRef<
   <h3
     ref={ref}
     className={cn(
-      "text-base sm:text-lg md:text-xl font-semibold leading-tight tracking-tight min-w-0 break-words",
+      "text-base sm:text-lg md:text-xl font-semibold leading-tight tracking-tight min-w-0",
       className,
     )}
+    style={{
+      overflow: 'hidden',
+      textOverflow: 'ellipsis',
+      display: '-webkit-box',
+      WebkitLineClamp: 2,
+      WebkitBoxOrient: 'vertical',
+    }}
     {...props}
   />
 ));
@@ -50,7 +57,14 @@ const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn("text-xs sm:text-sm text-muted-foreground min-w-0 break-words leading-5", className)}
+    className={cn("text-xs sm:text-sm text-muted-foreground min-w-0 leading-5", className)}
+    style={{
+      overflow: 'hidden',
+      textOverflow: 'ellipsis',
+      display: '-webkit-box',
+      WebkitLineClamp: 1,
+      WebkitBoxOrient: 'vertical',
+    }}
     {...props}
   />
 ));
