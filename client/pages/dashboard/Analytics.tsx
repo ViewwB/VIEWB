@@ -488,40 +488,40 @@ export default function Analytics() {
 
         <TabsContent value="performance" className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Target className="h-5 w-5" />
+            <Card className="rounded-lg shadow-sm border-gray-200">
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <Target className="h-5 w-5 text-red-600" />
                   Key Performance Indicators
                 </CardTitle>
-                <CardDescription>Essential business metrics</CardDescription>
+                <CardDescription className="text-xs">Essential business metrics</CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded">
-                    <span className="text-sm font-medium">Revenue per Customer</span>
-                    <span className="text-sm font-semibold">
-                      {analyticsData.customersCount > 0 
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-100">
+                    <span className="text-sm font-medium text-gray-700">Revenue per Customer</span>
+                    <span className="text-sm font-semibold text-gray-900">
+                      {analyticsData.customersCount > 0
                         ? formatCurrency(analyticsData.totalRevenue / analyticsData.customersCount)
                         : formatCurrency(0)
                       }
                     </span>
                   </div>
-                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded">
-                    <span className="text-sm font-medium">Orders per Customer</span>
-                    <span className="text-sm font-semibold">
-                      {analyticsData.customersCount > 0 
+                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-100">
+                    <span className="text-sm font-medium text-gray-700">Orders per Customer</span>
+                    <span className="text-sm font-semibold text-gray-900">
+                      {analyticsData.customersCount > 0
                         ? (analyticsData.totalOrders / analyticsData.customersCount).toFixed(1)
                         : '0'
                       }
                     </span>
                   </div>
-                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded">
-                    <span className="text-sm font-medium">Business Valuation</span>
-                    <span className="text-sm font-semibold">{formatCurrency(analyticsData.businessValuation)}</span>
+                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-100">
+                    <span className="text-sm font-medium text-gray-700">Business Valuation</span>
+                    <span className="text-sm font-semibold text-gray-900">{formatCurrency(analyticsData.businessValuation)}</span>
                   </div>
-                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded">
-                    <span className="text-sm font-medium">Data Quality Score</span>
+                  <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-100">
+                    <span className="text-sm font-medium text-gray-700">Data Quality</span>
                     <div className="flex items-center gap-1">
                       <Award className="h-4 w-4 text-green-600" />
                       <span className="text-sm font-semibold text-green-600">100%</span>
@@ -531,46 +531,46 @@ export default function Analytics() {
               </CardContent>
             </Card>
 
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Activity className="h-5 w-5" />
+            <Card className="rounded-lg shadow-sm border-gray-200">
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <Activity className="h-5 w-5 text-indigo-600" />
                   Business Health
                 </CardTitle>
-                <CardDescription>Overall business performance</CardDescription>
+                <CardDescription className="text-xs">Overall business performance</CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="space-y-4">
-                  <div className="p-4 bg-green-50 rounded-lg">
+                <div className="space-y-3">
+                  <div className="p-4 bg-green-50 rounded-lg border border-green-200">
                     <div className="flex items-center gap-2 mb-2">
-                      <TrendingUp className="h-5 w-5 text-green-600" />
-                      <span className="font-medium text-green-800">Revenue Trend</span>
+                      <TrendingUp className="h-4 w-4 text-green-600" />
+                      <span className="font-medium text-green-800 text-sm">Revenue Trend</span>
                     </div>
                     <p className="text-sm text-green-700">
                       {analyticsData.revenueGrowth >= 0 ? 'Growing' : 'Declining'} at {Math.abs(analyticsData.revenueGrowth).toFixed(1)}% monthly rate
                     </p>
                   </div>
-                  
-                  <div className="p-4 bg-blue-50 rounded-lg">
+
+                  <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
                     <div className="flex items-center gap-2 mb-2">
-                      <Users className="h-5 w-5 text-blue-600" />
-                      <span className="font-medium text-blue-800">Customer Base</span>
+                      <Users className="h-4 w-4 text-blue-600" />
+                      <span className="font-medium text-blue-800 text-sm">Customer Base</span>
                     </div>
                     <p className="text-sm text-blue-700">
-                      {analyticsData.customersCount > 0 
-                        ? `${analyticsData.customersCount} active customers with avg ${formatCurrency(analyticsData.averageOrderValue)} orders`
+                      {analyticsData.customersCount > 0
+                        ? `${analyticsData.customersCount} active customers`
                         : 'Ready to acquire first customers'
                       }
                     </p>
                   </div>
-                  
-                  <div className="p-4 bg-purple-50 rounded-lg">
+
+                  <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
                     <div className="flex items-center gap-2 mb-2">
-                      <Building2 className="h-5 w-5 text-purple-600" />
-                      <span className="font-medium text-purple-800">Business Value</span>
+                      <Building2 className="h-4 w-4 text-purple-600" />
+                      <span className="font-medium text-purple-800 text-sm">Business Value</span>
                     </div>
                     <p className="text-sm text-purple-700">
-                      Estimated at {formatCurrency(analyticsData.businessValuation)} based on revenue performance
+                      {formatCurrency(analyticsData.businessValuation)}
                     </p>
                   </div>
                 </div>
