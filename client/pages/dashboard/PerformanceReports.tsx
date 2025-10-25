@@ -365,15 +365,15 @@ ${staff.name} (${staff.role})
   }
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="container-responsive pb-sticky">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
+        <div className="flex-col-safe">
           <BackButton />
-          <h1 className="text-3xl font-bold text-gray-900 mt-4">Performance Reports</h1>
-          <p className="text-gray-600 mt-1">Track staff productivity and performance metrics</p>
+          <h1 className="text-2xl font-bold text-gray-900 mt-4">Performance Reports</h1>
+          <p className="text-sm md:text-base text-gray-600 mt-2">Track staff productivity and performance metrics</p>
         </div>
-        
-        <div className="flex items-center gap-3">
+
+        <div className="flex flex-wrap items-center gap-2 md:gap-3">
           <Select value={timeRange} onValueChange={setTimeRange}>
             <SelectTrigger className="w-40">
               <SelectValue />
