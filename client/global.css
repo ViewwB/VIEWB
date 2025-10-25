@@ -207,8 +207,8 @@
   @media (max-width: 768px) {
     .table-enhanced thead { display: none; }
     .table-enhanced, .table-enhanced tbody, .table-enhanced tr, .table-enhanced td { display: block; width: 100%; }
-    .table-enhanced tr { @apply bg-white border-b border-gray-200; margin-bottom: 8px; }
-    .table-enhanced td { @apply px-4 py-3; }
+    .table-enhanced tr { @apply bg-white border-b border-gray-200; margin-bottom: 0; }
+    .table-enhanced td { @apply px-4 py-3 text-sm leading-5; }
   }
 
   .context-menu {
@@ -450,4 +450,143 @@
 @keyframes shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
+}
+
+/* Form section and field spacing */
+@layer components {
+  .form-section {
+    @apply space-y-6;
+  }
+
+  .form-field {
+    @apply space-y-1.5;
+  }
+
+  .form-field-label {
+    @apply text-sm font-medium leading-snug break-words;
+  }
+
+  .form-field-input {
+    @apply h-11 px-3 rounded-lg;
+  }
+
+  .form-field-error {
+    @apply text-xs text-destructive;
+  }
+
+  .form-field-help {
+    @apply text-xs text-muted-foreground;
+  }
+
+  /* Modal/Dialog body padding */
+  .modal-body {
+    @apply p-5;
+  }
+
+  /* Responsive modal grid */
+  .modal-grid {
+    @apply grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(240px,1fr))];
+  }
+
+  @media (max-width: 640px) {
+    .modal-grid {
+      @apply grid-cols-1;
+    }
+  }
+
+  /* Native form elements consistency */
+  select:not([class*="hidden"]) {
+    @apply h-11 px-3 rounded-lg border border-input bg-background text-base focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm;
+  }
+
+  /* Normalized list cells - consistent mobile density */
+  .list-cell {
+    @apply py-3 px-4 gap-3 flex items-center text-sm leading-5 transition-colors;
+  }
+
+  .list-cell-row {
+    @apply flex items-center gap-3;
+  }
+
+  .list-cell-icon {
+    @apply size-5 flex-shrink-0;
+  }
+
+  .list-cell-content {
+    @apply flex-1 min-w-0;
+  }
+
+  .list-cell-text {
+    @apply text-sm leading-5;
+  }
+
+  .list-cell-secondary {
+    @apply text-xs sm:text-sm text-muted-foreground leading-5;
+  }
+
+  .list-cell-action {
+    @apply flex-shrink-0 h-9 w-9 md:h-10 md:w-10 rounded-lg flex items-center justify-center focus-visible:ring-2 focus-visible:ring-primary/30 transition-all active:scale-[.99];
+  }
+
+  /* Quick action tiles - premium appearance */
+  .quick-action-tile {
+    @apply rounded-xl p-4 shadow-sm hover:shadow-md transition-all active:scale-[.99] overflow-hidden;
+  }
+
+  @media (max-width: 640px) {
+    .quick-action-tile {
+      @apply rounded-lg p-3;
+    }
+  }
+
+  .quick-action-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4;
+  }
+
+  @media (max-width: 640px) {
+    .quick-action-grid {
+      @apply gap-3;
+    }
+  }
+
+  /* List container with proper spacing */
+  .list-container {
+    @apply divide-y border-t border-b;
+  }
+
+  .list-item {
+    @apply list-cell hover:bg-muted/50 active:bg-muted transition-colors;
+  }
+
+  .list-item-active {
+    @apply bg-muted;
+  }
+
+  /* Table cell consistency */
+  .table-row {
+    @apply py-3 text-sm leading-5 border-b transition-colors hover:bg-muted/50;
+  }
+
+  .table-action-cell {
+    @apply w-11 h-11 rounded-lg flex items-center justify-center focus-visible:ring-2 focus-visible:ring-primary/30 transition-all active:scale-[.99];
+  }
+
+  /* Mobile table scroll wrapper */
+  .table-scroll {
+    @apply overflow-x-auto;
+  }
+
+  /* Sticky action bar improvements */
+  .sticky-action-bar {
+    @apply sticky bottom-0 w-full bg-background shadow-sm border-t gap-3 flex items-center p-4 sm:p-6 z-40 safe-bottom;
+  }
+
+  .sticky-action-bar-button {
+    @apply flex-1 sm:flex-none h-11;
+  }
+
+  /* Content wrapper for pages with sticky bars */
+  .page-with-sticky {
+    @apply pb-20 sm:pb-0;
+  }
 }
