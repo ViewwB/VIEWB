@@ -57,7 +57,14 @@ const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn("text-xs sm:text-sm text-muted-foreground min-w-0 break-words leading-5", className)}
+    className={cn("text-xs sm:text-sm text-muted-foreground min-w-0 leading-5", className)}
+    style={{
+      overflow: 'hidden',
+      textOverflow: 'ellipsis',
+      display: '-webkit-box',
+      WebkitLineClamp: 1,
+      WebkitBoxOrient: 'vertical',
+    }}
     {...props}
   />
 ));
