@@ -115,8 +115,8 @@ export default function Products() {
         </div>
       </div>
 
-      {/* Product Summary Cards - 2x2 on mobile, 4x1 on desktop */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6 sm:mb-8">
+      {/* Product Summary Cards - 2x2 on mobile, 4x1 on tablet/desktop */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 sm:mb-8">
         <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-xl shadow-sm hover:shadow-md transition-shadow">
           <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2 pt-4 px-4">
             <div className="flex-1">
