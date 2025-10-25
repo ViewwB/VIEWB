@@ -556,4 +556,32 @@
   .list-item-active {
     @apply bg-muted;
   }
+
+  /* Table cell consistency */
+  .table-row {
+    @apply py-3 text-sm leading-5 border-b transition-colors hover:bg-muted/50;
+  }
+
+  .table-action-cell {
+    @apply w-11 h-11 rounded-lg flex items-center justify-center focus-visible:ring-2 focus-visible:ring-primary/30 transition-all active:scale-[.99];
+  }
+
+  /* Mobile table scroll wrapper */
+  .table-scroll {
+    @apply overflow-x-auto;
+  }
+
+  /* Sticky action bar improvements */
+  .sticky-action-bar {
+    @apply sticky bottom-0 w-full bg-background shadow-sm border-t gap-3 flex items-center p-4 sm:p-6 z-40 safe-bottom;
+  }
+
+  .sticky-action-bar-button {
+    @apply flex-1 sm:flex-none h-11;
+  }
+
+  /* Content wrapper for pages with sticky bars */
+  .page-with-sticky {
+    @apply pb-20 sm:pb-0;
+  }
 }
