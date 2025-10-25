@@ -111,18 +111,18 @@ export default function Inventory() {
   };
 
   return (
-    <div className="p-4 sm:p-6 space-y-4 sm:space-y-6 pb-20">
+    <div className="container-responsive pb-sticky">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
-        <div>
+        <div className="flex-col-safe">
           <BackButton className="mb-4" />
-          <h1 className="text-3xl font-semibold text-gray-900 flex items-center gap-3 leading-[1.3]">
+          <h2 className="text-2xl font-semibold text-gray-900 flex items-center gap-3 leading-[1.3]">
             <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-lg flex items-center justify-center">
               <Package className="w-6 h-6 text-white" />
             </div>
             Inventory Management
-          </h1>
-          <p className="text-gray-600 mt-1 leading-[1.3]">Manage products, stock levels, and inventory alerts</p>
+          </h2>
+          <p className="text-sm md:text-base text-gray-600 mt-2 leading-[1.3]">Manage products, stock levels, and inventory alerts</p>
         </div>
         {/* Grouped quick actions */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
