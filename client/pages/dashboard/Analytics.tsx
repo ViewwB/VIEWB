@@ -441,21 +441,21 @@ export default function Analytics() {
         </TabsContent>
 
         <TabsContent value="customers" className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Crown className="h-5 w-5" />
+          <Card className="rounded-lg shadow-sm border-gray-200">
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center gap-2 text-base">
+                <Crown className="h-5 w-5 text-yellow-600" />
                 Top Customers
               </CardTitle>
-              <CardDescription>Your most valuable customers by total spending</CardDescription>
+              <CardDescription className="text-xs">Your most valuable customers by total spending</CardDescription>
             </CardHeader>
             <CardContent>
               {analyticsData.topCustomers.length > 0 ? (
-                <div className="space-y-4">
+                <div className="space-y-3">
                   {analyticsData.topCustomers.slice(0, 10).map((customer, index) => (
-                    <div key={customer.phone} className="flex justify-between items-center p-4 border rounded-lg">
-                      <div className="flex items-center gap-3">
-                        <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${
+                    <div key={customer.phone} className="flex justify-between items-center p-4 bg-gray-50 rounded-lg border border-gray-100 hover:bg-gray-100 transition-colors">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 ${
                           index === 0 ? 'bg-yellow-100 text-yellow-800' :
                           index === 1 ? 'bg-gray-100 text-gray-800' :
                           index === 2 ? 'bg-orange-100 text-orange-800' :
@@ -463,22 +463,22 @@ export default function Analytics() {
                         }`}>
                           {index + 1}
                         </div>
-                        <div>
-                          <h4 className="font-medium">{customer.name}</h4>
-                          <p className="text-sm text-gray-500">{customer.phone}</p>
+                        <div className="min-w-0">
+                          <h4 className="font-medium text-gray-900 truncate">{customer.name}</h4>
+                          <p className="text-sm text-gray-500 truncate">{customer.phone}</p>
                         </div>
                       </div>
-                      <div className="text-right">
-                        <div className="font-semibold">{formatCurrency(customer.totalSpent)}</div>
-                        <div className="text-sm text-gray-500">{customer.orderCount} orders</div>
+                      <div className="text-right flex-shrink-0 ml-2">
+                        <div className="font-semibold text-gray-900">{formatCurrency(customer.totalSpent)}</div>
+                        <div className="text-xs text-gray-500">{customer.orderCount} orders</div>
                       </div>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="text-center text-gray-500 py-8">
-                  <Users className="h-12 w-12 mx-auto mb-4 text-gray-400" />
-                  <p>No customer data yet</p>
+                <div className="text-center text-gray-500 py-12">
+                  <Users className="h-12 w-12 mx-auto mb-4 text-gray-300" />
+                  <p className="font-medium mb-1">No customer data yet</p>
                   <p className="text-sm">Customer insights will appear after sales</p>
                 </div>
               )}
