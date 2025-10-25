@@ -720,91 +720,91 @@ export default function Dashboard() {
 
             {/* Recent Activity */}
             <Card className="shadow-md border-0">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+              <CardHeader className="p-3 sm:p-4">
+                <CardTitle className="flex items-center gap-2 line-clamp-1">
+                  <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse flex-shrink-0"></div>
                   Recent Activity
                 </CardTitle>
-                <CardDescription>
+                <CardDescription className="text-xs sm:text-sm line-clamp-1">
                   Latest updates and activities in your business
                 </CardDescription>
               </CardHeader>
-              <CardContent>
-                <div className="space-y-3 sm:space-y-4">
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-3 p-3 sm:p-4 rounded-[12px] bg-blue-50 border border-blue-100">
-                    <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
-                      <TrendingUp className="w-5 h-5 text-white" />
+              <CardContent className="p-3 sm:p-4 pt-0">
+                <div className="space-y-2 sm:space-y-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-[12px] bg-blue-50 border border-blue-100">
+                    <div className="w-9 h-9 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
+                      <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-gray-900 truncate">New order received</p>
-                      <p className="text-xs sm:text-sm text-gray-500 truncate">Recent order completed</p>
+                      <p className="text-xs sm:text-sm font-medium text-gray-900 line-clamp-1">New order received</p>
+                      <p className="text-xs text-gray-500 line-clamp-1">Recent order completed</p>
                     </div>
-                    <div className="text-right flex-shrink-0">
-                      <p className="text-xs text-gray-500">2 minutes ago</p>
-                      <Badge variant="secondary" className="text-xs mt-1">New</Badge>
+                    <div className="text-right flex-shrink-0 whitespace-nowrap">
+                      <p className="text-xs text-gray-500">2 min ago</p>
+                      <Badge variant="secondary" className="text-xs mt-0.5 inline-block">New</Badge>
                     </div>
                   </div>
 
                   {permissions.hasPermission('addEditDeleteProducts') && (
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-3 p-3 sm:p-4 rounded-[12px] bg-green-50 border border-green-100">
-                      <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
-                        <Package className="w-5 h-5 text-white" />
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-[12px] bg-green-50 border border-green-100">
+                      <div className="w-9 h-9 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
+                        <Package className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-gray-900 truncate">Inventory updated</p>
-                        <p className="text-xs sm:text-sm text-gray-500 truncate">Products updated in inventory</p>
+                        <p className="text-xs sm:text-sm font-medium text-gray-900 line-clamp-1">Inventory updated</p>
+                        <p className="text-xs text-gray-500 line-clamp-1">Products updated in inventory</p>
                       </div>
-                      <div className="text-right flex-shrink-0">
+                      <div className="text-right flex-shrink-0 whitespace-nowrap">
                         <p className="text-xs text-gray-500">1 hour ago</p>
-                        <Badge variant="outline" className="text-xs mt-1">Inventory</Badge>
+                        <Badge variant="outline" className="text-xs mt-0.5 inline-block">Inventory</Badge>
                       </div>
                     </div>
                   )}
 
                   {permissions.hasPermission('hrAndStaffAttendance') && (
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-3 p-3 sm:p-4 rounded-[12px] bg-purple-50 border border-purple-100">
-                      <div className="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center flex-shrink-0">
-                        <User className="w-5 h-5 text-white" />
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-[12px] bg-purple-50 border border-purple-100">
+                      <div className="w-9 h-9 bg-purple-500 rounded-full flex items-center justify-center flex-shrink-0">
+                        <User className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-gray-900 truncate">Team member joined</p>
-                        <p className="text-xs sm:text-sm text-gray-500 truncate">New team member added</p>
+                        <p className="text-xs sm:text-sm font-medium text-gray-900 line-clamp-1">Team member joined</p>
+                        <p className="text-xs text-gray-500 line-clamp-1">New team member added</p>
                       </div>
-                      <div className="text-right flex-shrink-0">
+                      <div className="text-right flex-shrink-0 whitespace-nowrap">
                         <p className="text-xs text-gray-500">3 hours ago</p>
-                        <Badge variant="outline" className="text-xs mt-1">HR</Badge>
+                        <Badge variant="outline" className="text-xs mt-0.5 inline-block">HR</Badge>
                       </div>
                     </div>
                   )}
 
                   {permissions.hasPermission('assignTasksOrRoutes') && (
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-3 p-3 sm:p-4 rounded-[12px] bg-yellow-50 border border-yellow-100">
-                      <div className="w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center flex-shrink-0">
-                        <UserCheck className="w-5 h-5 text-white" />
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-[12px] bg-yellow-50 border border-yellow-100">
+                      <div className="w-9 h-9 bg-yellow-500 rounded-full flex items-center justify-center flex-shrink-0">
+                        <UserCheck className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-gray-900 truncate">Task completed</p>
-                        <p className="text-xs sm:text-sm text-gray-500 truncate">Monthly report generated</p>
+                        <p className="text-xs sm:text-sm font-medium text-gray-900 line-clamp-1">Task completed</p>
+                        <p className="text-xs text-gray-500 line-clamp-1">Monthly report generated</p>
                       </div>
-                      <div className="text-right flex-shrink-0">
+                      <div className="text-right flex-shrink-0 whitespace-nowrap">
                         <p className="text-xs text-gray-500">5 hours ago</p>
-                        <Badge variant="outline" className="text-xs mt-1">Tasks</Badge>
+                        <Badge variant="outline" className="text-xs mt-0.5 inline-block">Tasks</Badge>
                       </div>
                     </div>
                   )}
 
                   {(permissions.hasPermission('financialReports') || permissions.userRole === 'sales_staff') && (
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-3 p-3 sm:p-4 rounded-[12px] bg-indigo-50 border border-indigo-100">
-                      <div className="w-10 h-10 bg-indigo-500 rounded-full flex items-center justify-center flex-shrink-0">
-                        <TrendingUp className="w-5 h-5 text-white" />
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-[12px] bg-indigo-50 border border-indigo-100">
+                      <div className="w-9 h-9 bg-indigo-500 rounded-full flex items-center justify-center flex-shrink-0">
+                        <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-gray-900 truncate">Commission earned</p>
-                        <p className="text-xs sm:text-sm text-gray-500 truncate">Commission processed for sales team</p>
+                        <p className="text-xs sm:text-sm font-medium text-gray-900 line-clamp-1">Commission earned</p>
+                        <p className="text-xs text-gray-500 line-clamp-1">Commission processed for sales team</p>
                       </div>
-                      <div className="text-right flex-shrink-0">
+                      <div className="text-right flex-shrink-0 whitespace-nowrap">
                         <p className="text-xs text-gray-500">1 day ago</p>
-                        <Badge variant="outline" className="text-xs mt-1">Commission</Badge>
+                        <Badge variant="outline" className="text-xs mt-0.5 inline-block">Commission</Badge>
                       </div>
                     </div>
                   )}
