@@ -284,116 +284,85 @@ export default function Inventory() {
 
         {/* All Products Tab */}
         <TabsContent value="products">
-          <Card>
-            <CardHeader>
-              <CardTitle>Product Inventory</CardTitle>
-              <CardDescription>Manage your product catalog and stock levels</CardDescription>
-            </CardHeader>
-            <CardContent>
-              {/* Filters row */}
-              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-6">
-                <div className="flex-1">
-                  <div className="relative">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
-                    <Input
-                      placeholder="Search products by name or SKU..."
-                      value={searchTerm}
-                      onChange={(e) => setSearchTerm(e.target.value)}
-                      className="pl-10"
-                    />
-                  </div>
-                </div>
-                <select
-                  value={selectedCategory}
-                  onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="w-full sm:w-48 px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                >
-                  <option value="all">All Categories</option>
-                  {categories.map(category => (
-                    <option key={category} value={category}>{category}</option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Product Table (desktop/tablet) */}
-              <div className="table-enhanced overflow-x-auto hidden md:block">
-                <table className="w-full text-sm">
-                  <thead className="sticky top-0">
-                    <tr>
-                      <th className="px-4 py-2 text-left">Name</th>
-                      <th className="px-4 py-2 text-left">SKU</th>
-                      <th className="px-4 py-2 text-left">Category</th>
-                      <th className="px-4 py-2 text-left">Price</th>
-                      <th className="px-4 py-2 text-left">Stock</th>
-                      <th className="px-4 py-2 text-left">Status</th>
-                      <th className="px-4 py-2 text-right">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filteredProducts.map((product) => (
-                      <tr key={product.id}>
-                        <td className="px-4 py-2 font-medium">{product.name}</td>
-                        <td className="px-4 py-2 text-gray-600">{product.sku}</td>
-                        <td className="px-4 py-2 text-gray-600">{product.category}</td>
-                        <td className="px-4 py-2">{formatCurrency(product.price)}</td>
-                        <td className={"px-4 py-2 font-medium " + getStockStatusColor(product.stock, product.minStock)}>{product.stock}</td>
-                        <td className="px-4 py-2"><Badge className={getStatusColor(product.status)}>{product.status.replace('_',' ')}</Badge></td>
-                        <td className="px-4 py-2">
-                          <div className="flex justify-end gap-2">
-                            <Button variant="outline" size="sm"><Eye className="w-4 h-4 mr-2" /> View</Button>
-                            <Button variant="outline" size="sm"><Edit className="w-4 h-4 mr-2" /> Edit</Button>
-                            <Button variant="outline" size="sm"><BarChart3 className="w-4 h-4 mr-2" /> Analytics</Button>
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              {/* Mobile card list */}
-              <div className="md:hidden space-y-3">
-                {filteredProducts.map((product) => (
-                  <div key={product.id} className="product-card">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <div className="font-medium">{product.name}</div>
-                        <div className="text-xs text-gray-500">SKU: {product.sku} • {product.category}</div>
+          {/* Product Table (desktop/tablet) */}
+          <div className="overflow-x-auto hidden md:block rounded-lg shadow-sm border border-gray-200">
+            <table className="w-full text-sm">
+              <thead className="sticky top-0 bg-gray-50">
+                <tr>
+                  <th className="px-4 py-3 text-left font-semibold text-gray-900">Name</th>
+                  <th className="px-4 py-3 text-left font-semibold text-gray-900">SKU</th>
+                  <th className="px-4 py-3 text-left font-semibold text-gray-900">Category</th>
+                  <th className="px-4 py-3 text-left font-semibold text-gray-900">Price</th>
+                  <th className="px-4 py-3 text-left font-semibold text-gray-900">Stock</th>
+                  <th className="px-4 py-3 text-left font-semibold text-gray-900">Status</th>
+                  <th className="px-4 py-3 text-right font-semibold text-gray-900">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredProducts.map((product, idx) => (
+                  <tr key={product.id} className={`border-t border-gray-100 hover:bg-gray-50 ${idx % 2 === 0 ? 'bg-white' : 'bg-gray-50/30'}`}>
+                    <td className="px-4 py-3 font-medium text-gray-900 truncate">{product.name}</td>
+                    <td className="px-4 py-3 text-gray-600 font-mono text-xs">{product.sku}</td>
+                    <td className="px-4 py-3 text-gray-600">{product.category}</td>
+                    <td className="px-4 py-3 font-medium text-gray-900">{formatCurrency(product.price)}</td>
+                    <td className={"px-4 py-3 font-medium " + getStockStatusColor(product.stock, product.minStock)}>{product.stock}</td>
+                    <td className="px-4 py-3"><Badge className={getStatusColor(product.status)}>{product.status.replace('_',' ')}</Badge></td>
+                    <td className="px-4 py-3">
+                      <div className="flex justify-end gap-1">
+                        <Button variant="ghost" size="sm" className="h-8 px-2"><Eye className="w-4 h-4" /></Button>
+                        <Button variant="ghost" size="sm" className="h-8 px-2"><Edit className="w-4 h-4" /></Button>
                       </div>
-                      <Badge className={getStatusColor(product.status)}>{product.status.replace('_',' ')}</Badge>
-                    </div>
-                    <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
-                      <div>
-                        <div className="text-gray-500">Price</div>
-                        <div className="font-medium">{formatCurrency(product.price)}</div>
-                      </div>
-                      <div>
-                        <div className="text-gray-500">Stock</div>
-                        <div className={"font-medium " + getStockStatusColor(product.stock, product.minStock)}>{product.stock}</div>
-                      </div>
-                    </div>
-                    <div className="mt-3 flex gap-2">
-                      <Button variant="outline" className="flex-1">View</Button>
-                      <Button variant="outline" className="flex-1">Edit</Button>
-                    </div>
-                  </div>
+                    </td>
+                  </tr>
                 ))}
-              </div>
+              </tbody>
+            </table>
+          </div>
 
-              {/* Empty state */}
-              {filteredProducts.length === 0 && (
-                <div className="text-center py-10">
-                  <Package className="w-12 h-12 mx-auto mb-4 text-gray-300" />
-                  <p className="font-medium">No products found</p>
-                  <p className="text-sm text-gray-500 mb-4">Start by adding a product or importing your catalog</p>
-                  <div className="flex items-center justify-center gap-2">
-                    <Button><Plus className="w-4 h-4 mr-2" /> Add Product</Button>
-                    <SmartImportButton onImport={() => { /* no-op */ }} variant="outline" size="default" />
+          {/* Mobile card list */}
+          <div className="md:hidden space-y-3">
+            {filteredProducts.map((product) => (
+              <Card key={product.id} className="rounded-lg shadow-sm border-gray-200 hover:shadow-md transition-shadow">
+                <CardContent className="p-4">
+                  <div className="flex items-start justify-between gap-2 mb-3">
+                    <div className="flex-1 min-w-0">
+                      <div className="font-semibold text-gray-900 truncate">{product.name}</div>
+                      <div className="text-xs text-gray-500 truncate">SKU: {product.sku} • {product.category}</div>
+                    </div>
+                    <Badge className={getStatusColor(product.status)} className="flex-shrink-0">{product.status.replace('_',' ')}</Badge>
                   </div>
-                </div>
-              )}
-            </CardContent>
-          </Card>
+                  <div className="grid grid-cols-2 gap-3 mb-3">
+                    <div>
+                      <div className="text-xs text-gray-500 mb-0.5">Price</div>
+                      <div className="text-sm font-semibold text-gray-900">{formatCurrency(product.price)}</div>
+                    </div>
+                    <div>
+                      <div className="text-xs text-gray-500 mb-0.5">Stock</div>
+                      <div className={"text-sm font-semibold " + getStockStatusColor(product.stock, product.minStock)}>{product.stock}</div>
+                    </div>
+                  </div>
+                  <div className="flex gap-2">
+                    <Button variant="outline" size="sm" className="flex-1 h-8"><Eye className="w-3 h-3 mr-1" /> View</Button>
+                    <Button variant="outline" size="sm" className="flex-1 h-8"><Edit className="w-3 h-3 mr-1" /> Edit</Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          {/* Empty state */}
+          {filteredProducts.length === 0 && (
+            <Card className="rounded-lg shadow-sm border-gray-200">
+              <CardContent className="p-12 text-center">
+                <Package className="w-12 h-12 mx-auto mb-4 text-gray-300" />
+                <p className="font-medium text-gray-900 mb-1">No products found</p>
+                <p className="text-sm text-gray-600 mb-6">Start by adding a product to your inventory</p>
+                <Button className="bg-blue-600 hover:bg-blue-700">
+                  <Plus className="w-4 h-4 mr-2" /> Add Product
+                </Button>
+              </CardContent>
+            </Card>
+          )}
         </TabsContent>
 
         {/* Low Stock Tab */}
