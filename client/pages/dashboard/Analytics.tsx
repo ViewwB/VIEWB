@@ -266,7 +266,7 @@ export default function Analytics() {
 
       {/* KPI Summary - 2x2 on mobile, 4x1 on tablet/desktop */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 sm:mb-8">
-        <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+        <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
           <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2 pt-4 px-4">
             <div className="flex-1">
               <CardTitle className="text-xs sm:text-sm font-medium text-blue-700 mb-1">Total Revenue</CardTitle>
@@ -284,7 +284,7 @@ export default function Analytics() {
           </CardHeader>
         </Card>
 
-        <Card className="bg-gradient-to-br from-green-50 to-green-100 border border-green-200 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+        <Card className="bg-gradient-to-br from-green-50 to-green-100 border border-green-200 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
           <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2 pt-4 px-4">
             <div className="flex-1">
               <CardTitle className="text-xs sm:text-sm font-medium text-green-700 mb-1">Total Orders</CardTitle>
@@ -302,7 +302,7 @@ export default function Analytics() {
           </CardHeader>
         </Card>
 
-        <Card className="bg-gradient-to-br from-purple-50 to-purple-100 border border-purple-200 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+        <Card className="bg-gradient-to-br from-purple-50 to-purple-100 border border-purple-200 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
           <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2 pt-4 px-4">
             <div className="flex-1">
               <CardTitle className="text-xs sm:text-sm font-medium text-purple-700 mb-1">Active Customers</CardTitle>
@@ -319,7 +319,7 @@ export default function Analytics() {
           </CardHeader>
         </Card>
 
-        <Card className="bg-gradient-to-br from-orange-50 to-orange-100 border border-orange-200 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+        <Card className="bg-gradient-to-br from-orange-50 to-orange-100 border border-orange-200 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
           <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2 pt-4 px-4">
             <div className="flex-1">
               <CardTitle className="text-xs sm:text-sm font-medium text-orange-700 mb-1">Business Value</CardTitle>
