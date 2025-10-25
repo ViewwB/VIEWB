@@ -519,11 +519,11 @@ export default function Dashboard() {
             )}
 
             {/* Business-Specific Quick Actions */}
-            <div className="mb-6 sm:mb-8 mt-8 sm:mt-10">
-              <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-3 sm:mb-4 line-clamp-2">
+            <div className="mb-3 sm:mb-4 mt-4 sm:mt-5">
+              <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-2 sm:mb-3 line-clamp-2">
                 {getBusinessTypeConfig(business.type).name} Features
               </h2>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3">
                 {getBusinessModules(business.type, user.role)
                   .filter(m => m.id !== "sales-documents" && m.id !== "main-dashboard")
                   .slice(0, 4)
