@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Search, Filter, MoreVertical, Edit, Trash2, UserX, UserCheck, Phone, Mail, Calendar, MapPin } from 'lucide-react';
+import { Plus, Search, Filter, MoreVertical, Edit, Trash2, UserX, UserCheck, Phone, Mail, Calendar, MapPin, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -259,47 +259,378 @@ export default function StaffManagement() {
 
   if (!user || !authService.hasPermission('manage_team')) {
     return (
-      <div className="container mx-auto p-6">
-        <Alert>
-          <AlertDescription>
-            You don't have permission to access staff management.
-          </AlertDescription>
-        </Alert>
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+        <Card className="max-w-md w-full">
+          <CardContent className="p-8 text-center">
+            <p className="text-gray-600">You don't have permission to access staff management.</p>
+          </CardContent>
+        </Card>
       </div>
     );
   }
 
+  const activeCount = staff.filter(s => s.status === 'active').length;
+  const suspendedCount = staff.filter(s => s.status === 'suspended').length;
+  const totalStaff = staff.length;
+
   return (
-    <div className="container mx-auto p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Staff Management</h1>
-          <p className="text-gray-600">Manage your team members, roles, and permissions</p>
-        </div>
+    <div className="min-h-screen bg-gray-50 overflow-x-hidden">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 py-4 sm:py-6 lg:py-8">
         
-        <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-          <DialogTrigger asChild>
-            <Button onClick={resetForm}>
-              <Plus className="h-4 w-4 mr-2" />
-              Add Staff
-            </Button>
-          </DialogTrigger>
-          <DialogContent className="max-w-2xl">
+        {/* Header */}
+        <div className="mb-6 sm:mb-8">
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4">
+            <div>
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 leading-tight mb-2">
+                Staff Directory
+              </h1>
+              <p className="text-sm sm:text-base text-gray-600">
+                Manage your team members, roles, and permissions
+              </p>
+            </div>
+
+            <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+              <DialogTrigger asChild>
+                <Button className="h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-6 flex items-center gap-2 flex-shrink-0 font-medium">
+                  <Plus className="w-5 h-5" />
+                  <span className="hidden sm:inline">Add Member</span>
+                  <span className="sm:hidden">Add</span>
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="max-w-2xl rounded-2xl">
+                <DialogHeader>
+                  <DialogTitle>Add New Staff Member</DialogTitle>
+                </DialogHeader>
+                <form onSubmit={handleAddStaff} className="space-y-4">
+                  {error && (
+                    <Alert>
+                      <AlertDescription>{error}</AlertDescription>
+                    </Alert>
+                  )}
+                  
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="name">Full Name *</Label>
+                      <Input
+                        id="name"
+                        type="text"
+                        value={formData.name}
+                        onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                        required
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="role">Role *</Label>
+                      <Select value={formData.role} onValueChange={(value: UserRole) => setFormData(prev => ({ ...prev, role: value }))}>
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {availableRoles.map(role => (
+                            <SelectItem key={role.value} value={role.value}>{role.label}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="email">Email *</Label>
+                      <Input
+                        id="email"
+                        type="email"
+                        value={formData.email}
+                        onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
+                        required
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="phone">Phone Number *</Label>
+                      <Input
+                        id="phone"
+                        type="tel"
+                        value={formData.phone}
+                        onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="branchId">Branch ID</Label>
+                      <Input
+                        id="branchId"
+                        type="text"
+                        value={formData.branchId}
+                        onChange={(e) => setFormData(prev => ({ ...prev, branchId: e.target.value }))}
+                        placeholder="Optional"
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="branchName">Branch Name</Label>
+                      <Input
+                        id="branchName"
+                        type="text"
+                        value={formData.branchName}
+                        onChange={(e) => setFormData(prev => ({ ...prev, branchName: e.target.value }))}
+                        placeholder="Optional"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="address">Address</Label>
+                    <Textarea
+                      id="address"
+                      value={formData.address}
+                      onChange={(e) => setFormData(prev => ({ ...prev, address: e.target.value }))}
+                      placeholder="Optional"
+                      rows={2}
+                    />
+                  </div>
+
+                  <div className="border-t pt-4">
+                    <h4 className="font-semibold text-gray-900 mb-3">Emergency Contact (Optional)</h4>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                      <div>
+                        <Label htmlFor="emergencyContactName">Name</Label>
+                        <Input
+                          id="emergencyContactName"
+                          type="text"
+                          value={formData.emergencyContactName}
+                          onChange={(e) => setFormData(prev => ({ ...prev, emergencyContactName: e.target.value }))}
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="emergencyContactPhone">Phone</Label>
+                        <Input
+                          id="emergencyContactPhone"
+                          type="tel"
+                          value={formData.emergencyContactPhone}
+                          onChange={(e) => setFormData(prev => ({ ...prev, emergencyContactPhone: e.target.value }))}
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="emergencyContactRelation">Relation</Label>
+                        <Input
+                          id="emergencyContactRelation"
+                          type="text"
+                          value={formData.emergencyContactRelation}
+                          onChange={(e) => setFormData(prev => ({ ...prev, emergencyContactRelation: e.target.value }))}
+                          placeholder="e.g., Spouse, Parent"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end gap-2 pt-2">
+                    <Button type="button" variant="outline" onClick={() => setIsAddDialogOpen(false)} className="rounded-lg">
+                      Cancel
+                    </Button>
+                    <Button type="submit" disabled={isLoading} className="bg-blue-600 hover:bg-blue-700 rounded-lg">
+                      {isLoading ? 'Adding...' : 'Add Staff'}
+                    </Button>
+                  </div>
+                </form>
+              </DialogContent>
+            </Dialog>
+          </div>
+        </div>
+
+        {/* Search and Filters */}
+        <div className="flex flex-col gap-3 mb-6 sm:mb-8">
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+            <Input
+              placeholder="Search staff by name, email, or phone..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-10 h-11 rounded-lg border-gray-300"
+            />
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-2">
+            <Select value={roleFilter} onValueChange={setRoleFilter}>
+              <SelectTrigger className="h-11 rounded-lg border-gray-300 font-medium">
+                <SelectValue placeholder="Filter by role" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Roles</SelectItem>
+                {availableRoles.map(role => (
+                  <SelectItem key={role.value} value={role.value}>{role.label}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+
+            <Select value={statusFilter} onValueChange={setStatusFilter}>
+              <SelectTrigger className="h-11 rounded-lg border-gray-300 font-medium">
+                <SelectValue placeholder="Filter by status" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Status</SelectItem>
+                <SelectItem value="active">Active</SelectItem>
+                <SelectItem value="suspended">Suspended</SelectItem>
+                <SelectItem value="inactive">Inactive</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+
+        {/* Stats Cards */}
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mb-6 sm:mb-8">
+          <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-2xl shadow-sm hover:shadow-md transition-all">
+            <CardContent className="p-4 sm:p-6">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs sm:text-sm font-semibold text-blue-700 mb-2 line-clamp-1">Total Staff</p>
+                  <div className="text-2xl sm:text-3xl font-bold text-blue-900">{totalStaff}</div>
+                </div>
+                <div className="w-10 h-10 rounded-lg bg-blue-200 flex items-center justify-center flex-shrink-0">
+                  <Users className="h-5 w-5 text-blue-600" />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-gradient-to-br from-green-50 to-green-100 border border-green-200 rounded-2xl shadow-sm hover:shadow-md transition-all">
+            <CardContent className="p-4 sm:p-6">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs sm:text-sm font-semibold text-green-700 mb-2 line-clamp-1">Active</p>
+                  <div className="text-2xl sm:text-3xl font-bold text-green-900">{activeCount}</div>
+                </div>
+                <div className="w-10 h-10 rounded-lg bg-green-200 flex items-center justify-center flex-shrink-0">
+                  <UserCheck className="h-5 w-5 text-green-600" />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-gradient-to-br from-orange-50 to-orange-100 border border-orange-200 rounded-2xl shadow-sm hover:shadow-md transition-all">
+            <CardContent className="p-4 sm:p-6">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs sm:text-sm font-semibold text-orange-700 mb-2 line-clamp-1">Suspended</p>
+                  <div className="text-2xl sm:text-3xl font-bold text-orange-900">{suspendedCount}</div>
+                </div>
+                <div className="w-10 h-10 rounded-lg bg-orange-200 flex items-center justify-center flex-shrink-0">
+                  <UserX className="h-5 w-5 text-orange-600" />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Staff Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+          {filteredStaff.map((staffMember) => (
+            <Card key={staffMember.id} className="rounded-2xl shadow-sm border-gray-200 hover:shadow-md transition-all bg-white">
+              <CardHeader className="pb-3 p-4">
+                <div className="flex items-start justify-between gap-2 mb-3">
+                  <div className="w-12 h-12 bg-gradient-to-br from-blue-100 to-blue-200 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <span className="text-blue-600 font-bold text-lg">
+                      {staffMember.name.charAt(0).toUpperCase()}
+                    </span>
+                  </div>
+                  
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" size="sm" className="h-8 w-8 p-0 rounded-lg">
+                        <MoreVertical className="h-4 w-4 text-gray-500" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuItem onClick={() => openEditDialog(staffMember)}>
+                        <Edit className="h-4 w-4 mr-2" />
+                        Edit
+                      </DropdownMenuItem>
+                      {staffMember.status === 'active' ? (
+                        <DropdownMenuItem onClick={() => handleSuspendStaff(staffMember.id)}>
+                          <UserX className="h-4 w-4 mr-2" />
+                          Suspend
+                        </DropdownMenuItem>
+                      ) : (
+                        <DropdownMenuItem onClick={() => handleReactivateStaff(staffMember.id)}>
+                          <UserCheck className="h-4 w-4 mr-2" />
+                          Reactivate
+                        </DropdownMenuItem>
+                      )}
+                      <DropdownMenuItem 
+                        onClick={() => handleRemoveStaff(staffMember.id)}
+                        className="text-red-600"
+                      >
+                        <Trash2 className="h-4 w-4 mr-2" />
+                        Remove
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </div>
+
+                <div className="min-w-0">
+                  <div className="font-semibold text-gray-900 text-sm truncate">{staffMember.name}</div>
+                  <p className="text-xs text-gray-600 truncate line-clamp-1 mt-1">{getRoleLabel(staffMember.role)}</p>
+                </div>
+              </CardHeader>
+
+              <CardContent className="px-4 pb-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs text-gray-500">Status</span>
+                  <Badge className={getStatusBadge(staffMember.status) + " text-xs"}>
+                    {staffMember.status.charAt(0).toUpperCase() + staffMember.status.slice(1)}
+                  </Badge>
+                </div>
+
+                <div className="space-y-2 text-xs">
+                  <div className="flex items-center text-gray-600 truncate">
+                    <Mail className="h-3.5 w-3.5 mr-2 flex-shrink-0" />
+                    <span className="truncate">{staffMember.email}</span>
+                  </div>
+                  <div className="flex items-center text-gray-600 truncate">
+                    <Phone className="h-3.5 w-3.5 mr-2 flex-shrink-0" />
+                    <span className="truncate">{staffMember.phone}</span>
+                  </div>
+                  {staffMember.branchName && (
+                    <div className="flex items-center text-gray-600 truncate">
+                      <MapPin className="h-3.5 w-3.5 mr-2 flex-shrink-0" />
+                      <span className="truncate">{staffMember.branchName}</span>
+                    </div>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        {filteredStaff.length === 0 && (
+          <Card className="rounded-2xl shadow-sm border-gray-200 bg-white">
+            <CardContent className="p-12 sm:p-16 text-center">
+              <Users className="w-12 h-12 mx-auto mb-4 text-gray-300" />
+              <p className="font-medium text-gray-900 mb-1">No staff members found</p>
+              <p className="text-sm text-gray-600">Try adjusting your search or filters</p>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Edit Dialog */}
+        <Dialog open={!!editingStaff} onOpenChange={() => setEditingStaff(null)}>
+          <DialogContent className="max-w-2xl rounded-2xl">
             <DialogHeader>
-              <DialogTitle>Add New Staff Member</DialogTitle>
+              <DialogTitle>Edit Staff Member</DialogTitle>
             </DialogHeader>
-            <form onSubmit={handleAddStaff} className="space-y-4">
+            <form onSubmit={handleEditStaff} className="space-y-4">
               {error && (
                 <Alert>
                   <AlertDescription>{error}</AlertDescription>
                 </Alert>
               )}
               
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="name">Full Name *</Label>
+                  <Label htmlFor="edit-name">Full Name *</Label>
                   <Input
-                    id="name"
+                    id="edit-name"
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
@@ -307,7 +638,7 @@ export default function StaffManagement() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="role">Role *</Label>
+                  <Label htmlFor="edit-role">Role *</Label>
                   <Select value={formData.role} onValueChange={(value: UserRole) => setFormData(prev => ({ ...prev, role: value }))}>
                     <SelectTrigger>
                       <SelectValue />
@@ -321,11 +652,11 @@ export default function StaffManagement() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="email">Email *</Label>
+                  <Label htmlFor="edit-email">Email *</Label>
                   <Input
-                    id="email"
+                    id="edit-email"
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
@@ -333,9 +664,9 @@ export default function StaffManagement() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="phone">Phone Number *</Label>
+                  <Label htmlFor="edit-phone">Phone Number *</Label>
                   <Input
-                    id="phone"
+                    id="edit-phone"
                     type="tel"
                     value={formData.phone}
                     onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
@@ -344,11 +675,11 @@ export default function StaffManagement() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="branchId">Branch ID</Label>
+                  <Label htmlFor="edit-branchId">Branch ID</Label>
                   <Input
-                    id="branchId"
+                    id="edit-branchId"
                     type="text"
                     value={formData.branchId}
                     onChange={(e) => setFormData(prev => ({ ...prev, branchId: e.target.value }))}
@@ -356,9 +687,9 @@ export default function StaffManagement() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="branchName">Branch Name</Label>
+                  <Label htmlFor="edit-branchName">Branch Name</Label>
                   <Input
-                    id="branchName"
+                    id="edit-branchName"
                     type="text"
                     value={formData.branchName}
                     onChange={(e) => setFormData(prev => ({ ...prev, branchName: e.target.value }))}
@@ -368,9 +699,9 @@ export default function StaffManagement() {
               </div>
 
               <div>
-                <Label htmlFor="address">Address</Label>
+                <Label htmlFor="edit-address">Address</Label>
                 <Textarea
-                  id="address"
+                  id="edit-address"
                   value={formData.address}
                   onChange={(e) => setFormData(prev => ({ ...prev, address: e.target.value }))}
                   placeholder="Optional"
@@ -379,30 +710,30 @@ export default function StaffManagement() {
               </div>
 
               <div className="border-t pt-4">
-                <h4 className="font-medium mb-3">Emergency Contact (Optional)</h4>
-                <div className="grid grid-cols-3 gap-4">
+                <h4 className="font-semibold text-gray-900 mb-3">Emergency Contact</h4>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <Label htmlFor="emergencyContactName">Name</Label>
+                    <Label htmlFor="edit-emergencyContactName">Name</Label>
                     <Input
-                      id="emergencyContactName"
+                      id="edit-emergencyContactName"
                       type="text"
                       value={formData.emergencyContactName}
                       onChange={(e) => setFormData(prev => ({ ...prev, emergencyContactName: e.target.value }))}
                     />
                   </div>
                   <div>
-                    <Label htmlFor="emergencyContactPhone">Phone</Label>
+                    <Label htmlFor="edit-emergencyContactPhone">Phone</Label>
                     <Input
-                      id="emergencyContactPhone"
+                      id="edit-emergencyContactPhone"
                       type="tel"
                       value={formData.emergencyContactPhone}
                       onChange={(e) => setFormData(prev => ({ ...prev, emergencyContactPhone: e.target.value }))}
                     />
                   </div>
                   <div>
-                    <Label htmlFor="emergencyContactRelation">Relation</Label>
+                    <Label htmlFor="edit-emergencyContactRelation">Relation</Label>
                     <Input
-                      id="emergencyContactRelation"
+                      id="edit-emergencyContactRelation"
                       type="text"
                       value={formData.emergencyContactRelation}
                       onChange={(e) => setFormData(prev => ({ ...prev, emergencyContactRelation: e.target.value }))}
@@ -412,290 +743,18 @@ export default function StaffManagement() {
                 </div>
               </div>
 
-              <div className="flex justify-end space-x-2">
-                <Button type="button" variant="outline" onClick={() => setIsAddDialogOpen(false)}>
+              <div className="flex justify-end gap-2 pt-2">
+                <Button type="button" variant="outline" onClick={() => setEditingStaff(null)} className="rounded-lg">
                   Cancel
                 </Button>
-                <Button type="submit" disabled={isLoading}>
-                  {isLoading ? 'Adding...' : 'Add Staff'}
+                <Button type="submit" disabled={isLoading} className="bg-blue-600 hover:bg-blue-700 rounded-lg">
+                  {isLoading ? 'Updating...' : 'Update Staff'}
                 </Button>
               </div>
             </form>
           </DialogContent>
         </Dialog>
       </div>
-
-      {/* Filters */}
-      <div className="flex items-center space-x-4 mb-6">
-        <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-          <Input
-            placeholder="Search staff..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-10"
-          />
-        </div>
-        
-        <Select value={roleFilter} onValueChange={setRoleFilter}>
-          <SelectTrigger className="w-40">
-            <SelectValue placeholder="Filter by role" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All Roles</SelectItem>
-            {availableRoles.map(role => (
-              <SelectItem key={role.value} value={role.value}>{role.label}</SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-
-        <Select value={statusFilter} onValueChange={setStatusFilter}>
-          <SelectTrigger className="w-40">
-            <SelectValue placeholder="Filter by status" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All Status</SelectItem>
-            <SelectItem value="active">Active</SelectItem>
-            <SelectItem value="suspended">Suspended</SelectItem>
-            <SelectItem value="inactive">Inactive</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
-
-      {/* Staff Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredStaff.map((staffMember) => (
-          <Card key={staffMember.id} className="hover:shadow-lg transition-shadow">
-            <CardHeader className="pb-3">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
-                    <span className="text-blue-600 font-semibold">
-                      {staffMember.name.charAt(0).toUpperCase()}
-                    </span>
-                  </div>
-                  <div>
-                    <CardTitle className="text-lg">{staffMember.name}</CardTitle>
-                    <Badge className={getRoleBadge(staffMember.role)}>
-                      {getRoleLabel(staffMember.role)}
-                    </Badge>
-                  </div>
-                </div>
-                
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="sm">
-                      <MoreVertical className="h-4 w-4" />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent>
-                    <DropdownMenuItem onClick={() => openEditDialog(staffMember)}>
-                      <Edit className="h-4 w-4 mr-2" />
-                      Edit
-                    </DropdownMenuItem>
-                    {staffMember.status === 'active' ? (
-                      <DropdownMenuItem onClick={() => handleSuspendStaff(staffMember.id)}>
-                        <UserX className="h-4 w-4 mr-2" />
-                        Suspend
-                      </DropdownMenuItem>
-                    ) : (
-                      <DropdownMenuItem onClick={() => handleReactivateStaff(staffMember.id)}>
-                        <UserCheck className="h-4 w-4 mr-2" />
-                        Reactivate
-                      </DropdownMenuItem>
-                    )}
-                    <DropdownMenuItem 
-                      onClick={() => handleRemoveStaff(staffMember.id)}
-                      className="text-red-600"
-                    >
-                      <Trash2 className="h-4 w-4 mr-2" />
-                      Remove
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </div>
-            </CardHeader>
-            
-            <CardContent className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-500">Status</span>
-                <Badge className={getStatusBadge(staffMember.status)}>
-                  {staffMember.status.charAt(0).toUpperCase() + staffMember.status.slice(1)}
-                </Badge>
-              </div>
-              
-              <div className="space-y-2">
-                <div className="flex items-center text-sm text-gray-600">
-                  <Mail className="h-4 w-4 mr-2" />
-                  {staffMember.email}
-                </div>
-                <div className="flex items-center text-sm text-gray-600">
-                  <Phone className="h-4 w-4 mr-2" />
-                  {staffMember.phone}
-                </div>
-                <div className="flex items-center text-sm text-gray-600">
-                  <Calendar className="h-4 w-4 mr-2" />
-                  Joined {new Date(staffMember.joinDate).toLocaleDateString()}
-                </div>
-                {staffMember.branchName && (
-                  <div className="flex items-center text-sm text-gray-600">
-                    <MapPin className="h-4 w-4 mr-2" />
-                    {staffMember.branchName}
-                  </div>
-                )}
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-
-      {filteredStaff.length === 0 && (
-        <div className="text-center py-12">
-          <p className="text-gray-500">No staff members found.</p>
-        </div>
-      )}
-
-      {/* Edit Dialog */}
-      <Dialog open={!!editingStaff} onOpenChange={() => setEditingStaff(null)}>
-        <DialogContent className="max-w-2xl">
-          <DialogHeader>
-            <DialogTitle>Edit Staff Member</DialogTitle>
-          </DialogHeader>
-          <form onSubmit={handleEditStaff} className="space-y-4">
-            {error && (
-              <Alert>
-                <AlertDescription>{error}</AlertDescription>
-              </Alert>
-            )}
-            
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <Label htmlFor="edit-name">Full Name *</Label>
-                <Input
-                  id="edit-name"
-                  type="text"
-                  value={formData.name}
-                  onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                  required
-                />
-              </div>
-              <div>
-                <Label htmlFor="edit-role">Role *</Label>
-                <Select value={formData.role} onValueChange={(value: UserRole) => setFormData(prev => ({ ...prev, role: value }))}>
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {availableRoles.map(role => (
-                      <SelectItem key={role.value} value={role.value}>{role.label}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <Label htmlFor="edit-email">Email *</Label>
-                <Input
-                  id="edit-email"
-                  type="email"
-                  value={formData.email}
-                  onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
-                  required
-                />
-              </div>
-              <div>
-                <Label htmlFor="edit-phone">Phone Number *</Label>
-                <Input
-                  id="edit-phone"
-                  type="tel"
-                  value={formData.phone}
-                  onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
-                  required
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <Label htmlFor="edit-branchId">Branch ID</Label>
-                <Input
-                  id="edit-branchId"
-                  type="text"
-                  value={formData.branchId}
-                  onChange={(e) => setFormData(prev => ({ ...prev, branchId: e.target.value }))}
-                  placeholder="Optional"
-                />
-              </div>
-              <div>
-                <Label htmlFor="edit-branchName">Branch Name</Label>
-                <Input
-                  id="edit-branchName"
-                  type="text"
-                  value={formData.branchName}
-                  onChange={(e) => setFormData(prev => ({ ...prev, branchName: e.target.value }))}
-                  placeholder="Optional"
-                />
-              </div>
-            </div>
-
-            <div>
-              <Label htmlFor="edit-address">Address</Label>
-              <Textarea
-                id="edit-address"
-                value={formData.address}
-                onChange={(e) => setFormData(prev => ({ ...prev, address: e.target.value }))}
-                placeholder="Optional"
-                rows={2}
-              />
-            </div>
-
-            <div className="border-t pt-4">
-              <h4 className="font-medium mb-3">Emergency Contact</h4>
-              <div className="grid grid-cols-3 gap-4">
-                <div>
-                  <Label htmlFor="edit-emergencyContactName">Name</Label>
-                  <Input
-                    id="edit-emergencyContactName"
-                    type="text"
-                    value={formData.emergencyContactName}
-                    onChange={(e) => setFormData(prev => ({ ...prev, emergencyContactName: e.target.value }))}
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="edit-emergencyContactPhone">Phone</Label>
-                  <Input
-                    id="edit-emergencyContactPhone"
-                    type="tel"
-                    value={formData.emergencyContactPhone}
-                    onChange={(e) => setFormData(prev => ({ ...prev, emergencyContactPhone: e.target.value }))}
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="edit-emergencyContactRelation">Relation</Label>
-                  <Input
-                    id="edit-emergencyContactRelation"
-                    type="text"
-                    value={formData.emergencyContactRelation}
-                    onChange={(e) => setFormData(prev => ({ ...prev, emergencyContactRelation: e.target.value }))}
-                    placeholder="e.g., Spouse, Parent"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="flex justify-end space-x-2">
-              <Button type="button" variant="outline" onClick={() => setEditingStaff(null)}>
-                Cancel
-              </Button>
-              <Button type="submit" disabled={isLoading}>
-                {isLoading ? 'Updating...' : 'Update Staff'}
-              </Button>
-            </div>
-          </form>
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }

@@ -44,6 +44,20 @@ import PerformanceTracking from "./pages/staff/PerformanceTracking"
 import StaffLeaderboard from "./pages/staff/StaffLeaderboard"
 import StaffAttendance from "./pages/staff/StaffAttendance"
 import SupportTickets from "./pages/staff/SupportTickets"
+import SalesExecutiveDashboard from "./pages/staff/SalesExecutiveDashboard"
+import HRStaffDashboard from "./pages/staff/HRStaffDashboard"
+import InventoryManagerDashboard from "./pages/staff/InventoryManagerDashboard"
+import ProductionStaffDashboard from "./pages/staff/ProductionStaffDashboard"
+import AccountantDashboard from "./pages/staff/AccountantDashboard"
+import DeliveryStaffDashboard from "./pages/staff/DeliveryStaffDashboard"
+import SalesExecutiveDashboardShopOwner from "./pages/staff/SalesExecutiveDashboardShopOwner"
+import SalesExecutiveDashboardManufacturer from "./pages/staff/SalesExecutiveDashboardManufacturer"
+import HRStaffDashboardShopOwner from "./pages/staff/HRStaffDashboardShopOwner"
+import HRStaffDashboardManufacturer from "./pages/staff/HRStaffDashboardManufacturer"
+import InventoryManagerDashboardShopOwner from "./pages/staff/InventoryManagerDashboardShopOwner"
+import InventoryManagerDashboardManufacturer from "./pages/staff/InventoryManagerDashboardManufacturer"
+import ProductionStaffDashboardShopOwner from "./pages/staff/ProductionStaffDashboardShopOwner"
+import ProductionStaffDashboardManufacturer from "./pages/staff/ProductionStaffDashboardManufacturer"
 import InternalChat from "./pages/InternalChat"
 import TaskAssignment from "./pages/TaskAssignment"
 import WhatsAppDashboard from "./pages/dashboard/WhatsAppDashboard"
@@ -305,6 +319,118 @@ const App = () => {
               element={
                 <ProtectedRoute>
                   <SupportTickets />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/staff/sales-executive"
+              element={
+                <ProtectedRoute>
+                  <SalesExecutiveDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/staff/hr-staff"
+              element={
+                <ProtectedRoute>
+                  <HRStaffDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/staff/inventory-manager"
+              element={
+                <ProtectedRoute>
+                  <InventoryManagerDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/staff/production-staff"
+              element={
+                <ProtectedRoute>
+                  <ProductionStaffDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/staff/accountant"
+              element={
+                <ProtectedRoute>
+                  <AccountantDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/staff/delivery-staff"
+              element={
+                <ProtectedRoute>
+                  <DeliveryStaffDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/staff/sales-executive-shop-owner"
+              element={
+                <ProtectedRoute>
+                  <SalesExecutiveDashboardShopOwner />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/staff/sales-executive-manufacturer"
+              element={
+                <ProtectedRoute>
+                  <SalesExecutiveDashboardManufacturer />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/staff/hr-staff-shop-owner"
+              element={
+                <ProtectedRoute>
+                  <HRStaffDashboardShopOwner />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/staff/hr-staff-manufacturer"
+              element={
+                <ProtectedRoute>
+                  <HRStaffDashboardManufacturer />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/staff/inventory-manager-shop-owner"
+              element={
+                <ProtectedRoute>
+                  <InventoryManagerDashboardShopOwner />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/staff/inventory-manager-manufacturer"
+              element={
+                <ProtectedRoute>
+                  <InventoryManagerDashboardManufacturer />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/staff/production-staff-shop-owner"
+              element={
+                <ProtectedRoute>
+                  <ProductionStaffDashboardShopOwner />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/staff/production-staff-manufacturer"
+              element={
+                <ProtectedRoute>
+                  <ProductionStaffDashboardManufacturer />
                 </ProtectedRoute>
               }
             />

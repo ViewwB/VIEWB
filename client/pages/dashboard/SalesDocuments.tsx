@@ -146,11 +146,11 @@ const SalesDocuments: React.FC = () => {
   const getStatusIcon = (status: string) => {
     switch (status) {
       case 'paid':
-        return <CheckCircle className="w-4 h-4 text-green-500" />;
+        return <CheckCircle className="w-4 h-4 text-green-600" />;
       case 'overdue':
-        return <AlertCircle className="w-4 h-4 text-red-500" />;
+        return <AlertCircle className="w-4 h-4 text-red-600" />;
       default:
-        return <Clock className="w-4 h-4 text-yellow-500" />;
+        return <Clock className="w-4 h-4 text-yellow-600" />;
     }
   };
 
@@ -168,21 +168,18 @@ const SalesDocuments: React.FC = () => {
     );
   };
 
-  // Check permissions
   if (!permissions.hasPermission('viewAddEditOrders')) {
     return (
-      <div className="min-h-screen bg-gray-50 py-8">
-        <div className="max-w-7xl mx-auto px-4">
-          <Card className="text-center p-8">
-            <CardContent>
-              <Shield className="h-12 w-12 mx-auto mb-4 text-red-500" />
-              <h2 className="text-lg font-semibold mb-2">Access Denied</h2>
-              <p className="text-gray-600">
-                You don't have permission to view sales documents.
-              </p>
-            </CardContent>
-          </Card>
-        </div>
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4 py-8">
+        <Card className="max-w-md w-full">
+          <CardContent className="p-8 text-center">
+            <Shield className="h-12 w-12 mx-auto mb-4 text-red-500" />
+            <h2 className="text-lg font-semibold text-gray-900 mb-2">Access Denied</h2>
+            <p className="text-gray-600">
+              You don't have permission to view sales documents.
+            </p>
+          </CardContent>
+        </Card>
       </div>
     );
   }
@@ -192,11 +189,15 @@ const SalesDocuments: React.FC = () => {
       <div className="min-h-screen bg-gray-50 py-8">
         <div className="max-w-7xl mx-auto px-4">
           <div className="animate-pulse space-y-6">
-            <div className="h-8 bg-gray-200 rounded w-1/4"></div>
-            <div className="h-32 bg-gray-200 rounded"></div>
+            <div className="h-8 bg-gray-200 rounded-lg w-1/4"></div>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              {[1, 2, 3, 4].map(i => (
+                <div key={i} className="h-32 bg-gray-200 rounded-2xl"></div>
+              ))}
+            </div>
             <div className="space-y-4">
               {[1, 2, 3].map(i => (
-                <div key={i} className="h-20 bg-gray-200 rounded"></div>
+                <div key={i} className="h-24 bg-gray-200 rounded-2xl"></div>
               ))}
             </div>
           </div>
@@ -206,73 +207,82 @@ const SalesDocuments: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="mb-6">
-          <BackButton />
-        </div>
-
+    <div className="min-h-screen bg-gray-50 overflow-x-hidden">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 py-4 sm:py-6 lg:py-8">
+        
         {/* Header */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
-          <div className="space-y-2">
-            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">Sales Documents</h1>
-            <p className="text-gray-600 text-lg">Manage invoices</p>
+        <div className="mb-6 sm:mb-8">
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4">
+            <div>
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 leading-tight mb-2">
+                Sales &amp; Invoices
+              </h1>
+              <p className="text-sm sm:text-base text-gray-600">
+                Manage invoices and track payment status
+              </p>
+            </div>
+
+            <Button className="h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-6 flex items-center gap-2 flex-shrink-0 font-medium">
+              <Plus className="w-5 h-5" />
+              <span className="hidden sm:inline">New Invoice</span>
+              <span className="sm:hidden">New</span>
+            </Button>
           </div>
         </div>
 
-        {/* Stats Overview */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 mb-8">
-          <Card className="card-hover shadow-lg border-0 bg-gradient-to-br from-green-50 to-emerald-50">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-green-700">Total Sales</p>
-                  <p className="text-2xl font-bold text-green-900">₹{invoiceService.getTotalSales().toFixed(2)}</p>
+        {/* KPI Strip - 2×2 on mobile, 4×1 on desktop */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
+          <Card className="bg-gradient-to-br from-green-50 to-green-100 border border-green-200 rounded-2xl shadow-sm hover:shadow-md transition-all">
+            <CardContent className="p-4 sm:p-6">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs sm:text-sm font-semibold text-green-700 mb-2 line-clamp-1">Total Sales</p>
+                  <div className="text-2xl sm:text-3xl font-bold text-green-900 line-clamp-1">₹{invoiceService.getTotalSales().toFixed(2)}</div>
                 </div>
-                <div className="bg-green-100 p-3 rounded-full">
-                  <DollarSign className="w-6 h-6 text-green-600" />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-          
-          <Card className="card-hover shadow-lg border-0 bg-gradient-to-br from-yellow-50 to-amber-50">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-yellow-700">Pending Amount</p>
-                  <p className="text-2xl font-bold text-yellow-900">₹{invoiceService.getTotalPendingAmount().toFixed(2)}</p>
-                </div>
-                <div className="bg-yellow-100 p-3 rounded-full">
-                  <Clock className="w-6 h-6 text-yellow-600" />
+                <div className="w-10 h-10 rounded-lg bg-green-200 flex items-center justify-center flex-shrink-0">
+                  <DollarSign className="w-5 h-5 text-green-600" />
                 </div>
               </div>
             </CardContent>
           </Card>
-          
-          <Card className="card-hover shadow-lg border-0 bg-gradient-to-br from-blue-50 to-indigo-50">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-blue-700">Paid Invoices</p>
-                  <p className="text-2xl font-bold text-blue-900">{invoiceService.getPaidInvoicesCount()}</p>
+
+          <Card className="bg-gradient-to-br from-yellow-50 to-yellow-100 border border-yellow-200 rounded-2xl shadow-sm hover:shadow-md transition-all">
+            <CardContent className="p-4 sm:p-6">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs sm:text-sm font-semibold text-yellow-700 mb-2 line-clamp-1">Pending Amount</p>
+                  <div className="text-2xl sm:text-3xl font-bold text-yellow-900 line-clamp-1">₹{invoiceService.getTotalPendingAmount().toFixed(2)}</div>
                 </div>
-                <div className="bg-blue-100 p-3 rounded-full">
-                  <CheckCircle className="w-6 h-6 text-blue-600" />
+                <div className="w-10 h-10 rounded-lg bg-yellow-200 flex items-center justify-center flex-shrink-0">
+                  <Clock className="w-5 h-5 text-yellow-600" />
                 </div>
               </div>
             </CardContent>
           </Card>
-          
-          <Card className="card-hover shadow-lg border-0 bg-gradient-to-br from-red-50 to-rose-50">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-red-700">Overdue</p>
-                  <p className="text-2xl font-bold text-red-900">{invoiceService.getOverdueInvoicesCount()}</p>
+
+          <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-2xl shadow-sm hover:shadow-md transition-all">
+            <CardContent className="p-4 sm:p-6">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs sm:text-sm font-semibold text-blue-700 mb-2 line-clamp-1">Paid Invoices</p>
+                  <div className="text-2xl sm:text-3xl font-bold text-blue-900">{invoiceService.getPaidInvoicesCount()}</div>
                 </div>
-                <div className="bg-red-100 p-3 rounded-full">
-                  <AlertCircle className="w-6 h-6 text-red-600" />
+                <div className="w-10 h-10 rounded-lg bg-blue-200 flex items-center justify-center flex-shrink-0">
+                  <CheckCircle className="w-5 h-5 text-blue-600" />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-gradient-to-br from-red-50 to-red-100 border border-red-200 rounded-2xl shadow-sm hover:shadow-md transition-all">
+            <CardContent className="p-4 sm:p-6">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs sm:text-sm font-semibold text-red-700 mb-2 line-clamp-1">Overdue</p>
+                  <div className="text-2xl sm:text-3xl font-bold text-red-900">{invoiceService.getOverdueInvoicesCount()}</div>
+                </div>
+                <div className="w-10 h-10 rounded-lg bg-red-200 flex items-center justify-center flex-shrink-0">
+                  <AlertCircle className="w-5 h-5 text-red-600" />
                 </div>
               </div>
             </CardContent>
@@ -281,27 +291,27 @@ const SalesDocuments: React.FC = () => {
 
         <Tabs defaultValue="invoices" className="space-y-6">
           <TabsList className="grid w-full grid-cols-1 gap-2">
-            <TabsTrigger value="invoices">Invoices ({invoices.length})</TabsTrigger>
+            <TabsTrigger value="invoices" className="font-medium">Invoices ({invoices.length})</TabsTrigger>
           </TabsList>
 
           {/* Invoices Tab */}
           <TabsContent value="invoices" className="space-y-6">
             {/* Filters and Search */}
-            <Card>
-              <CardContent className="p-6">
-                <div className="flex flex-col lg:flex-row gap-4">
-                  <div className="relative flex-1">
-                    <Search className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
+            <Card className="rounded-2xl shadow-sm border-gray-200 bg-white">
+              <CardContent className="p-4 sm:p-6">
+                <div className="flex flex-col gap-3">
+                  <div className="relative">
+                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                     <Input
                       placeholder="Search invoices by customer, invoice number, or description..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="pl-10"
+                      className="pl-10 h-11 rounded-lg border-gray-300 text-sm"
                     />
                   </div>
                   <div className="flex flex-col sm:flex-row gap-2">
                     <Select value={statusFilter} onValueChange={setStatusFilter}>
-                      <SelectTrigger className="w-full sm:w-32">
+                      <SelectTrigger className="h-11 rounded-lg border-gray-300 text-sm font-medium">
                         <SelectValue placeholder="Status" />
                       </SelectTrigger>
                       <SelectContent>
@@ -312,7 +322,7 @@ const SalesDocuments: React.FC = () => {
                       </SelectContent>
                     </Select>
                     <Select value={sortField} onValueChange={(value) => setSortField(value as any)}>
-                      <SelectTrigger className="w-full sm:w-32">
+                      <SelectTrigger className="h-11 rounded-lg border-gray-300 text-sm font-medium">
                         <SelectValue placeholder="Sort by" />
                       </SelectTrigger>
                       <SelectContent>
@@ -324,6 +334,7 @@ const SalesDocuments: React.FC = () => {
                     <Button
                       variant="outline"
                       size="icon"
+                      className="h-11 rounded-lg"
                       onClick={() => setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')}
                     >
                       {sortOrder === 'asc' ? <SortAsc className="w-4 h-4" /> : <SortDesc className="w-4 h-4" />}
@@ -335,60 +346,61 @@ const SalesDocuments: React.FC = () => {
 
             {/* Invoices List */}
             {filteredInvoices.length === 0 ? (
-              <div className="text-center py-16">
-                <div className="bg-gray-50 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-6">
-                  <FileText className="w-12 h-12 text-gray-400" />
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">No invoices found</h3>
-                <p className="text-gray-600 mb-8 max-w-md mx-auto">
-                  {searchQuery || statusFilter !== 'all'
-                    ? "No invoices match your current filters. Try adjusting your search criteria."
-                    : "Start generating professional invoices for your sales. Create your first invoice to get started."
-                  }
-                </p>
-                {/* CTA removed per docs cleanup policy */}
-              </div>
+              <Card className="rounded-2xl shadow-sm border-gray-200 bg-white">
+                <CardContent className="p-12 sm:p-16 text-center">
+                  <div className="bg-gray-50 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-6">
+                    <FileText className="w-12 h-12 text-gray-400" />
+                  </div>
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">No invoices found</h3>
+                  <p className="text-gray-600 mb-6 max-w-md mx-auto text-sm">
+                    {searchQuery || statusFilter !== 'all'
+                      ? "No invoices match your current filters. Try adjusting your search criteria."
+                      : "Start generating professional invoices for your sales. Create your first invoice to get started."
+                    }
+                  </p>
+                </CardContent>
+              </Card>
             ) : (
               <div className="space-y-4">
                 {filteredInvoices.map((invoice) => (
-                  <Card key={invoice.id} className="card-hover shadow-md border-0 bg-white">
-                    <CardContent className="p-6">
+                  <Card key={invoice.id} className="rounded-2xl shadow-sm border-gray-200 hover:shadow-md transition-all bg-white">
+                    <CardContent className="p-4 sm:p-6">
                       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-                        <div className="flex-1">
-                          <div className="flex items-center gap-3 mb-2">
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 mb-3">
                             {getStatusIcon(invoice.status)}
-                            <h3 className="text-lg font-semibold text-gray-900">
+                            <h3 className="text-base sm:text-lg font-semibold text-gray-900 truncate">
                               {invoice.invoiceNumber}
                             </h3>
                             {getStatusBadge(invoice.status)}
                           </div>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm text-gray-600">
-                            <div>
-                              <span className="font-medium">Customer:</span>
-                              <p className="text-gray-900">{invoice.customerName}</p>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-xs sm:text-sm mb-3">
+                            <div className="min-w-0">
+                              <span className="font-semibold text-gray-600">Customer:</span>
+                              <p className="text-gray-900 truncate">{invoice.customerName}</p>
                             </div>
-                            <div>
-                              <span className="font-medium">Date:</span>
+                            <div className="min-w-0">
+                              <span className="font-semibold text-gray-600">Date:</span>
                               <p className="text-gray-900">{new Date(invoice.invoiceDate).toLocaleDateString()}</p>
                             </div>
-                            <div>
-                              <span className="font-medium">Amount:</span>
+                            <div className="min-w-0">
+                              <span className="font-semibold text-gray-600">Amount:</span>
                               <p className="text-gray-900 font-semibold">₹{invoice.total.toFixed(2)}</p>
                             </div>
-                            <div>
-                              <span className="font-medium">Balance:</span>
+                            <div className="min-w-0">
+                              <span className="font-semibold text-gray-600">Balance:</span>
                               <p className={`font-semibold ${invoice.balance === 0 ? 'text-green-600' : 'text-red-600'}`}>
                                 ₹{invoice.balance.toFixed(2)}
                               </p>
                             </div>
                           </div>
                           {invoice.description && (
-                            <p className="text-sm text-gray-600 mt-2 line-clamp-2">{invoice.description}</p>
+                            <p className="text-xs sm:text-sm text-gray-600 line-clamp-2">{invoice.description}</p>
                           )}
                         </div>
-                        <div className="flex flex-wrap items-center gap-2">
+                        <div className="flex flex-wrap gap-2 lg:flex-nowrap">
                           <Link to={`/dashboard/sales-documents/invoice/${invoice.id}`}>
-                            <Button variant="outline" size="sm" className="hover:bg-blue-50 hover:border-blue-300 transition-all duration-200">
+                            <Button variant="outline" size="sm" className="h-10 rounded-lg font-medium hover:bg-blue-50 hover:border-blue-300 transition-all">
                               <Eye className="w-4 h-4 mr-2" />
                               <span className="hidden sm:inline">View</span>
                             </Button>
@@ -397,18 +409,18 @@ const SalesDocuments: React.FC = () => {
                             variant="outline"
                             size="sm"
                             onClick={() => handleDownloadInvoice(invoice)}
-                            className="hover:bg-green-50 hover:border-green-300 transition-all duration-200"
+                            className="h-10 rounded-lg font-medium hover:bg-green-50 hover:border-green-300 transition-all"
                           >
                             <Download className="w-4 h-4 mr-2" />
                             <span className="hidden sm:inline">Download</span>
                           </Button>
                           <AlertDialog>
                             <AlertDialogTrigger asChild>
-                              <Button variant="outline" size="sm" className="text-red-600 hover:text-red-700">
+                              <Button variant="outline" size="sm" className="text-red-600 hover:text-red-700 h-10 rounded-lg font-medium">
                                 <Trash2 className="w-4 h-4" />
                               </Button>
                             </AlertDialogTrigger>
-                            <AlertDialogContent>
+                            <AlertDialogContent className="rounded-2xl">
                               <AlertDialogHeader>
                                 <AlertDialogTitle>Delete Invoice</AlertDialogTitle>
                                 <AlertDialogDescription>
@@ -416,10 +428,10 @@ const SalesDocuments: React.FC = () => {
                                 </AlertDialogDescription>
                               </AlertDialogHeader>
                               <AlertDialogFooter>
-                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogCancel className="rounded-lg">Cancel</AlertDialogCancel>
                                 <AlertDialogAction
                                   onClick={() => handleDeleteInvoice(invoice.id)}
-                                  className="bg-red-600 hover:bg-red-700"
+                                  className="bg-red-600 hover:bg-red-700 rounded-lg"
                                 >
                                   Delete
                                 </AlertDialogAction>
@@ -434,8 +446,6 @@ const SalesDocuments: React.FC = () => {
               </div>
             )}
           </TabsContent>
-
-          {/* Drafts Tab removed */}
         </Tabs>
       </div>
     </div>
