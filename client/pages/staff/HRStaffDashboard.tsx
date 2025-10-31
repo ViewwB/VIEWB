@@ -1,14 +1,11 @@
 import React, { useState } from 'react';
-import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import {
-  Clock,
+  CheckCircle,
   Calendar,
   Gift,
   UserPlus,
-  CheckCircle,
-  AlertCircle,
-  User
+  Clock,
 } from 'lucide-react';
 import BackButton from '@/components/BackButton';
 
@@ -16,14 +13,13 @@ export default function HRStaffDashboard() {
   const [hoveredCard, setHoveredCard] = useState<string | null>(null);
 
   const accentColor = '#3CB878';
-  const primaryColor = '#3C2A98';
 
   const cards = [
     {
       id: 'attendance',
       title: "Today's Attendance",
       metric: '32',
-      subtitle: 'Present today',
+      subtitle: 'Present',
       icon: CheckCircle,
       detail: '2 absent, 1 on leave'
     },
@@ -31,9 +27,9 @@ export default function HRStaffDashboard() {
       id: 'leaves',
       title: 'Leave Requests',
       metric: '5',
-      subtitle: 'Pending approval',
+      subtitle: 'Pending',
       icon: Calendar,
-      detail: 'Review and approve'
+      detail: 'Awaiting approval'
     },
     {
       id: 'birthdays',
@@ -47,47 +43,64 @@ export default function HRStaffDashboard() {
       id: 'add-staff',
       title: 'Add New Staff',
       metric: '',
-      subtitle: 'Expand team',
+      subtitle: '',
       icon: UserPlus,
       action: true
     }
   ];
 
   return (
-    <div className="min-h-screen bg-white" style={{ backgroundColor: '#FFFFFF' }}>
+    <div className="min-h-screen bg-white">
       {/* Header */}
-      <div className="bg-white border-b border-gray-200" style={{ borderColor: '#E8E8E8' }}>
+      <div className="bg-white border-b" style={{ borderColor: '#E8E8E8' }}>
         <div className="max-w-[420px] mx-auto px-4 py-4">
           <div className="flex items-center gap-3 mb-4">
             <BackButton />
-            <h1 className="text-lg font-semibold text-gray-900" style={{ fontSize: '16px', fontWeight: '600', fontFamily: 'Inter' }}>
+            <h1 
+              className="font-semibold text-gray-900 leading-tight"
+              style={{
+                fontSize: '16px',
+                fontWeight: '600',
+                fontFamily: 'Inter',
+              }}
+            >
               HR Staff
             </h1>
           </div>
-          <p className="text-sm text-gray-600" style={{ fontSize: '14px', fontFamily: 'Inter' }}>
-            Manage attendance, leaves, and team updates
+          <p 
+            className="text-gray-600 leading-normal"
+            style={{
+              fontSize: '14px',
+              fontFamily: 'Inter',
+              fontWeight: '500',
+              color: '#666666'
+            }}
+          >
+            Manage attendance, leaves, and team
           </p>
         </div>
       </div>
 
       {/* Content */}
       <div className="max-w-[420px] mx-auto px-4 py-4">
-        <div className="space-y-4">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           {cards.map((card) => {
             const Icon = card.icon;
             return (
-              <Card
+              <div
                 key={card.id}
-                className="overflow-hidden transition-shadow duration-200 hover:shadow-md"
                 style={{
                   borderRadius: '12px',
                   boxShadow: 'rgba(0,0,0,0.06) 0 1px 5px',
-                  border: 'none'
+                  overflow: 'hidden',
+                  backgroundColor: '#FFFFFF',
+                  border: 'none',
+                  transition: 'box-shadow 0.2s'
                 }}
                 onMouseEnter={() => setHoveredCard(card.id)}
                 onMouseLeave={() => setHoveredCard(null)}
               >
-                {/* Accent stripe */}
+                {/* Accent stripe 4px */}
                 <div
                   style={{
                     height: '4px',
@@ -96,82 +109,134 @@ export default function HRStaffDashboard() {
                   }}
                 />
 
-                <CardContent className="p-4" style={{ padding: '16px' }}>
-                  {/* Card header with icon and title */}
-                  <div className="flex gap-3 mb-3" style={{ marginBottom: '12px' }}>
+                <div style={{ padding: '16px' }}>
+                  {/* Card header: icon (24px) and title */}
+                  <div style={{ display: 'flex', gap: '12px', marginBottom: '12px', alignItems: 'flex-start' }}>
                     <div
-                      className="flex-shrink-0 flex items-center justify-center"
                       style={{
                         width: '24px',
                         height: '24px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
                         backgroundColor: `${accentColor}20`,
-                        borderRadius: '8px'
+                        borderRadius: '8px',
+                        flexShrink: 0
                       }}
                     >
                       <Icon
-                        className="w-5 h-5"
-                        style={{ color: accentColor, width: '24px', height: '24px' }}
+                        style={{
+                          color: accentColor,
+                          width: '24px',
+                          height: '24px'
+                        }}
                       />
                     </div>
-                    <div className="flex-1 min-w-0">
-                      <h3 className="font-semibold text-gray-900 text-sm" style={{ fontSize: '16px', fontWeight: '600', fontFamily: 'Inter' }}>
-                        {card.title}
-                      </h3>
-                    </div>
+                    <h3 
+                      style={{
+                        fontSize: '16px',
+                        fontWeight: '600',
+                        fontFamily: 'Inter',
+                        color: '#111111',
+                        margin: 0,
+                        wordWrap: 'break-word',
+                        overflowWrap: 'break-word'
+                      }}
+                    >
+                      {card.title}
+                    </h3>
                   </div>
 
                   {/* Metric and subtitle */}
                   {!card.action && (
-                    <div className="ml-9 mb-2">
-                      <div className="text-2xl font-bold text-gray-900 mb-1">
+                    <div style={{ marginLeft: '36px' }}>
+                      <div style={{
+                        fontSize: '28px',
+                        fontWeight: '700',
+                        color: '#111111',
+                        marginBottom: '4px'
+                      }}>
                         {card.metric}
                       </div>
-                      <div className="text-xs text-gray-600 mb-2" style={{ fontSize: '14px', fontFamily: 'Inter' }}>
+                      <div style={{
+                        fontSize: '14px',
+                        fontWeight: '500',
+                        fontFamily: 'Inter',
+                        color: '#666666',
+                        marginBottom: '8px',
+                        wordWrap: 'break-word',
+                        overflowWrap: 'break-word'
+                      }}>
                         {card.subtitle}
                       </div>
                       {card.detail && (
-                        <div className="text-xs text-gray-500" style={{ fontSize: '12px', fontFamily: 'Inter' }}>
+                        <div style={{
+                          fontSize: '12px',
+                          fontFamily: 'Inter',
+                          color: '#999999'
+                        }}>
                           {card.detail}
                         </div>
                       )}
                     </div>
                   )}
 
-                  {/* Add Staff button */}
+                  {/* Add Staff and Check In/Out buttons */}
                   {card.action && (
-                    <div className="ml-9 space-y-2">
+                    <div style={{ marginLeft: '36px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                       <Button
-                        className="w-full h-9 rounded-lg font-medium text-sm"
+                        className="w-full"
                         style={{
+                          height: '36px',
+                          borderRadius: '8px',
+                          fontWeight: '500',
+                          fontSize: '14px',
+                          fontFamily: 'Inter',
                           backgroundColor: accentColor,
                           color: '#FFFFFF',
-                          fontSize: '14px'
+                          border: 'none',
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: '8px'
                         }}
                       >
-                        <UserPlus className="w-4 h-4 mr-2" />
+                        <UserPlus style={{ width: '16px', height: '16px' }} />
                         Add New Staff
                       </Button>
                       <Button
                         variant="outline"
-                        className="w-full h-9 rounded-lg font-medium text-sm border border-gray-200"
+                        className="w-full"
                         style={{
+                          height: '36px',
+                          borderRadius: '8px',
+                          fontWeight: '500',
                           fontSize: '14px',
-                          borderColor: '#E8E8E8'
+                          fontFamily: 'Inter',
+                          border: `1px solid #E8E8E8`,
+                          backgroundColor: '#FFFFFF',
+                          color: '#111111',
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: '8px'
                         }}
                       >
-                        <Clock className="w-4 h-4 mr-2" />
+                        <Clock style={{ width: '16px', height: '16px' }} />
                         Check In/Out
                       </Button>
                     </div>
                   )}
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             );
           })}
         </div>
 
         {/* Footer spacing */}
-        <div className="h-8" />
+        <div style={{ height: '32px' }} />
       </div>
     </div>
   );
