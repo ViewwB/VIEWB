@@ -371,6 +371,70 @@ const App = () => {
               }
             />
             <Route
+              path="/dashboard/staff/sales-executive-shop-owner"
+              element={
+                <ProtectedRoute>
+                  <SalesExecutiveDashboardShopOwner />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/staff/sales-executive-manufacturer"
+              element={
+                <ProtectedRoute>
+                  <SalesExecutiveDashboardManufacturer />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/staff/hr-staff-shop-owner"
+              element={
+                <ProtectedRoute>
+                  <HRStaffDashboardShopOwner />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/staff/hr-staff-manufacturer"
+              element={
+                <ProtectedRoute>
+                  <HRStaffDashboardManufacturer />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/staff/inventory-manager-shop-owner"
+              element={
+                <ProtectedRoute>
+                  <InventoryManagerDashboardShopOwner />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/staff/inventory-manager-manufacturer"
+              element={
+                <ProtectedRoute>
+                  <InventoryManagerDashboardManufacturer />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/staff/production-staff-shop-owner"
+              element={
+                <ProtectedRoute>
+                  <ProductionStaffDashboardShopOwner />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/staff/production-staff-manufacturer"
+              element={
+                <ProtectedRoute>
+                  <ProductionStaffDashboardManufacturer />
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/dashboard/tasks/assignment"
               element={
                 <ProtectedRoute requiredPermission="assignTasksOrRoutes">
