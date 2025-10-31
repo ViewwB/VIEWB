@@ -28,6 +28,8 @@ export const ROUTES = {
   staffApprovals: "/dashboard/staff/approvals",
   salesExecutiveDashboard: "/dashboard/staff/sales-executive",
   hrStaffDashboard: "/dashboard/staff/hr-staff",
+  inventoryManagerDashboard: "/dashboard/staff/inventory-manager",
+  productionStaffDashboard: "/dashboard/staff/production-staff",
 
   // Tasks & Communication
   tasks: "/dashboard/tasks",
