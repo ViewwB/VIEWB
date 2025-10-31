@@ -311,6 +311,22 @@ const App = () => {
               }
             />
             <Route
+              path="/dashboard/staff/sales-executive"
+              element={
+                <ProtectedRoute>
+                  <SalesExecutiveDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/dashboard/staff/hr-staff"
+              element={
+                <ProtectedRoute>
+                  <HRStaffDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/dashboard/tasks/assignment"
               element={
                 <ProtectedRoute requiredPermission="assignTasksOrRoutes">
