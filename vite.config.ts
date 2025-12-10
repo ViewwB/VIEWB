@@ -10,7 +10,7 @@ export default defineConfig(({ mode }) => ({
     port: 8080,
     hmr: {
       protocol: "wss",
-      host: typeof window !== "undefined" ? window.location.hostname : "localhost",
+      host: "0.0.0.0",
       port: 443,
     },
     fs: {
