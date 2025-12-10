@@ -8,12 +8,8 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 8080,
-    hmr: {
-      protocol: "wss",
-      host: "localhost",
-      port: undefined,
-      timeout: 60000,
-    },
+    middlewareMode: true,
+    hmr: false,
     fs: {
       allow: ["./client", "./shared", "."],
       deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "server/**"],
