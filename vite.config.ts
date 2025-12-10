@@ -10,8 +10,9 @@ export default defineConfig(({ mode }) => ({
     port: 8080,
     hmr: {
       protocol: "wss",
-      host: "0.0.0.0",
-      port: 443,
+      host: "localhost",
+      port: undefined,
+      timeout: 60000,
     },
     fs: {
       allow: ["./client", "./shared", "."],
