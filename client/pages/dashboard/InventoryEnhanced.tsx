@@ -755,8 +755,8 @@ export default function InventoryEnhanced() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-gray-600">Total Products</p>
-                <p className="text-2xl font-bold mt-2">{products.length}</p>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-2xl font-bold mt-3">{products.length}</p>
+                <p className="text-xs text-gray-500 mt-2">
                   {filteredProducts.length} filtered
                 </p>
               </div>
@@ -770,8 +770,8 @@ export default function InventoryEnhanced() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-gray-600">Low Stock</p>
-                <p className="text-2xl font-bold mt-2 text-orange-600">{lowStockCount}</p>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-2xl font-bold mt-3 text-orange-600">{lowStockCount}</p>
+                <p className="text-xs text-gray-500 mt-2">
                   Needs attention
                 </p>
               </div>
@@ -785,8 +785,8 @@ export default function InventoryEnhanced() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-gray-600">Out of Stock</p>
-                <p className="text-2xl font-bold mt-2 text-red-600">{outOfStockCount}</p>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-2xl font-bold mt-3 text-red-600">{outOfStockCount}</p>
+                <p className="text-xs text-gray-500 mt-2">
                   Urgent restocking
                 </p>
               </div>
@@ -800,8 +800,8 @@ export default function InventoryEnhanced() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-gray-600">Total Value</p>
-                <p className="text-2xl font-bold mt-2">{formatCurrency(totalValue)}</p>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-2xl font-bold mt-3">{formatCurrency(totalValue)}</p>
+                <p className="text-xs text-gray-500 mt-2">
                   Inventory worth
                 </p>
               </div>
