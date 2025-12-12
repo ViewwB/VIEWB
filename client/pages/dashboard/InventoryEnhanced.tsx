@@ -1021,14 +1021,14 @@ export default function InventoryEnhanced() {
                   
                   {/* Product Info */}
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2 mb-1 text-base">
+                    <div className="flex items-center gap-3 mb-2 text-base">
                       <p className="font-medium truncate">{product.name}</p>
                       {product.starred && (
                         <Star className="w-4 h-4 text-yellow-500 fill-current flex-shrink-0" />
                       )}
                     </div>
-                    
-                    <p className="text-sm text-gray-500 mb-2">
+
+                    <p className="text-sm text-gray-500 mb-3">
                       SKU: {product.sku} • Category: {product.category}
                       {product.notes && (
                         <>
@@ -1053,7 +1053,7 @@ export default function InventoryEnhanced() {
                       </Badge>
                       
                       {product.tags && product.tags.length > 0 && (
-                        <div className="flex gap-1">
+                        <div className="flex gap-2">
                           {product.tags.slice(0, 2).map(tag => (
                             <Badge key={tag} variant="outline" className="text-xs">
                               <Tag className="w-2 h-2 mr-1" />
