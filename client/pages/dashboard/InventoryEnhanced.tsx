@@ -888,12 +888,12 @@ export default function InventoryEnhanced() {
       {/* Pending Stock Updates from Scanner */}
       {pendingUpdates.length > 0 && (
         <Card className="border-0 shadow-md">
-          <CardHeader className="pb-4">
+          <CardHeader>
             <CardTitle>Pending Stock Updates</CardTitle>
             <CardDescription>Edit quantities and apply</CardDescription>
           </CardHeader>
-          <CardContent className="p-6">
-            <div className="space-y-4">
+          <CardContent>
+            <div className="space-y-3">
               {pendingUpdates.map((u, idx) => (
                 <div key={u.id} className="flex items-center gap-3">
                   <div className="flex-1 truncate">{u.name}</div>
