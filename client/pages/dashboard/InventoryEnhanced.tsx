@@ -1104,14 +1104,14 @@ export default function InventoryEnhanced() {
             ))}
 
             {filteredProducts.length === 0 && (
-              <div className="text-center py-12 text-gray-500">
-                <div className="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-blue-50 to-indigo-50 flex items-center justify-center border">
+              <div className="text-center py-16 text-gray-500">
+                <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-blue-50 to-indigo-50 flex items-center justify-center border">
                   <Package className="w-12 h-12 text-indigo-400" />
                 </div>
-                <h3 className="text-lg font-medium mb-2">
+                <h3 className="text-lg font-medium mb-3">
                   {hasActiveFilters ? 'No products match your filters' : 'No products yet'}
                 </h3>
-                <p className="text-sm mb-6">
+                <p className="text-sm mb-8">
                   {hasActiveFilters
                     ? 'Try adjusting your search or filters'
                     : 'Add products to track stock levels and total value'
@@ -1123,7 +1123,7 @@ export default function InventoryEnhanced() {
                     Clear all filters
                   </Button>
                 ) : (
-                  <div className="flex flex-col sm:flex-row gap-2 justify-center">
+                  <div className="flex flex-col sm:flex-row gap-4 justify-center">
                     <Button size="lg" className="w-full sm:w-auto text-base" onClick={() => { setAddTab('finished'); setShowAddDialog(true); }}>
                       <Plus className="w-5 h-5 mr-2" />
                       Add Product
@@ -1139,9 +1139,9 @@ export default function InventoryEnhanced() {
 
       {/* Raw Material Inventory */}
       {permissions.businessType !== 'retailer' && (
-      <Card className="mt-6">
-        <CardHeader className="pb-3">
-          <div className="flex items-start justify-between gap-3 flex-wrap md:items-center">
+      <Card className="mt-8">
+        <CardHeader className="pb-4">
+          <div className="flex items-start justify-between gap-4 flex-wrap md:items-center">
             <div>
               <CardTitle className="flex items-center gap-2">
                 Raw Material Inventory
@@ -1150,7 +1150,7 @@ export default function InventoryEnhanced() {
                 Track raw materials with quantities and unit costs
               </CardDescription>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
               <Link to="/dashboard/manufacturer/raw-material-inventory">
                 <Button variant="outline" size="default" className="text-base">
                   Manage
@@ -1159,10 +1159,10 @@ export default function InventoryEnhanced() {
             </div>
           </div>
         </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
+        <CardContent className="p-6">
+          <div className="space-y-5">
             {rawMaterials.map((rm) => (
-              <div key={rm.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-4 rounded-lg border transition-all hover:shadow-md hover:bg-gray-50 gap-3">
+              <div key={rm.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-5 rounded-lg border transition-all hover:shadow-md hover:bg-gray-50 gap-4">
                 <div className="min-w-0 flex-1">
                   <p className="font-medium truncate">{rm.name}</p>
                   <p className="text-sm text-gray-500">
@@ -1171,7 +1171,7 @@ export default function InventoryEnhanced() {
                     {rm.expiry && ` • Expiry: ${rm.expiry}`}
                   </p>
                 </div>
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-6">
                   <span className="text-sm font-medium">Unit Cost: {formatCurrency(rm.unitPrice || 0)}</span>
                   <span className="text-sm text-gray-500">Total: {formatCurrency((rm.unitPrice || 0) * rm.quantity)}</span>
                 </div>
@@ -1179,11 +1179,11 @@ export default function InventoryEnhanced() {
             ))}
 
             {rawMaterials.length === 0 && (
-              <div className="text-center py-12 text-gray-500">
-                <Warehouse className="w-16 h-16 mx-auto mb-4 text-gray-300" />
-                <h3 className="text-lg font-medium mb-2">No raw materials found</h3>
-                <p className="text-sm mb-4">Add raw materials to start tracking stock and costs</p>
-                <div className="flex gap-2 justify-center">
+              <div className="text-center py-16 text-gray-500">
+                <Warehouse className="w-16 h-16 mx-auto mb-6 text-gray-300" />
+                <h3 className="text-lg font-medium mb-3">No raw materials found</h3>
+                <p className="text-sm mb-8">Add raw materials to start tracking stock and costs</p>
+                <div className="flex gap-4 justify-center">
                   <Button onClick={() => { setAddTab('raw'); setShowAddDialog(true); }}>
                     <Plus className="w-5 h-5 mr-2" />
                     Add Raw Material
