@@ -939,8 +939,8 @@ export default function InventoryEnhanced() {
 
       {/* Enhanced Product List */}
       <Card>
-        <CardHeader className="pb-4">
-          <div className="flex items-start justify-between gap-4 flex-wrap md:items-center">
+        <CardHeader className="pb-3">
+          <div className="flex items-start justify-between gap-3 flex-wrap md:items-center">
             <div>
               <CardTitle className="flex items-center gap-2">
                 Product Inventory
@@ -951,7 +951,7 @@ export default function InventoryEnhanced() {
               </CardDescription>
             </div>
             
-            <div className="flex items-center gap-3 flex-wrap justify-end">
+            <div className="flex items-center gap-2 flex-wrap justify-end">
               <SmartImportButton onImport={(t)=>{ setImportSource(t); setShowImport(true); }} />
               <Button variant="outline" size="default" className="text-base">
                 <Download className="w-4 h-4 mr-2" />
