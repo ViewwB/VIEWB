@@ -528,7 +528,7 @@ export default function InventoryEnhanced() {
               <Button
                 variant={quickFilters.starred ? 'default' : 'outline'}
                 size="default"
-                className="h-10 px-3 rounded-full whitespace-nowrap text-sm"
+                className="h-11 px-4 rounded-full whitespace-nowrap text-sm"
                 onClick={() => setQuickFilters(prev => ({ ...prev, starred: !prev.starred }))}
               >
                 <Star className="w-4 h-4 mr-1" />
@@ -538,7 +538,7 @@ export default function InventoryEnhanced() {
               <Button
                 variant={quickFilters.lowStock ? 'default' : 'outline'}
                 size="default"
-                className="h-10 px-3 rounded-full whitespace-nowrap text-sm"
+                className="h-11 px-4 rounded-full whitespace-nowrap text-sm"
                 onClick={() => setQuickFilters(prev => ({ ...prev, lowStock: !prev.lowStock }))}
               >
                 <TrendingDown className="w-4 h-4 mr-1" />
@@ -548,7 +548,7 @@ export default function InventoryEnhanced() {
               <Button
                 variant={quickFilters.outOfStock ? 'default' : 'outline'}
                 size="default"
-                className="h-10 px-3 rounded-full whitespace-nowrap text-sm"
+                className="h-11 px-4 rounded-full whitespace-nowrap text-sm"
                 onClick={() => setQuickFilters(prev => ({ ...prev, outOfStock: !prev.outOfStock }))}
               >
                 <AlertTriangle className="w-4 h-4 mr-1" />
@@ -561,7 +561,7 @@ export default function InventoryEnhanced() {
           {showFilters && (
             <Card className="border-dashed">
               <CardContent className="p-6">
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                   <div>
                     <label className="text-sm font-medium mb-2 block">Category</label>
                     <Select value={selectedCategory} onValueChange={setSelectedCategory}>
