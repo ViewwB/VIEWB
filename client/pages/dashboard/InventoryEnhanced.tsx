@@ -1269,19 +1269,23 @@ export default function InventoryEnhanced() {
             <DialogTitle>Add Inventory Item</DialogTitle>
             <DialogDescription>Choose what you want to add and fill in details. Unit costs auto-calculate.</DialogDescription>
           </DialogHeader>
-          <Tabs value={addTab} onValueChange={(v)=>{ sessionStorage.setItem('inventory_add_tab', v); setAddTab(v as any); }}>
-            <TabsList className="grid grid-cols-2 w-full">
+          <Tabs value={addTab} onValueChange={(v)=>{ sessionStorage.setItem('inventory_add_tab', v); setAddTab(v as any); }} className="mt-4">
+            <TabsList className="grid grid-cols-2 w-full mb-4">
               <TabsTrigger value="finished">Finished Product</TabsTrigger>
               {permissions.businessType !== 'retailer' && (
                 <TabsTrigger value="raw">Raw Material</TabsTrigger>
               )}
             </TabsList>
-            <TabsContent value="finished">
-              <AddProductForm onSuccess={()=>setShowAddDialog(false)} />
+            <TabsContent value="finished" className="mt-4">
+              <div className="px-2 sm:px-4">
+                <AddProductForm onSuccess={()=>setShowAddDialog(false)} />
+              </div>
             </TabsContent>
             {permissions.businessType !== 'retailer' && (
-              <TabsContent value="raw">
-                <AddRawMaterialForm onSuccess={async ()=>{ setShowAddDialog(false); try { const list = await rawMaterialRepository.getAll(); setRawMaterials(list); } catch { /* ignore */ } }} />
+              <TabsContent value="raw" className="mt-4">
+                <div className="px-2 sm:px-4">
+                  <AddRawMaterialForm onSuccess={async ()=>{ setShowAddDialog(false); try { const list = await rawMaterialRepository.getAll(); setRawMaterials(list); } catch { /* ignore */ } }} />
+                </div>
               </TabsContent>
             )}
           </Tabs>
