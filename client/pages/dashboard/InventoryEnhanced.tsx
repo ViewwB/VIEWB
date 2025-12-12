@@ -434,7 +434,7 @@ export default function InventoryEnhanced() {
     advancedFilters.stockRange.min > 0 || advancedFilters.stockRange.max < 1000;
 
   return (
-    <div className="mx-auto max-w-7xl p-4 sm:p-6 space-y-6 pb-24 safe-bottom text-[15px] md:text-[16px]">
+    <div className="mx-auto max-w-7xl p-4 sm:p-6 space-y-6 pb-24 safe-bottom text-[15px] md:text-[16px] overflow-x-hidden">
       {/* Enhanced Header with Back Button */}
       <div className={`bg-white border rounded-xl p-5 sm:p-6 transition-all ${headerSticky ? 'sticky top-4 z-40 shadow-lg' : ''}`}>
         <div className="flex flex-col gap-4">
@@ -820,8 +820,8 @@ export default function InventoryEnhanced() {
               Recently Viewed
             </CardTitle>
           </CardHeader>
-          <CardContent className="p-6">
-            <div className="flex gap-4 overflow-x-auto scrollbar-thin pb-3">
+          <CardContent>
+            <div className="flex gap-2 overflow-x-auto scrollbar-thin pb-2">
               {recentItems.slice(0, 5).map(id => {
                 const product = products.find(p => p.id === id);
                 if (!product) return null;
@@ -847,17 +847,17 @@ export default function InventoryEnhanced() {
       {/* Bulk Selection Bar */}
       {bulkSelection.selectedItems.length > 0 && (
         <Card className="border-blue-200 bg-blue-50 fixed bottom-4 left-4 right-4 z-40 sm:static sm:bottom-auto sm:left-auto sm:right-auto">
-          <CardContent className="p-6">
+          <CardContent className="p-4">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-6">
-                <div className="flex items-center gap-3">
+              <div className="flex items-center gap-4">
+                <div className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-blue-600" />
                   <span className="font-medium text-blue-900">
                     {bulkSelection.selectedItems.length} item{bulkSelection.selectedItems.length > 1 ? 's' : ''} selected
                   </span>
                 </div>
                 
-                <div className="flex gap-3">
+                <div className="flex gap-2">
                   {bulkActions.map(action => (
                     <Button
                       key={action.id}
@@ -984,13 +984,13 @@ export default function InventoryEnhanced() {
           </div>
         </CardHeader>
         
-        <CardContent className="p-6">
+        <CardContent className="p-0">
           {/* Products List */}
-          <div className="space-y-5">
+          <div className="space-y-4">
             {filteredProducts.map((product) => (
               <div
                 key={product.id}
-                className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-5 rounded-lg border transition-all hover:shadow-md ${
+                className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-4 rounded-lg border transition-all hover:shadow-md ${
                   bulkSelection.isSelected(product) ? 'bg-blue-50 border-blue-200' : 'hover:bg-gray-50'
                 }`}
                 onContextMenu={(e) => {
@@ -1021,14 +1021,14 @@ export default function InventoryEnhanced() {
                   
                   {/* Product Info */}
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-3 mb-2 text-base">
+                    <div className="flex items-center gap-2 mb-1 text-base">
                       <p className="font-medium truncate">{product.name}</p>
                       {product.starred && (
                         <Star className="w-4 h-4 text-yellow-500 fill-current flex-shrink-0" />
                       )}
                     </div>
 
-                    <p className="text-sm text-gray-500 mb-3">
+                    <p className="text-sm text-gray-500 mb-2">
                       SKU: {product.sku} • Category: {product.category}
                       {product.notes && (
                         <>
@@ -1053,7 +1053,7 @@ export default function InventoryEnhanced() {
                       </Badge>
                       
                       {product.tags && product.tags.length > 0 && (
-                        <div className="flex gap-2">
+                        <div className="flex gap-1">
                           {product.tags.slice(0, 2).map(tag => (
                             <Badge key={tag} variant="outline" className="text-xs">
                               <Tag className="w-2 h-2 mr-1" />
