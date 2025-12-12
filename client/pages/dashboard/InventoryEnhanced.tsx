@@ -820,8 +820,8 @@ export default function InventoryEnhanced() {
               Recently Viewed
             </CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="flex gap-2 overflow-x-auto scrollbar-thin pb-2">
+          <CardContent className="p-6">
+            <div className="flex gap-4 overflow-x-auto scrollbar-thin pb-3">
               {recentItems.slice(0, 5).map(id => {
                 const product = products.find(p => p.id === id);
                 if (!product) return null;
@@ -847,17 +847,17 @@ export default function InventoryEnhanced() {
       {/* Bulk Selection Bar */}
       {bulkSelection.selectedItems.length > 0 && (
         <Card className="border-blue-200 bg-blue-50 fixed bottom-4 left-4 right-4 z-40 sm:static sm:bottom-auto sm:left-auto sm:right-auto">
-          <CardContent className="p-4">
+          <CardContent className="p-6">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2">
+              <div className="flex items-center gap-6">
+                <div className="flex items-center gap-3">
                   <Check className="w-4 h-4 text-blue-600" />
                   <span className="font-medium text-blue-900">
                     {bulkSelection.selectedItems.length} item{bulkSelection.selectedItems.length > 1 ? 's' : ''} selected
                   </span>
                 </div>
                 
-                <div className="flex gap-2">
+                <div className="flex gap-3">
                   {bulkActions.map(action => (
                     <Button
                       key={action.id}
@@ -888,12 +888,12 @@ export default function InventoryEnhanced() {
       {/* Pending Stock Updates from Scanner */}
       {pendingUpdates.length > 0 && (
         <Card className="border-0 shadow-md">
-          <CardHeader>
+          <CardHeader className="pb-4">
             <CardTitle>Pending Stock Updates</CardTitle>
             <CardDescription>Edit quantities and apply</CardDescription>
           </CardHeader>
-          <CardContent>
-            <div className="space-y-3">
+          <CardContent className="p-6">
+            <div className="space-y-4">
               {pendingUpdates.map((u, idx) => (
                 <div key={u.id} className="flex items-center gap-3">
                   <div className="flex-1 truncate">{u.name}</div>
@@ -939,8 +939,8 @@ export default function InventoryEnhanced() {
 
       {/* Enhanced Product List */}
       <Card>
-        <CardHeader className="pb-3">
-          <div className="flex items-start justify-between gap-3 flex-wrap md:items-center">
+        <CardHeader className="pb-4">
+          <div className="flex items-start justify-between gap-4 flex-wrap md:items-center">
             <div>
               <CardTitle className="flex items-center gap-2">
                 Product Inventory
@@ -951,7 +951,7 @@ export default function InventoryEnhanced() {
               </CardDescription>
             </div>
             
-            <div className="flex items-center gap-2 flex-wrap justify-end">
+            <div className="flex items-center gap-3 flex-wrap justify-end">
               <SmartImportButton onImport={(t)=>{ setImportSource(t); setShowImport(true); }} />
               <Button variant="outline" size="default" className="text-base">
                 <Download className="w-4 h-4 mr-2" />
@@ -984,13 +984,13 @@ export default function InventoryEnhanced() {
           </div>
         </CardHeader>
         
-        <CardContent>
+        <CardContent className="p-6">
           {/* Products List */}
-          <div className="space-y-4">
+          <div className="space-y-5">
             {filteredProducts.map((product) => (
               <div
                 key={product.id}
-                className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-4 rounded-lg border transition-all hover:shadow-md ${
+                className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-5 rounded-lg border transition-all hover:shadow-md ${
                   bulkSelection.isSelected(product) ? 'bg-blue-50 border-blue-200' : 'hover:bg-gray-50'
                 }`}
                 onContextMenu={(e) => {
