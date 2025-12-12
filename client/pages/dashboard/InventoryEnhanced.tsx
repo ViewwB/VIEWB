@@ -434,13 +434,13 @@ export default function InventoryEnhanced() {
     advancedFilters.stockRange.min > 0 || advancedFilters.stockRange.max < 1000;
 
   return (
-    <div className="mx-auto max-w-7xl p-4 sm:p-6 space-y-6 pb-24 safe-bottom text-[15px] md:text-[16px]">
+    <div className="mx-auto max-w-7xl p-6 sm:p-8 space-y-8 pb-24 safe-bottom text-[15px] md:text-[16px]">
       {/* Enhanced Header with Back Button */}
-      <div className={`bg-white border rounded-xl p-5 sm:p-6 transition-all ${headerSticky ? 'sticky top-4 z-40 shadow-lg' : ''}`}>
-        <div className="flex flex-col gap-4">
+      <div className={`bg-white border rounded-xl p-7 sm:p-8 transition-all ${headerSticky ? 'sticky top-4 z-40 shadow-lg' : ''}`}>
+        <div className="flex flex-col gap-6">
           <BackButton />
           
-          <div className="flex flex-col sm:flex-row sm:justify-between items-start gap-3 sm:gap-4">
+          <div className="flex flex-col sm:flex-row sm:justify-between items-start gap-4 sm:gap-6">
             <div>
               <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 flex items-center gap-3">
                 <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-lg flex items-center justify-center">
@@ -473,7 +473,7 @@ export default function InventoryEnhanced() {
               </div>
             </div>
             
-            <div className="w-full grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:justify-end">
+            <div className="w-full grid grid-cols-2 gap-4 sm:flex sm:flex-wrap sm:items-center sm:justify-end">
               {undoStack.length > 0 && (
                 <Button variant="outline" size="default" className="text-base">
                   <Undo2 className="w-4 h-4 mr-2" />
@@ -512,7 +512,7 @@ export default function InventoryEnhanced() {
           </div>
 
           {/* Search and Quick Filters */}
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center">
+          <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 items-stretch sm:items-center">
             <div className="flex-1 relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
               <Input
@@ -560,7 +560,7 @@ export default function InventoryEnhanced() {
           {/* Advanced Filters Panel */}
           {showFilters && (
             <Card className="border-dashed">
-              <CardContent className="p-4">
+              <CardContent className="p-6">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                   <div>
                     <label className="text-sm font-medium mb-2 block">Category</label>
@@ -648,7 +648,7 @@ export default function InventoryEnhanced() {
 
       {/* Enhanced Alerts */}
       {(lowStockCount > 0 || outOfStockCount > 0 || expiryAlerts.length > 0) && (
-        <div className="space-y-4">
+        <div className="space-y-6">
           {outOfStockCount > 0 && (
             <Alert className="border-red-200 bg-red-50">
               <AlertTriangle className="h-4 w-4 text-red-600" />
@@ -725,7 +725,7 @@ export default function InventoryEnhanced() {
       )}
 
       {/* Quick scopes (mobile-first) */}
-      <div className="mt-2">
+      <div className="mt-6">
         <Tabs
           value={selectedTab}
           onValueChange={(v)=>{
@@ -749,9 +749,9 @@ export default function InventoryEnhanced() {
       </div>
 
       {/* Enhanced Overview Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
         <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => setSelectedTab('all')}>
-          <CardContent className="p-6">
+          <CardContent className="p-8">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-gray-600">Total Products</p>
@@ -766,7 +766,7 @@ export default function InventoryEnhanced() {
         </Card>
 
         <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => setQuickFilters(prev => ({ ...prev, lowStock: true }))}>
-          <CardContent className="p-6">
+          <CardContent className="p-8">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-gray-600">Low Stock</p>
@@ -781,7 +781,7 @@ export default function InventoryEnhanced() {
         </Card>
 
         <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => setQuickFilters(prev => ({ ...prev, outOfStock: true }))}>
-          <CardContent className="p-6">
+          <CardContent className="p-8">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-gray-600">Out of Stock</p>
@@ -796,7 +796,7 @@ export default function InventoryEnhanced() {
         </Card>
 
         <Card className="hover:shadow-lg transition-shadow">
-          <CardContent className="p-6">
+          <CardContent className="p-8">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-gray-600">Total Value</p>
