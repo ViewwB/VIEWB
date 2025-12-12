@@ -1264,7 +1264,7 @@ export default function InventoryEnhanced() {
 
       {/* Add Product/Raw Material Dialog with Tabs */}
       <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
-        <DialogContent className="sm:max-w-xl">
+        <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Add Inventory Item</DialogTitle>
             <DialogDescription>Choose what you want to add and fill in details. Unit costs auto-calculate.</DialogDescription>
