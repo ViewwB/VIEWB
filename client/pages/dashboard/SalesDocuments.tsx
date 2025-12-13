@@ -265,7 +265,7 @@ const SalesDocuments: React.FC = () => {
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
                   <p className="text-xs sm:text-sm font-semibold text-green-700 mb-2 line-clamp-1">Total Sales</p>
-                  <div className="text-2xl sm:text-3xl font-bold text-green-900 line-clamp-1">₹{invoiceService.getTotalSales().toFixed(2)}</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-green-900 line-clamp-1">₹{kpiData.totalSales.toFixed(2)}</div>
                 </div>
                 <div className="w-10 h-10 rounded-lg bg-green-200 flex items-center justify-center flex-shrink-0">
                   <DollarSign className="w-5 h-5 text-green-600" />
@@ -279,7 +279,7 @@ const SalesDocuments: React.FC = () => {
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
                   <p className="text-xs sm:text-sm font-semibold text-yellow-700 mb-2 line-clamp-1">Pending Amount</p>
-                  <div className="text-2xl sm:text-3xl font-bold text-yellow-900 line-clamp-1">₹{invoiceService.getTotalPendingAmount().toFixed(2)}</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-yellow-900 line-clamp-1">₹{kpiData.pendingAmount.toFixed(2)}</div>
                 </div>
                 <div className="w-10 h-10 rounded-lg bg-yellow-200 flex items-center justify-center flex-shrink-0">
                   <Clock className="w-5 h-5 text-yellow-600" />
@@ -293,7 +293,7 @@ const SalesDocuments: React.FC = () => {
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
                   <p className="text-xs sm:text-sm font-semibold text-blue-700 mb-2 line-clamp-1">Paid Invoices</p>
-                  <div className="text-2xl sm:text-3xl font-bold text-blue-900">{invoiceService.getPaidInvoicesCount()}</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-blue-900">{kpiData.paidCount}</div>
                 </div>
                 <div className="w-10 h-10 rounded-lg bg-blue-200 flex items-center justify-center flex-shrink-0">
                   <CheckCircle className="w-5 h-5 text-blue-600" />
@@ -307,7 +307,7 @@ const SalesDocuments: React.FC = () => {
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
                   <p className="text-xs sm:text-sm font-semibold text-red-700 mb-2 line-clamp-1">Overdue</p>
-                  <div className="text-2xl sm:text-3xl font-bold text-red-900">{invoiceService.getOverdueInvoicesCount()}</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-red-900">{kpiData.overdueCount}</div>
                 </div>
                 <div className="w-10 h-10 rounded-lg bg-red-200 flex items-center justify-center flex-shrink-0">
                   <AlertCircle className="w-5 h-5 text-red-600" />
