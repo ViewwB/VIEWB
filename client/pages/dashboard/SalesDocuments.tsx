@@ -41,6 +41,12 @@ const SalesDocuments: React.FC = () => {
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
   const [sortField, setSortField] = useState<'date' | 'amount' | 'customer'>('date');
   const [isLoading, setIsLoading] = useState(true);
+  const [kpiData, setKpiData] = useState({
+    totalSales: 0,
+    pendingAmount: 0,
+    paidCount: 0,
+    overdueCount: 0
+  });
 
   useEffect(() => {
     loadData();
@@ -48,14 +54,36 @@ const SalesDocuments: React.FC = () => {
 
   const loadData = () => {
     try {
-      setInvoices(invoiceService.getInvoices());
-      setDrafts(invoiceService.getDrafts());
+      const invoiceList = invoiceService.getInvoices();
+      setInvoices(invoiceList);
+      setDrafts(invoiceService.getDrafts() || []);
+
+      // Calculate KPI data with error handling
+      try {
+        setKpiData({
+          totalSales: invoiceService.getTotalSales() || 0,
+          pendingAmount: invoiceService.getTotalPendingAmount() || 0,
+          paidCount: invoiceService.getPaidInvoicesCount() || 0,
+          overdueCount: invoiceService.getOverdueInvoicesCount() || 0
+        });
+      } catch (kpiError) {
+        console.error('Error calculating KPI data:', kpiError);
+        setKpiData({
+          totalSales: 0,
+          pendingAmount: 0,
+          paidCount: 0,
+          overdueCount: 0
+        });
+      }
     } catch (error) {
+      console.error('Error loading sales documents:', error);
       toast({
         title: "Error",
         description: "Failed to load sales documents",
         variant: "destructive"
       });
+      setInvoices([]);
+      setDrafts([]);
     } finally {
       setIsLoading(false);
     }
