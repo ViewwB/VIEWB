@@ -428,7 +428,7 @@ const SalesDocuments: React.FC = () => {
                         </div>
                         <div className="flex flex-wrap gap-2 lg:flex-nowrap">
                           <Link to={`/dashboard/sales-documents/invoice/${invoice.id}`}>
-                            <Button variant="outline" size="sm" className="h-10 rounded-lg font-medium hover:bg-blue-50 hover:border-blue-300 transition-all">
+                            <Button variant="outline" size="sm" className="h-10 rounded-lg font-medium hover:bg-blue-50 hover:border-blue-300 active:bg-blue-100 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105 active:scale-95">
                               <Eye className="w-4 h-4 mr-2" />
                               <span className="hidden sm:inline">View</span>
                             </Button>
@@ -437,14 +437,14 @@ const SalesDocuments: React.FC = () => {
                             variant="outline"
                             size="sm"
                             onClick={() => handleDownloadInvoice(invoice)}
-                            className="h-10 rounded-lg font-medium hover:bg-green-50 hover:border-green-300 transition-all"
+                            className="h-10 rounded-lg font-medium hover:bg-green-50 hover:border-green-300 active:bg-green-100 focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105 active:scale-95"
                           >
                             <Download className="w-4 h-4 mr-2" />
                             <span className="hidden sm:inline">Download</span>
                           </Button>
                           <AlertDialog>
                             <AlertDialogTrigger asChild>
-                              <Button variant="outline" size="sm" className="text-red-600 hover:text-red-700 h-10 rounded-lg font-medium">
+                              <Button variant="outline" size="sm" className="text-red-600 hover:text-red-700 hover:bg-red-50 hover:border-red-300 active:bg-red-100 h-10 rounded-lg font-medium focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105 active:scale-95">
                                 <Trash2 className="w-4 h-4" />
                               </Button>
                             </AlertDialogTrigger>
@@ -456,10 +456,10 @@ const SalesDocuments: React.FC = () => {
                                 </AlertDialogDescription>
                               </AlertDialogHeader>
                               <AlertDialogFooter>
-                                <AlertDialogCancel className="rounded-lg">Cancel</AlertDialogCancel>
+                                <AlertDialogCancel className="rounded-lg hover:bg-gray-100 active:bg-gray-200 transition-all duration-200">Cancel</AlertDialogCancel>
                                 <AlertDialogAction
                                   onClick={() => handleDeleteInvoice(invoice.id)}
-                                  className="bg-red-600 hover:bg-red-700 rounded-lg"
+                                  className="bg-red-600 hover:bg-red-700 active:bg-red-800 focus:ring-2 focus:ring-red-500 focus:ring-offset-2 rounded-lg transition-all duration-200 transform hover:scale-105 active:scale-95"
                                 >
                                   Delete
                                 </AlertDialogAction>
