@@ -103,6 +103,7 @@ const App = () => {
             <Route path="/" element={<Index />} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/signin" element={<Signin />} />
+            <Route path="/owner-signin" element={<OwnerSignin />} />
             <Route
               path="/dashboard"
               element={
