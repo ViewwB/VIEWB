@@ -362,7 +362,7 @@ const SalesDocuments: React.FC = () => {
                     <Button
                       variant="outline"
                       size="icon"
-                      className="h-11 rounded-lg"
+                      className="h-11 rounded-lg hover:bg-gray-100 active:bg-gray-200 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105 active:scale-95"
                       onClick={() => setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')}
                     >
                       {sortOrder === 'asc' ? <SortAsc className="w-4 h-4" /> : <SortDesc className="w-4 h-4" />}
