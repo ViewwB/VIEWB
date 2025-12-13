@@ -33,6 +33,11 @@ interface StaffSigninData {
   email: string
 }
 
+interface OwnerSigninData {
+  businessCode: string
+  ownerPassword: string
+}
+
 interface AuthTokens {
   accessToken: string
   refreshToken: string
