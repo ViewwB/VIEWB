@@ -1155,4 +1155,4 @@ class AuthService {
 }
 
 export const authService = new AuthService()
-export type { AuthUser, OwnerSignupData, StaffSigninData, AuthTokens, Business }
+export type { AuthUser, OwnerSignupData, StaffSigninData, OwnerSigninData, AuthTokens, Business }
