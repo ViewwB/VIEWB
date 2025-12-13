@@ -98,14 +98,19 @@ export default function Index() {
               </span>
             </div>
             
-            <div className="flex items-center space-x-3 sm:space-x-4">
+            <div className="flex items-center space-x-2 sm:space-x-3">
+              <Link to="/owner-signin">
+                <Button variant="ghost" className="text-gray-600 hover:text-gray-900 text-xs sm:text-base">
+                  Owner Sign In
+                </Button>
+              </Link>
               <Link to="/signin">
-                <Button variant="ghost" className="text-gray-600 hover:text-gray-900">
-                  Sign In
+                <Button variant="ghost" className="text-gray-600 hover:text-gray-900 text-xs sm:text-base">
+                  Staff Sign In
                 </Button>
               </Link>
               <Link to="/signup">
-                <Button className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-lg hover:shadow-xl transition-all duration-200">
+                <Button className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-lg hover:shadow-xl transition-all duration-200 text-xs sm:text-base">
                   Get Started
                 </Button>
               </Link>
