@@ -717,53 +717,55 @@ const StaffManagementSystem: React.FC = () => {
               </DialogDescription>
             </DialogHeader>
             {selectedStaff && (
-              <div className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <h4 className="font-semibold mb-3">Personal Information</h4>
-                    <div className="space-y-2 text-sm">
-                      <p><strong>Name:</strong> {selectedStaff.name}</p>
-                      <p><strong>Phone:</strong> {selectedStaff.phone}</p>
-                      {selectedStaff.email && <p><strong>Email:</strong> {selectedStaff.email}</p>}
-                      <p><strong>Join Date:</strong> {new Date(selectedStaff.joinDate).toLocaleDateString()}</p>
-                      <div className="flex items-center gap-2">
-                        <strong>Role:</strong> {getRoleBadge(selectedStaff.role)}
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <strong>Status:</strong> 
-                        <Badge variant={selectedStaff.isActive ? "default" : "secondary"}>
-                          {selectedStaff.isActive ? 'Active' : 'Inactive'}
-                        </Badge>
-                      </div>
-                    </div>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold mb-3">Performance Metrics</h4>
-                    <div className="space-y-2 text-sm">
-                      <p><strong>Total Sales:</strong> ₹{(selectedStaff.totalSales || 0).toFixed(2)}</p>
-                      <p><strong>Commission Earned:</strong> ₹{(selectedStaff.commissionEarned || 0).toFixed(2)}</p>
-                      <p><strong>Tasks Completed:</strong> {selectedStaff.tasksCompleted || 0}</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div>
-                  <h4 className="font-semibold mb-3">Recent Tasks</h4>
-                  <div className="space-y-2 max-h-40 overflow-y-auto">
-                    {getStaffTasks(selectedStaff.id).slice(0, 5).map((task) => (
-                      <div key={task.id} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-                        <div>
-                          <p className="font-medium text-sm">{task.title}</p>
-                          <p className="text-xs text-gray-600">{task.description}</p>
+              <div className="px-5 py-4 overflow-y-auto">
+                <div className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <h4 className="font-semibold mb-3">Personal Information</h4>
+                      <div className="space-y-3 text-sm">
+                        <p><strong>Name:</strong> {selectedStaff.name}</p>
+                        <p><strong>Phone:</strong> {selectedStaff.phone}</p>
+                        {selectedStaff.email && <p><strong>Email:</strong> {selectedStaff.email}</p>}
+                        <p><strong>Join Date:</strong> {new Date(selectedStaff.joinDate).toLocaleDateString()}</p>
+                        <div className="flex items-center gap-2">
+                          <strong>Role:</strong> {getRoleBadge(selectedStaff.role)}
                         </div>
-                        <Badge variant={task.status === 'completed' ? 'default' : 'secondary'}>
-                          {task.status}
-                        </Badge>
+                        <div className="flex items-center gap-2">
+                          <strong>Status:</strong>
+                          <Badge variant={selectedStaff.isActive ? "default" : "secondary"}>
+                            {selectedStaff.isActive ? 'Active' : 'Inactive'}
+                          </Badge>
+                        </div>
                       </div>
-                    ))}
-                    {getStaffTasks(selectedStaff.id).length === 0 && (
-                      <p className="text-sm text-gray-500 text-center py-4">No tasks assigned</p>
-                    )}
+                    </div>
+                    <div>
+                      <h4 className="font-semibold mb-3">Performance Metrics</h4>
+                      <div className="space-y-3 text-sm">
+                        <p><strong>Total Sales:</strong> ₹{(selectedStaff.totalSales || 0).toFixed(2)}</p>
+                        <p><strong>Commission Earned:</strong> ₹{(selectedStaff.commissionEarned || 0).toFixed(2)}</p>
+                        <p><strong>Tasks Completed:</strong> {selectedStaff.tasksCompleted || 0}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold mb-3">Recent Tasks</h4>
+                    <div className="space-y-3 max-h-40 overflow-y-auto">
+                      {getStaffTasks(selectedStaff.id).slice(0, 5).map((task) => (
+                        <div key={task.id} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <p className="font-medium text-sm">{task.title}</p>
+                            <p className="text-xs text-gray-600">{task.description}</p>
+                          </div>
+                          <Badge variant={task.status === 'completed' ? 'default' : 'secondary'}>
+                            {task.status}
+                          </Badge>
+                        </div>
+                      ))}
+                      {getStaffTasks(selectedStaff.id).length === 0 && (
+                        <p className="text-sm text-gray-500 text-center py-4">No tasks assigned</p>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
