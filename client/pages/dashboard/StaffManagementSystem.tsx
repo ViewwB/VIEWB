@@ -321,8 +321,9 @@ const StaffManagementSystem: React.FC = () => {
                   Enter staff member details to add them to your team
                 </DialogDescription>
               </DialogHeader>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-2">
+              <div className="px-5 py-4 overflow-y-auto">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-3">
                   <Label htmlFor="name">Full Name *</Label>
                   <Input
                     id="name"
@@ -331,8 +332,8 @@ const StaffManagementSystem: React.FC = () => {
                     placeholder="Enter full name"
                   />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="role">Role *</Label>
+                  <div className="space-y-3">
+                    <Label htmlFor="role">Role *</Label>
                   <Select value={formData.role} onValueChange={(value) => setFormData(prev => ({ ...prev, role: value as UserRole }))}>
                     <SelectTrigger>
                       <SelectValue />
@@ -345,18 +346,18 @@ const StaffManagementSystem: React.FC = () => {
                       ))}
                     </SelectContent>
                   </Select>
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="phone">Phone Number *</Label>
+                  </div>
+                  <div className="space-y-3">
+                    <Label htmlFor="phone">Phone Number *</Label>
                   <Input
                     id="phone"
                     value={formData.phone}
                     onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
                     placeholder="+91 98765 43210"
                   />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email Address</Label>
+                  </div>
+                  <div className="space-y-3">
+                    <Label htmlFor="email">Email Address</Label>
                   <Input
                     id="email"
                     type="email"
@@ -364,15 +365,16 @@ const StaffManagementSystem: React.FC = () => {
                     onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
                     placeholder="email@example.com"
                   />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="joinDate">Join Date *</Label>
+                  </div>
+                  <div className="space-y-3">
+                    <Label htmlFor="joinDate">Join Date *</Label>
                   <Input
                     id="joinDate"
                     type="date"
                     value={formData.joinDate}
                     onChange={(e) => setFormData(prev => ({ ...prev, joinDate: e.target.value }))}
                   />
+                  </div>
                 </div>
               </div>
               <DialogFooter>
