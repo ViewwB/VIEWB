@@ -86,13 +86,14 @@ export default function BackButton({
   const breadcrumbs = showBreadcrumb ? generateBreadcrumbs() : [];
 
   return (
-    <div data-back-button className={`flex flex-wrap items-center gap-2 sm:gap-4 min-w-0 ${className}`}>
+    <div data-back-button className={`flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4 min-w-0 w-full ${className}`}>
       {/* Back Button */}
       <Button
         variant="outline"
         size="sm"
         onClick={handleBack}
-        className="flex items-center gap-2 hover:bg-gray-50 transition-colors shrink-0"
+        className="flex items-center gap-2 hover:bg-gray-50 transition-colors shrink-0 min-h-[44px] md:min-h-auto"
+        title="Go back to previous page"
       >
         <ArrowLeft className="w-4 h-4" />
         <span className="hidden sm:inline">Back</span>
@@ -100,7 +101,7 @@ export default function BackButton({
 
       {/* Breadcrumb Navigation */}
       {showBreadcrumb && breadcrumbs.length > 1 && (
-        <nav className="flex flex-nowrap items-center space-x-1 text-xs sm:text-sm text-gray-600 overflow-hidden min-w-0">
+        <nav className="flex flex-nowrap items-center space-x-1 text-xs sm:text-sm text-gray-600 overflow-x-auto min-w-0 pb-2 sm:pb-0">
           {breadcrumbs.map((item, index) => (
             <React.Fragment key={index}>
               {index > 0 && (
