@@ -321,7 +321,7 @@ const StaffManagementSystem: React.FC = () => {
                   Enter staff member details to add them to your team
                 </DialogDescription>
               </DialogHeader>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="name">Full Name *</Label>
                   <Input
@@ -635,7 +635,7 @@ const StaffManagementSystem: React.FC = () => {
                 Update staff member details
               </DialogDescription>
             </DialogHeader>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="edit-name">Full Name *</Label>
                 <Input
@@ -714,7 +714,7 @@ const StaffManagementSystem: React.FC = () => {
             </DialogHeader>
             {selectedStaff && (
               <div className="space-y-6">
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <h4 className="font-semibold mb-3">Personal Information</h4>
                     <div className="space-y-2 text-sm">
