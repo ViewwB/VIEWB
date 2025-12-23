@@ -321,58 +321,60 @@ const StaffManagementSystem: React.FC = () => {
                   Enter staff member details to add them to your team
                 </DialogDescription>
               </DialogHeader>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="name">Full Name *</Label>
-                  <Input
-                    id="name"
-                    value={formData.name}
-                    onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                    placeholder="Enter full name"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="role">Role *</Label>
-                  <Select value={formData.role} onValueChange={(value) => setFormData(prev => ({ ...prev, role: value as UserRole }))}>
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {roleOptions.map(role => (
-                        <SelectItem key={role} value={role}>
-                          {role.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="phone">Phone Number *</Label>
-                  <Input
-                    id="phone"
-                    value={formData.phone}
-                    onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
-                    placeholder="+91 98765 43210"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email Address</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
-                    placeholder="email@example.com"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="joinDate">Join Date *</Label>
-                  <Input
-                    id="joinDate"
-                    type="date"
-                    value={formData.joinDate}
-                    onChange={(e) => setFormData(prev => ({ ...prev, joinDate: e.target.value }))}
-                  />
+              <div className="px-5 py-4 overflow-y-auto">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-3">
+                    <Label htmlFor="name">Full Name *</Label>
+                    <Input
+                      id="name"
+                      value={formData.name}
+                      onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                      placeholder="Enter full name"
+                    />
+                  </div>
+                  <div className="space-y-3">
+                    <Label htmlFor="role">Role *</Label>
+                    <Select value={formData.role} onValueChange={(value) => setFormData(prev => ({ ...prev, role: value as UserRole }))}>
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {roleOptions.map(role => (
+                          <SelectItem key={role} value={role}>
+                            {role.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="space-y-3">
+                    <Label htmlFor="phone">Phone Number *</Label>
+                    <Input
+                      id="phone"
+                      value={formData.phone}
+                      onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
+                      placeholder="+91 98765 43210"
+                    />
+                  </div>
+                  <div className="space-y-3">
+                    <Label htmlFor="email">Email Address</Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      value={formData.email}
+                      onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
+                      placeholder="email@example.com"
+                    />
+                  </div>
+                  <div className="space-y-3">
+                    <Label htmlFor="joinDate">Join Date *</Label>
+                    <Input
+                      id="joinDate"
+                      type="date"
+                      value={formData.joinDate}
+                      onChange={(e) => setFormData(prev => ({ ...prev, joinDate: e.target.value }))}
+                    />
+                  </div>
                 </div>
               </div>
               <DialogFooter>
@@ -635,58 +637,60 @@ const StaffManagementSystem: React.FC = () => {
                 Update staff member details
               </DialogDescription>
             </DialogHeader>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="edit-name">Full Name *</Label>
-                <Input
-                  id="edit-name"
-                  value={formData.name}
-                  onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                  placeholder="Enter full name"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="edit-role">Role *</Label>
-                <Select value={formData.role} onValueChange={(value) => setFormData(prev => ({ ...prev, role: value as UserRole }))}>
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {roleOptions.map(role => (
-                      <SelectItem key={role} value={role}>
-                        {role.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="edit-phone">Phone Number *</Label>
-                <Input
-                  id="edit-phone"
-                  value={formData.phone}
-                  onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
-                  placeholder="+91 98765 43210"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="edit-email">Email Address</Label>
-                <Input
-                  id="edit-email"
-                  type="email"
-                  value={formData.email}
-                  onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
-                  placeholder="email@example.com"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="edit-joinDate">Join Date *</Label>
-                <Input
-                  id="edit-joinDate"
-                  type="date"
-                  value={formData.joinDate}
-                  onChange={(e) => setFormData(prev => ({ ...prev, joinDate: e.target.value }))}
-                />
+            <div className="px-5 py-4 overflow-y-auto">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-3">
+                  <Label htmlFor="edit-name">Full Name *</Label>
+                  <Input
+                    id="edit-name"
+                    value={formData.name}
+                    onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                    placeholder="Enter full name"
+                  />
+                </div>
+                <div className="space-y-3">
+                  <Label htmlFor="edit-role">Role *</Label>
+                  <Select value={formData.role} onValueChange={(value) => setFormData(prev => ({ ...prev, role: value as UserRole }))}>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {roleOptions.map(role => (
+                        <SelectItem key={role} value={role}>
+                          {role.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-3">
+                  <Label htmlFor="edit-phone">Phone Number *</Label>
+                  <Input
+                    id="edit-phone"
+                    value={formData.phone}
+                    onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
+                    placeholder="+91 98765 43210"
+                  />
+                </div>
+                <div className="space-y-3">
+                  <Label htmlFor="edit-email">Email Address</Label>
+                  <Input
+                    id="edit-email"
+                    type="email"
+                    value={formData.email}
+                    onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
+                    placeholder="email@example.com"
+                  />
+                </div>
+                <div className="space-y-3">
+                  <Label htmlFor="edit-joinDate">Join Date *</Label>
+                  <Input
+                    id="edit-joinDate"
+                    type="date"
+                    value={formData.joinDate}
+                    onChange={(e) => setFormData(prev => ({ ...prev, joinDate: e.target.value }))}
+                  />
+                </div>
               </div>
             </div>
             <DialogFooter>
@@ -713,53 +717,55 @@ const StaffManagementSystem: React.FC = () => {
               </DialogDescription>
             </DialogHeader>
             {selectedStaff && (
-              <div className="space-y-6">
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <h4 className="font-semibold mb-3">Personal Information</h4>
-                    <div className="space-y-2 text-sm">
-                      <p><strong>Name:</strong> {selectedStaff.name}</p>
-                      <p><strong>Phone:</strong> {selectedStaff.phone}</p>
-                      {selectedStaff.email && <p><strong>Email:</strong> {selectedStaff.email}</p>}
-                      <p><strong>Join Date:</strong> {new Date(selectedStaff.joinDate).toLocaleDateString()}</p>
-                      <div className="flex items-center gap-2">
-                        <strong>Role:</strong> {getRoleBadge(selectedStaff.role)}
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <strong>Status:</strong> 
-                        <Badge variant={selectedStaff.isActive ? "default" : "secondary"}>
-                          {selectedStaff.isActive ? 'Active' : 'Inactive'}
-                        </Badge>
-                      </div>
-                    </div>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold mb-3">Performance Metrics</h4>
-                    <div className="space-y-2 text-sm">
-                      <p><strong>Total Sales:</strong> ₹{(selectedStaff.totalSales || 0).toFixed(2)}</p>
-                      <p><strong>Commission Earned:</strong> ₹{(selectedStaff.commissionEarned || 0).toFixed(2)}</p>
-                      <p><strong>Tasks Completed:</strong> {selectedStaff.tasksCompleted || 0}</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div>
-                  <h4 className="font-semibold mb-3">Recent Tasks</h4>
-                  <div className="space-y-2 max-h-40 overflow-y-auto">
-                    {getStaffTasks(selectedStaff.id).slice(0, 5).map((task) => (
-                      <div key={task.id} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-                        <div>
-                          <p className="font-medium text-sm">{task.title}</p>
-                          <p className="text-xs text-gray-600">{task.description}</p>
+              <div className="px-5 py-4 overflow-y-auto">
+                <div className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <h4 className="font-semibold mb-3">Personal Information</h4>
+                      <div className="space-y-3 text-sm">
+                        <p><strong>Name:</strong> {selectedStaff.name}</p>
+                        <p><strong>Phone:</strong> {selectedStaff.phone}</p>
+                        {selectedStaff.email && <p><strong>Email:</strong> {selectedStaff.email}</p>}
+                        <p><strong>Join Date:</strong> {new Date(selectedStaff.joinDate).toLocaleDateString()}</p>
+                        <div className="flex items-center gap-2">
+                          <strong>Role:</strong> {getRoleBadge(selectedStaff.role)}
                         </div>
-                        <Badge variant={task.status === 'completed' ? 'default' : 'secondary'}>
-                          {task.status}
-                        </Badge>
+                        <div className="flex items-center gap-2">
+                          <strong>Status:</strong>
+                          <Badge variant={selectedStaff.isActive ? "default" : "secondary"}>
+                            {selectedStaff.isActive ? 'Active' : 'Inactive'}
+                          </Badge>
+                        </div>
                       </div>
-                    ))}
-                    {getStaffTasks(selectedStaff.id).length === 0 && (
-                      <p className="text-sm text-gray-500 text-center py-4">No tasks assigned</p>
-                    )}
+                    </div>
+                    <div>
+                      <h4 className="font-semibold mb-3">Performance Metrics</h4>
+                      <div className="space-y-3 text-sm">
+                        <p><strong>Total Sales:</strong> ₹{(selectedStaff.totalSales || 0).toFixed(2)}</p>
+                        <p><strong>Commission Earned:</strong> ₹{(selectedStaff.commissionEarned || 0).toFixed(2)}</p>
+                        <p><strong>Tasks Completed:</strong> {selectedStaff.tasksCompleted || 0}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold mb-3">Recent Tasks</h4>
+                    <div className="space-y-3 max-h-40 overflow-y-auto">
+                      {getStaffTasks(selectedStaff.id).slice(0, 5).map((task) => (
+                        <div key={task.id} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <p className="font-medium text-sm">{task.title}</p>
+                            <p className="text-xs text-gray-600">{task.description}</p>
+                          </div>
+                          <Badge variant={task.status === 'completed' ? 'default' : 'secondary'}>
+                            {task.status}
+                          </Badge>
+                        </div>
+                      ))}
+                      {getStaffTasks(selectedStaff.id).length === 0 && (
+                        <p className="text-sm text-gray-500 text-center py-4">No tasks assigned</p>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>

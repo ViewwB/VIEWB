@@ -241,10 +241,9 @@ export default function CommissionManagement() {
   };
 
   const exportCommissionData = () => {
-    const summary = getCommissionSummary();
     const csvContent = [
       ['Staff Name', 'Total Sales', 'Total Commission', 'Pending Commission', 'Paid Commission', 'Transactions'],
-      ...summary.map(item => [
+      ...commissionSummary.map(item => [
         item.staffName,
         item.totalSales,
         item.totalCommission,

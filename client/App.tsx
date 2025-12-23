@@ -11,6 +11,7 @@ import React, { useEffect, lazy, Suspense } from "react"
 import Index from "./pages/Index"
 import Signup from "./pages/Signup"
 import Signin from "./pages/Signin"
+import OwnerSignin from "./pages/OwnerSignin"
 import Dashboard from "./pages/Dashboard"
 import AdvancedAnalytics from "./pages/dashboard/AdvancedAnalytics"
 import AIAssistant from "./pages/dashboard/AIAssistant"
@@ -102,6 +103,7 @@ const App = () => {
             <Route path="/" element={<Index />} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/signin" element={<Signin />} />
+            <Route path="/owner-signin" element={<OwnerSignin />} />
             <Route
               path="/dashboard"
               element={

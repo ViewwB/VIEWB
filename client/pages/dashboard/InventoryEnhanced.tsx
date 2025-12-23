@@ -434,7 +434,7 @@ export default function InventoryEnhanced() {
     advancedFilters.stockRange.min > 0 || advancedFilters.stockRange.max < 1000;
 
   return (
-    <div className="mx-auto max-w-7xl p-4 sm:p-6 space-y-6 pb-24 safe-bottom text-[15px] md:text-[16px]">
+    <div className="mx-auto max-w-7xl p-4 sm:p-6 space-y-6 pb-24 safe-bottom text-[15px] md:text-[16px] overflow-x-hidden">
       {/* Enhanced Header with Back Button */}
       <div className={`bg-white border rounded-xl p-5 sm:p-6 transition-all ${headerSticky ? 'sticky top-4 z-40 shadow-lg' : ''}`}>
         <div className="flex flex-col gap-4">
@@ -528,7 +528,7 @@ export default function InventoryEnhanced() {
               <Button
                 variant={quickFilters.starred ? 'default' : 'outline'}
                 size="default"
-                className="h-10 px-3 rounded-full whitespace-nowrap text-sm"
+                className="h-11 px-4 rounded-full whitespace-nowrap text-sm"
                 onClick={() => setQuickFilters(prev => ({ ...prev, starred: !prev.starred }))}
               >
                 <Star className="w-4 h-4 mr-1" />
@@ -538,7 +538,7 @@ export default function InventoryEnhanced() {
               <Button
                 variant={quickFilters.lowStock ? 'default' : 'outline'}
                 size="default"
-                className="h-10 px-3 rounded-full whitespace-nowrap text-sm"
+                className="h-11 px-4 rounded-full whitespace-nowrap text-sm"
                 onClick={() => setQuickFilters(prev => ({ ...prev, lowStock: !prev.lowStock }))}
               >
                 <TrendingDown className="w-4 h-4 mr-1" />
@@ -548,7 +548,7 @@ export default function InventoryEnhanced() {
               <Button
                 variant={quickFilters.outOfStock ? 'default' : 'outline'}
                 size="default"
-                className="h-10 px-3 rounded-full whitespace-nowrap text-sm"
+                className="h-11 px-4 rounded-full whitespace-nowrap text-sm"
                 onClick={() => setQuickFilters(prev => ({ ...prev, outOfStock: !prev.outOfStock }))}
               >
                 <AlertTriangle className="w-4 h-4 mr-1" />
@@ -560,8 +560,8 @@ export default function InventoryEnhanced() {
           {/* Advanced Filters Panel */}
           {showFilters && (
             <Card className="border-dashed">
-              <CardContent className="p-4">
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <CardContent className="p-6">
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                   <div>
                     <label className="text-sm font-medium mb-2 block">Category</label>
                     <Select value={selectedCategory} onValueChange={setSelectedCategory}>
@@ -749,14 +749,14 @@ export default function InventoryEnhanced() {
       </div>
 
       {/* Enhanced Overview Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => setSelectedTab('all')}>
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-gray-600">Total Products</p>
-                <p className="text-2xl font-bold mt-2">{products.length}</p>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-2xl font-bold mt-3">{products.length}</p>
+                <p className="text-xs text-gray-500 mt-2">
                   {filteredProducts.length} filtered
                 </p>
               </div>
@@ -770,8 +770,8 @@ export default function InventoryEnhanced() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-gray-600">Low Stock</p>
-                <p className="text-2xl font-bold mt-2 text-orange-600">{lowStockCount}</p>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-2xl font-bold mt-3 text-orange-600">{lowStockCount}</p>
+                <p className="text-xs text-gray-500 mt-2">
                   Needs attention
                 </p>
               </div>
@@ -785,8 +785,8 @@ export default function InventoryEnhanced() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-gray-600">Out of Stock</p>
-                <p className="text-2xl font-bold mt-2 text-red-600">{outOfStockCount}</p>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-2xl font-bold mt-3 text-red-600">{outOfStockCount}</p>
+                <p className="text-xs text-gray-500 mt-2">
                   Urgent restocking
                 </p>
               </div>
@@ -800,8 +800,8 @@ export default function InventoryEnhanced() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-gray-600">Total Value</p>
-                <p className="text-2xl font-bold mt-2">{formatCurrency(totalValue)}</p>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-2xl font-bold mt-3">{formatCurrency(totalValue)}</p>
+                <p className="text-xs text-gray-500 mt-2">
                   Inventory worth
                 </p>
               </div>
@@ -984,7 +984,7 @@ export default function InventoryEnhanced() {
           </div>
         </CardHeader>
         
-        <CardContent>
+        <CardContent className="p-0">
           {/* Products List */}
           <div className="space-y-4">
             {filteredProducts.map((product) => (
@@ -1027,7 +1027,7 @@ export default function InventoryEnhanced() {
                         <Star className="w-4 h-4 text-yellow-500 fill-current flex-shrink-0" />
                       )}
                     </div>
-                    
+
                     <p className="text-sm text-gray-500 mb-2">
                       SKU: {product.sku} • Category: {product.category}
                       {product.notes && (
@@ -1264,24 +1264,28 @@ export default function InventoryEnhanced() {
 
       {/* Add Product/Raw Material Dialog with Tabs */}
       <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
-        <DialogContent className="sm:max-w-xl">
+        <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Add Inventory Item</DialogTitle>
             <DialogDescription>Choose what you want to add and fill in details. Unit costs auto-calculate.</DialogDescription>
           </DialogHeader>
-          <Tabs value={addTab} onValueChange={(v)=>{ sessionStorage.setItem('inventory_add_tab', v); setAddTab(v as any); }}>
-            <TabsList className="grid grid-cols-2 w-full">
+          <Tabs value={addTab} onValueChange={(v)=>{ sessionStorage.setItem('inventory_add_tab', v); setAddTab(v as any); }} className="mt-4">
+            <TabsList className="grid grid-cols-2 w-full mb-4">
               <TabsTrigger value="finished">Finished Product</TabsTrigger>
               {permissions.businessType !== 'retailer' && (
                 <TabsTrigger value="raw">Raw Material</TabsTrigger>
               )}
             </TabsList>
-            <TabsContent value="finished">
-              <AddProductForm onSuccess={()=>setShowAddDialog(false)} />
+            <TabsContent value="finished" className="mt-4">
+              <div className="px-2 sm:px-4">
+                <AddProductForm onSuccess={()=>setShowAddDialog(false)} />
+              </div>
             </TabsContent>
             {permissions.businessType !== 'retailer' && (
-              <TabsContent value="raw">
-                <AddRawMaterialForm onSuccess={async ()=>{ setShowAddDialog(false); try { const list = await rawMaterialRepository.getAll(); setRawMaterials(list); } catch { /* ignore */ } }} />
+              <TabsContent value="raw" className="mt-4">
+                <div className="px-2 sm:px-4">
+                  <AddRawMaterialForm onSuccess={async ()=>{ setShowAddDialog(false); try { const list = await rawMaterialRepository.getAll(); setRawMaterials(list); } catch { /* ignore */ } }} />
+                </div>
               </TabsContent>
             )}
           </Tabs>

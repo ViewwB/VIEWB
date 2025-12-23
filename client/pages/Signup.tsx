@@ -407,11 +407,17 @@ export default function Signup() {
                 </Button>
               </form>
 
-              <div className="mt-6 text-center">
+              <div className="space-y-3 pt-4 border-t border-gray-200 text-center">
+                <p className="text-sm text-gray-600">
+                  Business owner?{" "}
+                  <Link to="/owner-signin" className="text-blue-600 hover:text-blue-700 font-medium">
+                    Sign in as owner
+                  </Link>
+                </p>
                 <p className="text-sm text-gray-600">
                   Already have a business?{" "}
                   <Link to="/signin" className="text-blue-600 hover:text-blue-700 font-medium">
-                    Staff sign in here
+                    Staff sign in
                   </Link>
                 </p>
               </div>

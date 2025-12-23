@@ -41,6 +41,12 @@ const SalesDocuments: React.FC = () => {
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
   const [sortField, setSortField] = useState<'date' | 'amount' | 'customer'>('date');
   const [isLoading, setIsLoading] = useState(true);
+  const [kpiData, setKpiData] = useState({
+    totalSales: 0,
+    pendingAmount: 0,
+    paidCount: 0,
+    overdueCount: 0
+  });
 
   useEffect(() => {
     loadData();
@@ -48,14 +54,36 @@ const SalesDocuments: React.FC = () => {
 
   const loadData = () => {
     try {
-      setInvoices(invoiceService.getInvoices());
-      setDrafts(invoiceService.getDrafts());
+      const invoiceList = invoiceService.getInvoices();
+      setInvoices(invoiceList);
+      setDrafts(invoiceService.getDrafts() || []);
+
+      // Calculate KPI data with error handling
+      try {
+        setKpiData({
+          totalSales: invoiceService.getTotalSales() || 0,
+          pendingAmount: invoiceService.getTotalPendingAmount() || 0,
+          paidCount: invoiceService.getPaidInvoicesCount() || 0,
+          overdueCount: invoiceService.getOverdueInvoicesCount() || 0
+        });
+      } catch (kpiError) {
+        console.error('Error calculating KPI data:', kpiError);
+        setKpiData({
+          totalSales: 0,
+          pendingAmount: 0,
+          paidCount: 0,
+          overdueCount: 0
+        });
+      }
     } catch (error) {
+      console.error('Error loading sales documents:', error);
       toast({
         title: "Error",
         description: "Failed to load sales documents",
         variant: "destructive"
       });
+      setInvoices([]);
+      setDrafts([]);
     } finally {
       setIsLoading(false);
     }
@@ -209,7 +237,12 @@ const SalesDocuments: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-50 overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 py-4 sm:py-6 lg:py-8">
-        
+
+        {/* Back Navigation */}
+        <div className="mb-6">
+          <BackButton />
+        </div>
+
         {/* Header */}
         <div className="mb-6 sm:mb-8">
           <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4">
@@ -222,7 +255,7 @@ const SalesDocuments: React.FC = () => {
               </p>
             </div>
 
-            <Button className="h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-6 flex items-center gap-2 flex-shrink-0 font-medium">
+            <Button className="h-12 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 text-white rounded-xl px-6 flex items-center gap-2 flex-shrink-0 font-medium transition-all duration-200 transform hover:scale-105 active:scale-95">
               <Plus className="w-5 h-5" />
               <span className="hidden sm:inline">New Invoice</span>
               <span className="sm:hidden">New</span>
@@ -237,7 +270,7 @@ const SalesDocuments: React.FC = () => {
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
                   <p className="text-xs sm:text-sm font-semibold text-green-700 mb-2 line-clamp-1">Total Sales</p>
-                  <div className="text-2xl sm:text-3xl font-bold text-green-900 line-clamp-1">₹{invoiceService.getTotalSales().toFixed(2)}</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-green-900 line-clamp-1">₹{kpiData.totalSales.toFixed(2)}</div>
                 </div>
                 <div className="w-10 h-10 rounded-lg bg-green-200 flex items-center justify-center flex-shrink-0">
                   <DollarSign className="w-5 h-5 text-green-600" />
@@ -251,7 +284,7 @@ const SalesDocuments: React.FC = () => {
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
                   <p className="text-xs sm:text-sm font-semibold text-yellow-700 mb-2 line-clamp-1">Pending Amount</p>
-                  <div className="text-2xl sm:text-3xl font-bold text-yellow-900 line-clamp-1">₹{invoiceService.getTotalPendingAmount().toFixed(2)}</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-yellow-900 line-clamp-1">₹{kpiData.pendingAmount.toFixed(2)}</div>
                 </div>
                 <div className="w-10 h-10 rounded-lg bg-yellow-200 flex items-center justify-center flex-shrink-0">
                   <Clock className="w-5 h-5 text-yellow-600" />
@@ -265,7 +298,7 @@ const SalesDocuments: React.FC = () => {
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
                   <p className="text-xs sm:text-sm font-semibold text-blue-700 mb-2 line-clamp-1">Paid Invoices</p>
-                  <div className="text-2xl sm:text-3xl font-bold text-blue-900">{invoiceService.getPaidInvoicesCount()}</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-blue-900">{kpiData.paidCount}</div>
                 </div>
                 <div className="w-10 h-10 rounded-lg bg-blue-200 flex items-center justify-center flex-shrink-0">
                   <CheckCircle className="w-5 h-5 text-blue-600" />
@@ -279,7 +312,7 @@ const SalesDocuments: React.FC = () => {
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
                   <p className="text-xs sm:text-sm font-semibold text-red-700 mb-2 line-clamp-1">Overdue</p>
-                  <div className="text-2xl sm:text-3xl font-bold text-red-900">{invoiceService.getOverdueInvoicesCount()}</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-red-900">{kpiData.overdueCount}</div>
                 </div>
                 <div className="w-10 h-10 rounded-lg bg-red-200 flex items-center justify-center flex-shrink-0">
                   <AlertCircle className="w-5 h-5 text-red-600" />
@@ -334,7 +367,7 @@ const SalesDocuments: React.FC = () => {
                     <Button
                       variant="outline"
                       size="icon"
-                      className="h-11 rounded-lg"
+                      className="h-11 rounded-lg hover:bg-gray-100 active:bg-gray-200 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105 active:scale-95"
                       onClick={() => setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')}
                     >
                       {sortOrder === 'asc' ? <SortAsc className="w-4 h-4" /> : <SortDesc className="w-4 h-4" />}
@@ -400,7 +433,7 @@ const SalesDocuments: React.FC = () => {
                         </div>
                         <div className="flex flex-wrap gap-2 lg:flex-nowrap">
                           <Link to={`/dashboard/sales-documents/invoice/${invoice.id}`}>
-                            <Button variant="outline" size="sm" className="h-10 rounded-lg font-medium hover:bg-blue-50 hover:border-blue-300 transition-all">
+                            <Button variant="outline" size="sm" className="h-10 rounded-lg font-medium hover:bg-blue-50 hover:border-blue-300 active:bg-blue-100 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105 active:scale-95">
                               <Eye className="w-4 h-4 mr-2" />
                               <span className="hidden sm:inline">View</span>
                             </Button>
@@ -409,14 +442,14 @@ const SalesDocuments: React.FC = () => {
                             variant="outline"
                             size="sm"
                             onClick={() => handleDownloadInvoice(invoice)}
-                            className="h-10 rounded-lg font-medium hover:bg-green-50 hover:border-green-300 transition-all"
+                            className="h-10 rounded-lg font-medium hover:bg-green-50 hover:border-green-300 active:bg-green-100 focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105 active:scale-95"
                           >
                             <Download className="w-4 h-4 mr-2" />
                             <span className="hidden sm:inline">Download</span>
                           </Button>
                           <AlertDialog>
                             <AlertDialogTrigger asChild>
-                              <Button variant="outline" size="sm" className="text-red-600 hover:text-red-700 h-10 rounded-lg font-medium">
+                              <Button variant="outline" size="sm" className="text-red-600 hover:text-red-700 hover:bg-red-50 hover:border-red-300 active:bg-red-100 h-10 rounded-lg font-medium focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105 active:scale-95">
                                 <Trash2 className="w-4 h-4" />
                               </Button>
                             </AlertDialogTrigger>
@@ -428,10 +461,10 @@ const SalesDocuments: React.FC = () => {
                                 </AlertDialogDescription>
                               </AlertDialogHeader>
                               <AlertDialogFooter>
-                                <AlertDialogCancel className="rounded-lg">Cancel</AlertDialogCancel>
+                                <AlertDialogCancel className="rounded-lg hover:bg-gray-100 active:bg-gray-200 transition-all duration-200">Cancel</AlertDialogCancel>
                                 <AlertDialogAction
                                   onClick={() => handleDeleteInvoice(invoice.id)}
-                                  className="bg-red-600 hover:bg-red-700 rounded-lg"
+                                  className="bg-red-600 hover:bg-red-700 active:bg-red-800 focus:ring-2 focus:ring-red-500 focus:ring-offset-2 rounded-lg transition-all duration-200 transform hover:scale-105 active:scale-95"
                                 >
                                   Delete
                                 </AlertDialogAction>

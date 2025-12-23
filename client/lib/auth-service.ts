@@ -33,6 +33,11 @@ interface StaffSigninData {
   email: string
 }
 
+interface OwnerSigninData {
+  businessCode: string
+  ownerPassword: string
+}
+
 interface AuthTokens {
   accessToken: string
   refreshToken: string
@@ -541,6 +546,148 @@ class AuthService {
     }
   }
 
+  async ownerSignin(signinData: OwnerSigninData): Promise<{
+    success: boolean
+    user?: AuthUser
+    tokens?: AuthTokens
+    message: string
+  }> {
+    try {
+      // Validation
+      if (!signinData.businessCode.trim()) {
+        return { success: false, message: "Business code is required" }
+      }
+
+      if (!/^[A-Z0-9]{8}$/.test(signinData.businessCode.trim().toUpperCase())) {
+        return { success: false, message: "Invalid business code format (must be 8 alphanumeric characters)" }
+      }
+
+      if (!signinData.ownerPassword) {
+        return { success: false, message: "Owner password is required" }
+      }
+
+      // Find business by code
+      const business = await this.findBusinessByCode(signinData.businessCode.trim().toUpperCase())
+      if (!business) {
+        return {
+          success: false,
+          message: "Business not found. Please check your business code.",
+        }
+      }
+
+      // Verify owner password
+      if (!(await this.verifyPassword(signinData.ownerPassword, business.ownerPasswordHash))) {
+        return {
+          success: false,
+          message: "Invalid owner password. Please try again.",
+        }
+      }
+
+      // Find or create owner user
+      let user: AuthUser | null = null
+      for (const u of this.userDatabase.values()) {
+        if (u.businessId === business.id && u.isOwner) {
+          user = u
+          break
+        }
+      }
+
+      // If owner user doesn't exist, create it
+      if (!user) {
+        const userId = this.generateUserId()
+        user = {
+          id: userId,
+          name: business.name, // Will be updated from DB
+          email: business.ownerEmail,
+          phone: "", // Will be updated from DB
+          role: "owner",
+          businessId: business.id,
+          businessName: business.name,
+          businessType: business.type,
+          permissions: this.getPermissionsForRole("owner"),
+          isOwner: true,
+        }
+        this.userDatabase.set(userId, user)
+
+        // Try to get owner details from business repository
+        try {
+          const { businessRepository } = await import("@/services/indexeddb/repositories/businessRepository")
+          const found = await businessRepository.findById(business.id)
+          if (found) {
+            user.name = found.ownerName
+            user.phone = found.ownerPhone || ""
+          }
+        } catch (e) {
+          // Fallback to stored name
+        }
+      }
+
+      // Generate tokens
+      const tokenPayload = {
+        userId: user.id,
+        businessId: user.businessId,
+        role: user.role,
+        isOwner: true,
+      }
+
+      const accessToken = this.generateJWT(tokenPayload, 24 * 60 * 60 * 1000) // 24 hours
+      const refreshToken = this.generateJWT({ userId: user.id, type: "refresh" }, 7 * 24 * 60 * 60 * 1000) // 7 days
+
+      const tokens: AuthTokens = {
+        accessToken,
+        refreshToken,
+        expiresAt: Date.now() + 24 * 60 * 60 * 1000,
+      }
+
+      // Store in localStorage
+      localStorage.setItem(this.ACCESS_TOKEN_KEY, accessToken)
+      localStorage.setItem(this.REFRESH_TOKEN_KEY, refreshToken)
+      localStorage.setItem(this.USER_KEY, JSON.stringify(user))
+      localStorage.setItem(this.BUSINESS_DATA_KEY, JSON.stringify(business))
+
+      console.log(`Owner sign-in successful: ${user.name} for ${business.name}`)
+
+      return {
+        success: true,
+        user,
+        tokens,
+        message: "Owner signed in successfully",
+      }
+    } catch (error) {
+      console.error("Owner sign-in error:", error)
+      return {
+        success: false,
+        message: "Sign in failed. Please check your information and try again.",
+      }
+    }
+  }
+
+  private async findBusinessByCode(businessCode: string): Promise<Business | null> {
+    const { businessRepository } = await import("@/services/indexeddb/repositories/businessRepository")
+    const found = await businessRepository.findByCode(businessCode)
+    if (found) {
+      return {
+        id: found.id,
+        name: found.name,
+        type: found.type as BusinessType,
+        ownerId: "",
+        ownerEmail: found.ownerEmail,
+        ownerPasswordHash: found.ownerPasswordHash || "",
+        staffPasswordHash: found.staffPasswordHash || "",
+        businessCode: found.businessCode,
+        plan: found.plan,
+        createdAt: found.createdAt,
+        settings: { currency: "INR", timezone: "Asia/Kolkata", language: "en" },
+      }
+    }
+    for (const business of this.businessDatabase.values()) {
+      if (business.businessCode === businessCode) {
+        return business
+      }
+    }
+    return null
+  }
+
   async logout(): Promise<void> {
     localStorage.removeItem(this.ACCESS_TOKEN_KEY)
     localStorage.removeItem(this.REFRESH_TOKEN_KEY)
@@ -1008,4 +1155,4 @@ class AuthService {
 }
 
 export const authService = new AuthService()
-export type { AuthUser, OwnerSignupData, StaffSigninData, AuthTokens, Business }
+export type { AuthUser, OwnerSignupData, StaffSigninData, OwnerSigninData, AuthTokens, Business }

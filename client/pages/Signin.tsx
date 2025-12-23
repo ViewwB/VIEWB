@@ -480,8 +480,14 @@ const Signin: React.FC = () => {
               )}
             </form>
 
-            <div className="mt-6 text-center">
-              <p className="text-sm text-gray-600">
+            <div className="space-y-3 pt-4 border-t border-gray-200">
+              <p className="text-sm text-gray-600 text-center">
+                Business owner?{" "}
+                <Link to="/owner-signin" className="text-blue-600 hover:text-blue-700 font-medium">
+                  Sign in as owner
+                </Link>
+              </p>
+              <p className="text-sm text-gray-600 text-center">
                 Starting a new business?{" "}
                 <Link to="/signup" className="text-blue-600 hover:text-blue-700 font-medium">
                   Create business account
